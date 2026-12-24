@@ -4,7 +4,7 @@ scope: berean-bible-bots
 status: active
 created: 2026-09-10
 updated: 2026-12-24
-version: "1.0"
+version: "1.1"
 foundry-ref: "Operating Agreement F-1.7 §5 (Quality Standards) — Documentation as Teaching (Rationale Rule); Verification Honesty"
 ---
 
@@ -45,6 +45,15 @@ adds to the list; the sections below only say what each item must contain.
 
 The pull request that adds or changes a capability lists these seven items in its
 description and says which were touched.
+
+**Registry.** Every capability has a record in `capabilities.yml` at the repo root naming
+its modules, commands, features.md sections, tests and notebooks.
+`scripts/validate_capabilities.py` checks each record against the repo and runs in the
+PR review workflow; it also fails when a module with a public `print_*` function or a
+`.claude/commands/*.md` file has no record. A known gap may be waived with
+`waivers: {notebook: "#<issue>"}` (or `features`, `test`), which turns the failure into
+a warning until the issue closes and the waiver is removed. Adding a capability therefore
+starts with adding its record.
 
 ---
 

@@ -180,6 +180,10 @@ resolve_strongs('שָׁלוֹם')   # → 'H7965'
 resolve_strongs('λόγος')    # → 'G3056'
 ```
 
+**Slash command:** `/word-study <term>`
+
+Notebook: `notebooks/both/lexicon/word_study.ipynb`
+
 ---
 
 ## Semantic Profile
@@ -200,6 +204,10 @@ save_semantic_profile('H7307')    # רוּחַ spirit/wind
 ```
 
 Pre-generated profiles: בְּרִית, רוּחַ, שָׁלוֹם in `output/reports/ot/lexicon/`; λόγος in `output/reports/nt/lexicon/`.
+
+**Slash command:** `/semantic-profile <strongs>`
+
+Notebook: `notebooks/both/lexicon/language_analysis.ipynb`
 
 ---
 
@@ -247,6 +255,8 @@ print_profile('Rom')   # Romans: tense/voice/mood distribution
 batch_profiles(['Gen', 'Exo', 'Lev', 'Num', 'Deu'])
 ```
 
+Notebook: `notebooks/both/survey/book_profiles.ipynb`
+
 ---
 
 ## Translation Equivalents (IBM Model 1)
@@ -284,6 +294,10 @@ print_collocations('G1515', corpus='NT', window=5)
 collocation_network(['H7965', 'H2617', 'H6666'], output_path='output/charts/ot/lexicon/peace-network.png')
 ```
 
+**Slash command:** `/collocations <strongs> [window=5] [corpus=OT|NT]`
+
+Notebook: `notebooks/both/lexicon/collocation_and_phrase.ipynb`, `notebooks/both/lexicon/language_analysis.ipynb`
+
 ---
 
 ## Morphological Distribution
@@ -303,6 +317,10 @@ morph_chart('H1696', chart_type='stacked_bar',
 morph_chart('G3004', chart_type='heatmap',
             output_path='output/charts/nt/lexicon/lego-tense.png')
 ```
+
+**Slash command:** `/morph-chart <strongs>`
+
+Notebook: `notebooks/both/lexicon/language_analysis.ipynb`, `notebooks/both/lexicon/morph_distribution.ipynb`
 
 ---
 
@@ -330,6 +348,10 @@ batch_consistency(['H7307', 'H1697', 'H2617', 'H6944'])
 The `batch_consistency()` result across the full theological terms list shows:
 - **100% consistent:** בְּרִית (covenant), שָׁלוֹם (peace), קֹדֶשׁ (holiness), חֶסֶד (lovingkindness)
 - **Most divergent:** דָּבָר (word, 9 divergent books), מִשְׁפָּט (justice, 8 books), שׁוּב (return, 6 books)
+
+**Slash command:** `/lxx-consistency <strongs> [strongs2 ...]`
+
+Notebook: `notebooks/both/intertextuality/lxx_analysis.ipynb`, `notebooks/both/lexicon/language_analysis.ipynb`
 
 ---
 
@@ -503,6 +525,8 @@ print_quotation_align('Mat', 4, 4)   # Deut 8:3 — "man shall not live by bread
 df = batch_align(nt_book='Heb', min_votes=50)
 ```
 
+Notebook: `notebooks/both/intertextuality/nt_quotations.ipynb`, `notebooks/both/lexicon/language_analysis.ipynb`
+
 ---
 
 ## Intertextuality Network
@@ -536,6 +560,8 @@ Vote scores reflect how many independent scholars have identified the connection
 scores ≥50 are strong explicit quotations, 20–49 are probable allusions, 10–19 are
 possible echoes. Pre-generated reports for Isaiah 53, Psalm 22, and full Isaiah
 are in `output/reports/both/intertextuality/`.
+
+**Slash command:** `/intertextuality <OT-ref> [min_votes]`
 
 ---
 
@@ -710,6 +736,10 @@ title — leaving only Jesus' direct self-references.
 
 Pre-generated report: `output/reports/nt/names/christological-titles.md`.
 
+**Slash command:** `/christological-titles [scope] [filter]`
+
+Notebook: `notebooks/both/survey/christological_titles.ipynb`
+
 ---
 
 ## Syntactic Role Search
@@ -752,6 +782,8 @@ Pre-generated report: `output/reports/ot/names/role-yhwh-elohim-ot.md`.
 
 **Slash command:** `/role-search H3068,H0430` or `/role-search G2424 NT Mat Mrk Luk Jhn`
 
+Notebook: `notebooks/nt/syntax/syntactic_roles_nt.ipynb`, `notebooks/ot/speakers/syntactic_roles_ot.ipynb`
+
 ---
 
 ## Object / Argument Search
@@ -786,6 +818,8 @@ df = subject_objects(['H3068'], corpus='OT', books=['Isa'])
 ```
 
 **Slash command:** `/object-search H3068,H0430` or `/object-search G2424 NT Mat Mrk Luk Jhn`
+
+Notebook: `notebooks/nt/syntax/syntactic_roles_nt.ipynb`, `notebooks/ot/speakers/syntactic_roles_ot.ipynb`
 
 ---
 
@@ -887,6 +921,8 @@ The LXX corpus completes the **OT → LXX → NT pipeline**:
 
 **Slash command:** `/lxx-query G1242` or `/lxx-query G2316 prophets`
 
+Notebook: `notebooks/both/intertextuality/lxx_analysis.ipynb`
+
 ---
 
 ## OT Speaker Attribution
@@ -921,6 +957,8 @@ speaker_report(['H3068', 'H0430'], books=['Isa'], label='YHWH+Elohim',
 ```
 
 **Slash command:** `/ot-speaker H3068,H0430 Isa` or `/ot-speaker who Job`
+
+Notebook: `notebooks/ot/speakers/speaker_attribution.ipynb`
 
 ---
 
@@ -1013,6 +1051,8 @@ Continuity levels:
 
 **Slash command:** `/trajectory H7965` · `/trajectory H7307 report` · `/trajectory summary` · `/trajectory all`
 
+Notebook: `notebooks/both/intertextuality/theological_trajectories.ipynb`
+
 ---
 
 ## Theological Term Reports
@@ -1056,6 +1096,8 @@ run_all_theological_reports(output_dir='output/reports/ot/lexicon')
 ```
 
 **Slash command:** `/trajectory summary` · `/trajectory all` · `/trajectory hesed`
+
+Notebook: `notebooks/both/intertextuality/theological_trajectories.ipynb`
 
 ---
 
@@ -1178,6 +1220,8 @@ print(m['meter_type'])  # 'balanced(3+3)'
 **Slash command:** `/poetry meter <book> <ch>:<vs>` · `/poetry meterstats <book>`
 - `/poetry meter Lam 1:1`    — qinah pattern
 - `/poetry meterstats Lam`   — distribution across Lamentations
+
+Notebook: `notebooks/ot/syntax/poetry.ipynb`
 
 ---
 
@@ -1480,6 +1524,8 @@ frames = {b: discourse_particle_summary(b) for b in ['Gen', 'Deu', 'Isa', 'Psa']
 - `/verbal-syntax particles <book> [ch]` — per-verse particle listing with function
 - `/verbal-syntax ptclsum <book>` — summary per particle type for a whole book
 
+Notebook: `notebooks/ot/syntax/verbal_syntax.ipynb`
+
 ---
 
 ## Theological Term Map
@@ -1500,6 +1546,10 @@ print_term_map('Covenant / Faithfulness')
 # Custom term set
 term_map(['H7965', 'G1515'])   # שָׁלוֹם / εἰρήνη (peace)
 ```
+
+**Slash command:** `/term-map`
+
+Notebook: `notebooks/both/intertextuality/theological_trajectories.ipynb`, `notebooks/both/lexicon/language_analysis.ipynb`
 
 ---
 
@@ -1523,6 +1573,10 @@ print_synonym_comparison(['שָׁלוֹם', 'εἰρήνη'])
 Output includes: frequency comparison with bars, LXX translation equivalents
 (shared renderings marked †), OT→LXX→NT trajectory, book distribution, and
 morphological form breakdown.
+
+**Slash command:** `/synonym <term1> <term2> [term3 ...]`
+
+Notebook: `notebooks/both/lexicon/language_analysis.ipynb`
 
 ---
 
@@ -1552,6 +1606,10 @@ Token types:
 - Hebrew/Greek lemma (auto-resolved): `'רוּחַ'`, `'λόγος'`
 - Wildcard: `'*'` matches any word
 - Constraint dict: `{'strongs': 'H7307', 'stem': 'Qal'}` for morphological filtering
+
+**Slash command:** `/phrase-search <token1> <token2> [token3 ...] [in <book>] [corpus <OT|NT|LXX>]`
+
+Notebook: `notebooks/both/lexicon/collocation_and_phrase.ipynb`, `notebooks/both/lexicon/language_analysis.ipynb`
 
 ---
 
@@ -1587,6 +1645,10 @@ Notable finding: **Adonai** is overwhelmingly a prophetic title (343 of 440 OT o
 are in the Prophets, 222 in Ezekiel alone). **Christos** concentrates heavily in Paul
 (403 of 571 NT occurrences), while **Iesous** dominates the Gospels & Acts.
 
+**Slash command:** `/divine-names [OT|NT|LXX|all]`
+
+Notebook: `notebooks/both/survey/divine_names.ipynb`
+
 ---
 
 ## Genre Comparison
@@ -1620,6 +1682,10 @@ Key findings:
 - **Paul** has the highest Present tense ratio (55%) in the NT — characteristic of didactic/hortatory style
 - **Revelation/General letters** have the highest participle density (28%)
 
+**Slash command:** `/genre-compare [OT|NT|all] [feature]`
+
+Notebook: `notebooks/both/survey/genre_compare.ipynb`
+
 ---
 
 ## Hapax Legomena
@@ -1649,6 +1715,8 @@ from bible_grammar import parallel_passage, print_parallel
 print_parallel('2Sa', 22, 'Psa', 18)   # Psalm 18 = 2 Samuel 22
 print_parallel('Mat', 5, 'Luk', 6)     # Sermon on the Mount / Plain
 ```
+
+Notebook: `notebooks/both/intertextuality/parallel_passage.ipynb`
 
 ---
 
@@ -1681,6 +1749,10 @@ export_all()
 Output directories:
 - `output/exports/html/` — standalone HTML files (gitignored, regenerated on demand)
 - `output/exports/csv/`  — raw CSV files organised by analysis type (gitignored)
+
+**Slash command:** `/export <type> [args]`
+
+Notebook: `notebooks/dev/export_and_profiles.ipynb`
 
 ---
 
@@ -1769,6 +1841,10 @@ path = hiphil_report()
 - `/hiphil dominant` — Hiphil-only roots
 - `/hiphil semantic` — semantic function distribution
 - `/hiphil report` — full report + all charts
+
+**Slash command:** `/hiphil <command> [args]`
+
+Notebook: `notebooks/ot/verbs/hiphil.ipynb`
 
 ---
 
@@ -2009,6 +2085,8 @@ All derived-stem modules share the same pattern:
 | `*_dominant_roots(min_pct=70)` | Roots ≥70% stem-specific |
 | `*_semantic_categories()` | Semantic function distribution |
 | `*_report()` | Full Markdown report + charts |
+
+Notebook: `notebooks/ot/verbs/qal.ipynb`, `notebooks/ot/verbs/niphal.ipynb`, `notebooks/ot/verbs/piel.ipynb`, `notebooks/ot/verbs/pual.ipynb`, `notebooks/ot/verbs/hophal.ipynb`, `notebooks/ot/verbs/hithpael.ipynb`
 
 ---
 
