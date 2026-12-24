@@ -29,6 +29,7 @@
 - [LXX as a Queryable Corpus](#lxx-as-a-queryable-corpus)
 - [OT Speaker Attribution](#ot-speaker-attribution)
 - [Louw-Nida Domain Search](#louw-nida-domain-search)
+- [NT Louw-Nida Sub-Domain Profile](#nt-louw-nida-sub-domain-profile)
 - [Cross-Testament Trajectory](#cross-testament-trajectory)
 - [Theological Term Reports](#theological-term-reports)
 - [Hebrew Poetry Analysis](#hebrew-poetry-analysis)
@@ -46,8 +47,10 @@
 - [Hebrew Preposition Analysis](#hebrew-preposition-analysis)
 - [Greek Preposition Analysis](#greek-preposition-analysis)
 - [Derived Stem Verb Morphology](#derived-stem-verb-morphology)
+- [OT Semantic Domains (SDBH)](#ot-semantic-domains-sdbh)
 - [OT Noun Morphology](#ot-noun-morphology)
 - [OT Number Morphology](#ot-number-morphology)
+- [NT Verb Morphology](#nt-verb-morphology)
 - [NT Noun Morphology](#nt-noun-morphology)
 - [NT Participle Analysis](#nt-participle-analysis)
 - [NT Mood Usage](#nt-mood-usage)
@@ -563,6 +566,8 @@ are in `output/reports/both/intertextuality/`.
 
 **Slash command:** `/intertextuality <OT-ref> [min_votes]`
 
+Notebook: `notebooks/both/intertextuality/nt_quotations.ipynb`
+
 ---
 
 ## NT Greek Syntax (MACULA)
@@ -1002,6 +1007,8 @@ print(THEOLOGY_DOMAINS)
 
 **Slash command:** `/domain-search 33` · `/domain-search 33 G2316` · `/domain-search compare Rom Heb Rev`
 
+Notebook: `notebooks/nt/syntax/louw_nida_domains.ipynb`
+
 ---
 
 ## Cross-Testament Trajectory
@@ -1098,6 +1105,39 @@ run_all_theological_reports(output_dir='output/reports/ot/lexicon')
 **Slash command:** `/trajectory summary` · `/trajectory all` · `/trajectory hesed`
 
 Notebook: `notebooks/both/intertextuality/theological_trajectories.ipynb`
+
+---
+
+## NT Louw-Nida Sub-Domain Profile
+
+`nt_louw_nida.py` works one level below [Louw-Nida Domain Search](#louw-nida-domain-search).
+Where that module asks *which words belong to domain 33 (Communication)?*, this one asks
+*how is domain 33 divided, and which sub-entries carry the weight?* It reads the `ln`
+column of MACULA Greek (`33.69` = teach/instruct, `31.35` = believe), present on 92.4% of
+NT tokens with 6,941 distinct codes across the 93 domains. Sub-domain granularity is what
+separates faith as trust (31.85) from faith as a body of belief (31.102–104), a distinction
+the top-level search cannot make. Counts are token counts; a token tagged with two codes
+(`10.24 33.19`) counts once under each.
+
+```python
+from bible_grammar import (nt_ln_data, nt_ln_subdomain_frequency, nt_ln_top_lemmas,
+                           nt_ln_book_distribution, nt_ln_comparison,
+                           print_nt_ln_overview, print_nt_ln_subdomain_frequency,
+                           print_nt_ln_top_lemmas, print_nt_ln_book_distribution,
+                           print_nt_ln_comparison, nt_ln_subdomain_chart,
+                           nt_ln_book_chart, nt_ln_genre_heatmap)
+
+print_nt_ln_overview()                               # coverage, domain and code counts
+print_nt_ln_subdomain_frequency(31, top_n=15)        # how domain 31 (Believe, Trust) divides
+print_nt_ln_top_lemmas('31.85')                      # lemmas tagged 31.85 (trust, rely on)
+print_nt_ln_book_distribution('33.69')               # where teach/instruct clusters
+print_nt_ln_comparison(['Rom', 'Jas'], 31)           # two books' sub-domain mix side by side
+nt_ln_subdomain_chart(88)                            # Moral and Ethical Qualities → PNG
+nt_ln_genre_heatmap([12, 31, 33, 53, 88])            # domains × book groups
+tokens = nt_ln_data('33.69', book='Mat')             # the raw tokens for your own analysis
+```
+
+Notebook: `notebooks/nt/syntax/louw_nida_domains.ipynb`
 
 ---
 
@@ -2090,6 +2130,40 @@ Notebook: `notebooks/ot/verbs/qal.ipynb`, `notebooks/ot/verbs/niphal.ipynb`, `no
 
 ---
 
+## OT Semantic Domains (SDBH)
+
+`ot_semantic_domains.py` is the Hebrew counterpart of the Louw-Nida tools. MACULA Hebrew
+carries three semantic columns from the MARBLE Semantic Dictionary of Biblical Hebrew:
+`coredomain` (190 thematic categories such as 046 Deity, 042 Covenant, 189 Worship,
+088 Justice; 160,923 tokens), `lexdomain` (the hierarchical SDBH code; 244,721 tokens) and
+`sdbh` (the fine-grained lexical entry). The module answers *what does this book talk about?*
+as a distribution over domains, which makes book and genre comparison possible on meaning
+rather than on vocabulary. A token spanning two categories counts once under each; the
+`lang` parameter (`'H'` or `'A'`) separates Hebrew from Aramaic.
+
+```python
+from bible_grammar import (ot_domain_data, ot_domain_frequency, ot_top_domain_lemmas,
+                           ot_domain_book_distribution, ot_domain_genre_profile,
+                           ot_domain_comparison, ot_coredomain_profile, ot_theology_profile,
+                           print_ot_domain_overview, print_ot_domain_frequency,
+                           print_ot_top_lemmas, print_ot_domain_book_distribution,
+                           print_ot_domain_genre_profile, print_ot_domain_comparison,
+                           print_ot_theology_profile, ot_domain_frequency_chart,
+                           ot_domain_book_chart, ot_domain_genre_chart, ot_domain_heatmap)
+
+print_ot_domain_overview()                           # coverage and category counts
+print_ot_domain_frequency('Isa', top_n=20)           # Isaiah's most common domains
+print_ot_top_lemmas('046')                           # Deity vocabulary across the OT
+print_ot_domain_book_distribution('042')             # where Covenant language concentrates
+print_ot_theology_profile('covenant', book='Deu')    # a named theological grouping in one book
+print_ot_domain_comparison(['Gen', 'Psa', 'Isa'])    # semantic fingerprints side by side
+ot_domain_heatmap(['Gen', 'Exo', 'Lev', 'Num', 'Deu'])
+```
+
+Notebook: `notebooks/ot/semantic_domains/ot_semantic_domains.ipynb`
+
+---
+
 ## OT Noun Morphology
 
 `ot_noun_profile.py` provides state, gender, number, and article statistics for
@@ -2176,6 +2250,39 @@ print_ot_number_genre_profile()
 ```
 
 **Notebook:** `notebooks/ot/numbers/01_ot_numbers.ipynb`
+
+---
+
+## NT Verb Morphology
+
+`nt_verb_profile.py` is the Greek counterpart of the Hebrew stem modules: tense, voice and
+mood statistics for every verb token in the MACULA Greek NT, by book and by book group.
+It answers the questions a first-year Greek class actually asks of the text: how dominant is
+the aorist in narrative, how much more often do the epistles use the present, which moods
+carry the imperatives of the Sermon on the Mount. Figures are token counts from MACULA's
+morphology; periphrastic constructions count as their component tokens.
+
+```python
+from bible_grammar import (nt_verb_data, nt_verb_tense_profile, nt_verb_voice_profile,
+                           nt_verb_mood_profile, nt_verb_tense_voice, nt_verb_tense_mood,
+                           nt_verb_top_lemmas, nt_verb_lemma_tense, nt_verb_book_distribution,
+                           nt_verb_genre_profile, print_nt_verb_overview, print_nt_verb_tense,
+                           print_nt_verb_voice, print_nt_verb_mood, print_nt_verb_tense_voice,
+                           print_nt_verb_top_lemmas, print_nt_verb_genre_profile,
+                           print_nt_verb_book_distribution, nt_verb_tense_chart,
+                           nt_verb_voice_chart, nt_verb_mood_chart, nt_verb_genre_heatmap,
+                           nt_verb_book_chart, nt_verb_tense_voice_heatmap)
+
+print_nt_verb_overview()                   # whole-NT tense, voice and mood shares
+print_nt_verb_tense(book='Mrk')            # Mark's tense distribution (historical present)
+print_nt_verb_tense_voice(book='Rom')      # tense × voice crosstab for Romans
+print_nt_verb_top_lemmas(n=20)             # most frequent verb lemmas
+print_nt_verb_genre_profile()              # tense % by Gospels, Acts, Pauline, General, Revelation
+nt_verb_tense_voice_heatmap(book='Jhn')    # → output/charts/nt/verbs/
+verbs = nt_verb_data(book='Mat')           # raw tokens
+```
+
+Notebook: `notebooks/nt/verbs/nt_verbs.ipynb`
 
 ---
 

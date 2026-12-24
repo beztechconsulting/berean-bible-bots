@@ -1,5 +1,5 @@
-"""Behavioral test for bible_grammar.exercise_pdf.__main__ — the
-"regenerate all PDFs" entry point (`python3 -m bible_grammar.exercise_pdf`).
+"""Behavioral test for berean_site.exercise_pdf.__main__ — the
+"regenerate all PDFs" entry point (`PYTHONPATH=src python3 -m berean_site.exercise_pdf`).
 
 This module has NO `if __name__ == '__main__':` guard: every name it
 imports is unconditionally called at module scope the moment it is
@@ -23,7 +23,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 _MAIN_PY = (
-    Path(__file__).resolve().parents[2] / "src" / "bible_grammar"
+    Path(__file__).resolve().parents[2] / "src" / "berean_site"
     / "exercise_pdf" / "__main__.py"
 )
 
@@ -53,9 +53,9 @@ def _imported_names_by_module() -> dict[str, list[str]]:
 class TestMainModuleNeverAutoRunsAtCollection:
     def test_ast_parse_does_not_import_or_execute(self) -> None:
         # Sanity check on the test's own approach: parsing must not touch
-        # sys.modules for bible_grammar.exercise_pdf.__main__.
+        # sys.modules for berean_site.exercise_pdf.__main__.
         _imported_names_by_module()
-        assert 'bible_grammar.exercise_pdf.__main__' not in sys.modules
+        assert 'berean_site.exercise_pdf.__main__' not in sys.modules
 
 
 class TestBuilderManifestConsistency:
@@ -69,7 +69,7 @@ class TestBuilderManifestConsistency:
 
         for mod_name, names in by_module.items():
             mod = __import__(
-                f'bible_grammar.exercise_pdf.{mod_name}', fromlist=[mod_name]
+                f'berean_site.exercise_pdf.{mod_name}', fromlist=[mod_name]
             )
             for name in names:
                 fn = getattr(mod, name, None)

@@ -53,8 +53,9 @@ _BUILD_MKDOCS = _REPO / "scripts" / "build_mkdocs.py"
 _NB_README = _REPO / "notebooks" / "README.md"
 
 _PACKAGE = "bible_grammar"
-# Subpackages that are not analysis capabilities (course-content generation).
-_NON_CAPABILITY_SUBPACKAGES = {"exercise_pdf"}
+# Subpackages of bible_grammar that are not analysis capabilities. Empty since the
+# course-content code moved to src/berean_site/ (issue #725); kept for the next exception.
+_NON_CAPABILITY_SUBPACKAGES: set[str] = set()
 # Public names too generic to count as a reference to a specific module.
 _GENERIC_NAMES = {"main", "load", "query", "search", "report", "chart", "summary",
                   "profile", "compare", "analyze", "build", "export", "examples"}

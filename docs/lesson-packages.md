@@ -30,10 +30,10 @@ column, so students must actively discriminate the target stem from Qal, Niphal,
 
 ## Generating PDFs
 
-All PDFs are produced by `src/bible_grammar/exercise_pdf.py`. To regenerate all PDFs:
+All PDFs are produced by `src/berean_site/exercise_pdf/`. To regenerate all PDFs:
 
 ```bash
-python3 src/bible_grammar/exercise_pdf.py
+PYTHONPATH=src python3 -m berean_site.exercise_pdf
 ```
 
 ## Daily Grammar Nuggets
