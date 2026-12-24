@@ -1,4 +1,4 @@
-"""Behavioral tests for bible_grammar.exercise_pdf — the PDF generation
+"""Behavioral tests for berean_site.exercise_pdf — the PDF generation
 package that produces the actual downloadable exercise files students use.
 Per docs/policies/test-coverage.md's priority plan (issue #662): this was
 the highest-stakes zero-coverage gap in the codebase.
@@ -56,7 +56,7 @@ def _assert_real_pdf(path: str, *, min_pages: int = 1, min_bytes: int = 5000) ->
 class TestBBHExercisePDF:
     def test_ch1_letter_recognition_generates_a_real_pdf(self, tmp_path: Path) -> None:
         _skip_if_missing()
-        from bible_grammar.exercise_pdf.bbh import build_ch1_letter_recognition
+        from berean_site.exercise_pdf.bbh import build_ch1_letter_recognition
         path = build_ch1_letter_recognition(out_dir=str(tmp_path))
         _assert_real_pdf(path)
 
@@ -64,7 +64,7 @@ class TestBBHExercisePDF:
 class TestBBGExercisePDF:
     def test_ch3_alphabet_drill_generates_a_real_pdf(self, tmp_path: Path) -> None:
         _skip_if_missing()
-        from bible_grammar.exercise_pdf.bbg import build_bbg_ch3_alphabet_drill
+        from berean_site.exercise_pdf.bbg import build_bbg_ch3_alphabet_drill
         path = build_bbg_ch3_alphabet_drill(out_dir=str(tmp_path))
         _assert_real_pdf(path)
 
@@ -72,7 +72,7 @@ class TestBBGExercisePDF:
 class TestBBAExercisePDF:
     def test_ch1_letter_recognition_generates_a_real_pdf(self, tmp_path: Path) -> None:
         _skip_if_missing()
-        from bible_grammar.exercise_pdf.bba import build_bba_ch1_letter_recognition
+        from berean_site.exercise_pdf.bba import build_bba_ch1_letter_recognition
         path = build_bba_ch1_letter_recognition(out_dir=str(tmp_path))
         _assert_real_pdf(path)
 
@@ -91,7 +91,7 @@ def _all_builders() -> list[tuple[str, str, object]]:
     """
     if not _REPORTLAB_AVAILABLE:
         return [("(skipped)", "reportlab not installed", None)]
-    from bible_grammar.exercise_pdf import bba, bbg, bbh
+    from berean_site.exercise_pdf import bba, bbg, bbh
 
     builders = []
     for modname, mod in (("bbh", bbh), ("bbg", bbg), ("bba", bba)):
@@ -137,7 +137,7 @@ class TestForceRebuildBehavior:
         # unchanged, not a silent no-op producing nothing.
         _skip_if_missing()
         monkeypatch.delenv("PDF_FORCE_REBUILD", raising=False)
-        from bible_grammar.exercise_pdf.bbh import build_ch1_letter_recognition
+        from berean_site.exercise_pdf.bbh import build_ch1_letter_recognition
 
         first_path = build_ch1_letter_recognition(out_dir=str(tmp_path))
         first_mtime = Path(first_path).stat().st_mtime_ns

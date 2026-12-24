@@ -1,7 +1,7 @@
 """
 exercise_pdf package — re-exports everything for backwards compatibility.
 
-All public names remain importable from src.bible_grammar.exercise_pdf as before.
+All public names remain importable from src.berean_site.exercise_pdf as before.
 """
 from ._base import (
     ExercisePDF,

@@ -36,7 +36,7 @@ This document is the **per-domain trust matrix** that the Foundry Operating Agre
 | # | Domain | Current Phase | Scope | Restrictions |
 |---|---|---|---|---|
 | 1 | **Content file writes** | 2 | Lesson `.md`, exercise `.html`/`.md`/`.pdf`, paradigm files, Anki decks written during an assigned task | Owner reviews via `git diff` before commit |
-| 2 | **Script execution** | 2 | Build scripts, `exercise_pdf.py`, validators (`validate_courses.py`, `validate_lessons.py`), lint (`flake8`, `mypy`) run as part of the assigned task | Scripts that post to external systems (GitHub API, Anthropic API) are governed by their own domain below |
+| 2 | **Script execution** | 2 | Build scripts, `berean_site.exercise_pdf`, validators (`validate_courses.py`, `validate_lessons.py`), lint (`flake8`, `mypy`) run as part of the assigned task | Scripts that post to external systems (GitHub API, Anthropic API) are governed by their own domain below |
 | 3 | **Git staging + commit** | 2 | `git add <specific paths>`, `git commit` on the current feature branch | Destructive ops (`reset --hard`, `clean -f`, `checkout --`) are Phase 1. Never `git add -A` / `git add .` (shared-worktree rule). Commit message must describe the *why* |
 | 4 | **Git push (feature branch)** | 2 | `git push` to the current feature branch | Pushes to `main` are blocked by branch protection and require a PR |
 | 5 | **Branch creation** | 2 | `git checkout -b` + `git push -u` for the standard PR workflow | Deleting branches is Phase 1 |

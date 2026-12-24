@@ -56,6 +56,7 @@ against the relevant map before generating a lesson, exercise or deck.
 | Area | Location |
 |---|---|
 | Analysis library | `src/bible_grammar/` (subpackages `core`, `ot`, `nt`, `lexical`, `intertextuality`, `verbal_syntax`, `discourse`, `stems`, `names`, `reporting`) |
+| Teaching-site library | `src/berean_site/` (exercise PDFs; site-builder code moves here under #725) |
 | Slash commands | `.claude/commands/*.md`, listed in `docs/commands.md` |
 | Feature documentation | `docs/features.md` |
 | Notebooks | `notebooks/` (index in `notebooks/README.md`) |
