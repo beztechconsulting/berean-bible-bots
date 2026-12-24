@@ -12,6 +12,10 @@
 - [Collocation Statistics](#collocation-statistics)
 - [Morphological Distribution](#morphological-distribution)
 - [LXX Translation Consistency](#lxx-translation-consistency)
+- [Versification Map (English ↔ Hebrew ↔ Greek)](#versification-map-english--hebrew--greek)
+- [LXX–MT Divergence (Pluses and Minuses)](#lxxmt-divergence-pluses-and-minuses)
+- [LXX Form Map (Hebrew ↔ Greek Verb Morphology)](#lxx-form-map-hebrew--greek-verb-morphology)
+- [LXX Recensions: Old Greek vs. Theodotion Daniel](#lxx-recensions-old-greek-vs-theodotion-daniel)
 - [NT Quotations](#nt-quotations)
 - [NT Quotation Word Alignment](#nt-quotation-word-alignment)
 - [Intertextuality Network](#intertextuality-network)
@@ -326,6 +330,126 @@ batch_consistency(['H7307', 'H1697', 'H2617', 'H6944'])
 The `batch_consistency()` result across the full theological terms list shows:
 - **100% consistent:** בְּרִית (covenant), שָׁלוֹם (peace), קֹדֶשׁ (holiness), חֶסֶד (lovingkindness)
 - **Most divergent:** דָּבָר (word, 9 divergent books), מִשְׁפָּט (justice, 8 books), שׁוּב (return, 6 books)
+
+---
+
+## Versification Map (English ↔ Hebrew ↔ Greek)
+
+The three corpora number verses differently: `words` (TAHOT) follows English/KJV
+numbering (Psalm titles are verse 0), MACULA Hebrew follows the MT (titles are
+verse 1, Joel has 4 chapters, Malachi 3), and the `lxx` table follows Rahlfs
+(Psalms 10–147 renumbered, Jeremiah 25–51 reordered, Proverbs 25–29 numbered
+32–36 in this edition). `core/versification.py` parses STEPBible's TVTMS table
+into a three-way map, and `core/verse_map.py` validates every MT → LXX verse
+against the text (MACULA's inline Greek alignment), so the map reflects what the
+CenterBLC/Rahlfs edition actually does rather than what a table says it should.
+Every LXX-joining tool (`verse_comparison`, `quotation_align`, `parallel_passage`,
+concordance context, both alignments) goes through this map.
+
+```python
+from bible_grammar import convert_verse, hebrew_ref, eng_to_lxx, lxx_to_eng
+from bible_grammar import mt_only_verses, lxx_only_verses, numbering_profile
+
+convert_verse('Psa', 51, 1, 'eng', 'grk')   # → [(50, 3)]
+convert_verse('Jol', 3, 1, 'eng', 'heb')    # → [(4, 1)]
+hebrew_ref('Psa', 51, 1)                    # → 'Psa 51:3'  (for Accordance / BHS)
+eng_to_lxx('Jer', 25, 20)                   # → [('Jer', 32, 6)]  rows to use in the lxx table
+lxx_to_eng('Psa', 9, 22)                    # → [('Psa', 10, 1)]
+
+mt_only_verses('Jer')      # MT verses with no LXX counterpart (English + MT refs)
+lxx_only_verses('Psa')     # → Psalm 151
+numbering_profile('Pro')   # per chapter: matched via TVTMS / same numbering / text search / none
+```
+
+Before the map, 2,083 MT verses had no LXX verse at the same reference; with it,
+the remaining 233 are the genuine minuses (Jeremiah's shorter text, 1 Samuel
+17–18, Proverbs, the Kings miscellanies). Greek Daniel is mapped twice
+(`daniel='OG'` or `'Th'`). **Slash command:** `/verse-map Psa 51:1`
+
+---
+
+## LXX–MT Divergence (Pluses and Minuses)
+
+Where does the Septuagint diverge from the Masoretic Text? Verse level comes from
+the verse map; word level from MACULA's per-token Greek alignment (a Hebrew
+content word with no Greek counterpart in the mapped verse is an unmatched word,
+a Greek content word no Hebrew token points to is an LXX-side unmatched word).
+
+```python
+from bible_grammar import (verse_divergence, word_divergence, divergence_summary,
+                           most_divergent_verses, print_divergence, print_verse_detail,
+                           divergence_chart)
+
+print_divergence('Jer')            # MT-only verses: 2:1, 7:1, 8:11-12, 10:6-8,10, 17:1-4, 27:1,7,13,21,
+                                   # 29:16-20, 33:14-26, 39:4-13, 51:45-48, 52:2-3,28-30 …
+print_divergence('1Sa', 17)        # the shorter LXX David and Goliath
+print_verse_detail('Psa', 51, 1)   # every Hebrew word with its Greek; LXX-only words flagged
+divergence_summary('Jer')          # per chapter: content words, unmatched %, MT-only verses
+divergence_summary()               # per book, whole OT
+most_divergent_verses('Gen', n=20)
+divergence_chart('Jer')            # → output/charts/both/lxx/jer-lxx-divergence.png
+```
+
+Word-level figures are upper bounds (MACULA does not align every token); the
+verse-level lists are reliable. **Slash command:** `/lxx-divergence Jer`
+
+---
+
+## LXX Form Map (Hebrew ↔ Greek Verb Morphology)
+
+How do Hebrew verb forms map to Greek verb forms, and back? MACULA supplies the
+Greek surface form behind each Hebrew token; the module looks that form up in the
+mapped LXX verse to get its parse (fallback: most common parse of the form in the
+same book, then corpus-wide; only ~8 % of Greek verb tokens are form-ambiguous).
+The joined table (367k tokens) is cached once as `data/processed/lxx_morph_align.parquet`.
+
+```python
+from bible_grammar import (hebrew_to_greek_forms, greek_to_hebrew_forms, morph_matrix,
+                           morph_examples, print_hebrew_to_greek, print_greek_to_hebrew,
+                           print_morph_matrix, morph_heatmap)
+
+print_hebrew_to_greek('wayyiqtol')             # aorist active indicative 64%, aorist passive 8%, aorist middle 7% …
+print_hebrew_to_greek('yiqtol')                # future active 22%, future middle 19%, aorist subjunctive 11% …
+print_hebrew_to_greek('infinitive absolute')   # noun (dative) 20% — θανάτῳ ἀποθανεῖσθε; present participle 16% …
+print_hebrew_to_greek('participle active', stem='niphal')
+print_hebrew_to_greek('yiqtol', strong_h='H3045')          # one verb: יָדַע
+
+print_greek_to_hebrew('Aorist', 'Active', 'Subjunctive')   # yiqtol 58%, weqatal 11%, jussive 9%, cohortative 4% …
+print_greek_to_hebrew('Future', mood='Indicative')         # yiqtol 52%, weqatal 31% …
+print_greek_to_hebrew('Perfect', mood='Participle', with_stem=True)   # qal participle passive 27% …
+
+print_morph_matrix(book_group='torah')         # Hebrew form × Greek form, row %
+morph_heatmap()                                # → output/charts/both/lxx/ot-lxx-morph-map.png
+morph_examples('infinitive absolute', grk_pos='Noun', n=10)   # tokens with MT references
+```
+
+Hebrew form labels are MACULA's (`qatal`, `yiqtol`, `wayyiqtol`, `weqatal`,
+`imperative`, `jussive`, `cohortative`, `participle active/passive`,
+`infinitive construct/absolute`). **Slash command:** `/lxx-morph yiqtol torah`
+
+---
+
+## LXX Recensions: Old Greek vs. Theodotion Daniel
+
+A full study of LXX recensions needs the Göttingen apparatus, which is not freely
+redistributable. What is available is Rahlfs' double text of Daniel: Old Greek
+(`Dan`) and Theodotion (`DanTh`), both in the `lxx` table and both in the verse map.
+
+```python
+from bible_grammar import (daniel_verse_comparison, daniel_chapter_summary, most_different_verses,
+                           edition_text, print_daniel_comparison, print_verse_editions,
+                           daniel_similarity_chart)
+
+print_daniel_comparison()          # per chapter: OG/Th token ratio (ch 4: 1.43, ch 5: 0.60), lemma similarity
+print_verse_editions(9, 25)        # MT, OG and Theodotion side by side (ἕως χριστοῦ ἡγουμένου only in Th)
+most_different_verses(n=20)
+edition_text('Th', 9, 25)
+daniel_similarity_chart()          # → output/charts/both/lxx/daniel-og-vs-theodotion.png
+```
+
+Adding another Greek edition later (Swete, Brenton) means loading it in
+`core/lxx.py` under its own `lxx_book`, listing it in `lxx_recensions.EDITIONS`,
+and rebuilding the verse map.
 
 ---
 
@@ -2674,6 +2798,9 @@ slash commands are available:
 | `/role-search <Strong's> [corpus] [book...]` | Verbs with given entity as grammatical subject (OT + NT) |
 | `/object-search <Strong's> [corpus] [book...]` | Objects acted upon by a given entity; verbs performed on an entity |
 | `/lxx-query <Strong's> [book_or_group]` | LXX word query: per-book counts, verb morphology, concordance |
+| `/lxx-divergence <book> [ch] [vs] [Th]` | LXX–MT pluses and minuses: verse lists, per-chapter rates, one-verse token view |
+| `/lxx-morph <hebrew-form> [stem] [book]` | How a Hebrew verb form is rendered in Greek (and `greek <tense> …` for the reverse; `matrix` for the full table) |
+| `/verse-map <book> <ch>:<vs> [eng\|heb\|grk]` | Convert a reference between English, Hebrew and Greek numbering; `profile` / `only` per book |
 | `/ot-speaker <Strong's> [book...]` | OT speech-verb tokens with given entity as subject; character dialogue breakdown |
 | `/domain-search <domain> [subject] [book...]` | Louw-Nida domain query; cross-book domain profile comparison |
 | `/trajectory <Strong's> [report]` | Cross-testament word trajectory OT → LXX → NT with continuity assessment |
@@ -2731,6 +2858,14 @@ slash commands are available:
 /object-search G2424 NT Mat Mrk Luk Jhn
 /lxx-query G1242
 /lxx-query G2316 prophets
+/lxx-divergence Jer
+/lxx-divergence 1Sa 17
+/lxx-divergence Psa 51 1
+/lxx-morph infinitive absolute
+/lxx-morph greek aorist active subjunctive
+/lxx-morph matrix torah
+/verse-map Psa 51:1
+/verse-map Pro profile
 /ot-speaker H3068,H0430 Isa
 /ot-speaker who Job
 /domain-search 33

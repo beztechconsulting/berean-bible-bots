@@ -3,7 +3,7 @@ Load cached Targum verse texts downloaded by scripts/fetch_targum_data.py.
 
 Coverage:
   Targum Onkelos    — Gen, Exo, Lev, Num, Deu
-  Targum Jonathan   — Jos, Jdg, Isa, Jer, Ezk, Hos, Amo, Mic, Nah, Hab, Zec
+  Targum Jonathan   — Jos, Jdg, Isa, Jer, Ezk, Hos, Amo, Mic, Nam, Hab, Zec
   Targum to Psalms  — Psa
 
 Each row: targum, book_id, chapter, verse, text (Aramaic).
@@ -42,6 +42,8 @@ def load_targum(targum: str | None = None, book_id: str | None = None) -> pd.Dat
             "Run: python scripts/fetch_targum_data.py"
         )
     df = pd.read_parquet(_PARQUET)
+    # Caches built before the Nahum code was standardized to 'Nam' (USFM) use 'Nah'
+    df["book_id"] = df["book_id"].replace({"Nah": "Nam"})
     if targum is not None:
         df = df[df["targum"] == targum]
     if book_id is not None:
@@ -51,6 +53,6 @@ def load_targum(targum: str | None = None, book_id: str | None = None) -> pd.Dat
 
 COVERAGE: dict[str, list[str]] = {
     "Onkelos": ["Gen", "Exo", "Lev", "Num", "Deu"],
-    "Jonathan": ["Jos", "Jdg", "Isa", "Jer", "Ezk", "Hos", "Amo", "Mic", "Nah", "Hab", "Zec"],
+    "Jonathan": ["Jos", "Jdg", "Isa", "Jer", "Ezk", "Hos", "Amo", "Mic", "Nam", "Hab", "Zec"],
     "Psalms": ["Psa"],
 }

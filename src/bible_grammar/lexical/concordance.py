@@ -75,12 +75,8 @@ def _reconstruct_hebrew(book_id: str, chapter: int, verse: int) -> str:
 
 def _reconstruct_lxx(book_id: str, chapter: int, verse: int) -> str:
     """Join LXX word tokens into a verse string."""
-    df = _lxx()
-    verse_words = df[
-        (df["book_id"] == book_id) &
-        (df["chapter"] == chapter) &
-        (df["verse"] == verse)
-    ].sort_values("word_num")
+    from ..core import verse_map as _vm
+    verse_words = _vm.lxx_rows_for_eng(_lxx(), book_id, chapter, verse)
     if verse_words.empty:
         return ""
     return " ".join(verse_words["word"].tolist())

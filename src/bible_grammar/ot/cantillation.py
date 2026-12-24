@@ -49,7 +49,7 @@ PROSE_BOOKS: set[str] = {
     '1Ch', '2Ch', 'Ezr', 'Neh', 'Est',
     'Isa', 'Jer', 'Lam', 'Eze', 'Dan',
     'Hos', 'Joe', 'Amo', 'Oba', 'Jon', 'Mic',
-    'Nah', 'Hab', 'Zep', 'Hag', 'Zec', 'Mal',
+    'Nam', 'Hab', 'Zep', 'Hag', 'Zec', 'Mal',
     'Sng', 'Ecc',
 }
 

@@ -36,8 +36,15 @@ transliteration, gloss, definition, and POS code for every Strong's number.
   to account for suffix tokens.
 - **Untagged tokens:** Some morphology fields are blank for prefix tokens (conjunction ו,
   preposition ב, etc.) attached to a word where STEPBible encodes the prefix separately.
-- **Versification:** TAHOT follows NRSV versification; some chapter/verse numbers differ
-  from KJV (especially in Psalms and some prophetic books).
+- **Versification:** the corpora follow three traditions. TAHOT (`words`) uses
+  English/KJV numbering (Psalm titles are verse 0); MACULA Hebrew uses MT numbering
+  (titles are verse 1, Joel has 4 chapters, Malachi 3); the LXX table uses Rahlfs'
+  Greek numbering (Psalms 10–147 renumbered, Jeremiah 25–51 reordered, 2 Esdras
+  split into `Ezr`/`Neh` at load time). `core/versification.py` (from STEPBible's
+  TVTMS table) and `core/verse_map.py` (validated against MACULA's inline Greek)
+  reconcile them; always go through them when joining tables by verse.
+- **Book codes:** USFM/SIL three-letter codes throughout, including `Nam` for Nahum
+  (not `Nah`), `Jol`, `Sng`, `Ezk`, `Mrk`, `Jhn`, `Php`, `Phm`.
 - **Strong's normalization:** The library normalizes Strong's numbers throughout —
   zero-padding (H530 ↔ H0530) and variant suffixes (H1697A → H1697) are handled
   transparently.

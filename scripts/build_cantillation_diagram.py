@@ -99,7 +99,7 @@ _BOOK_NAMES: dict[str, str] = {
     'Jer': 'Jeremiah',    'Lam': 'Lamentations',   'Eze': 'Ezekiel',
     'Dan': 'Daniel',      'Hos': 'Hosea',           'Joe': 'Joel',
     'Amo': 'Amos',        'Oba': 'Obadiah',         'Jon': 'Jonah',
-    'Mic': 'Micah',       'Nah': 'Nahum',           'Hab': 'Habakkuk',
+    'Mic': 'Micah',       'Nam': 'Nahum',           'Hab': 'Habakkuk',
     'Zep': 'Zephaniah',   'Hag': 'Haggai',          'Zec': 'Zechariah',
     'Mal': 'Malachi',     'Sng': 'Song of Solomon', 'Ecc': 'Ecclesiastes',
 }

@@ -150,6 +150,10 @@ See [docs/lesson-packages.md](docs/lesson-packages.md) for exercise formats and 
 - Full queryable corpus (~480k words) with morphology, frequency, and concordance
 - Per-book translation consistency analysis for Hebrew lemmas
 - Word-level alignment between Hebrew OT and LXX
+- **Versification map** — English/KJV ↔ Hebrew/MT ↔ Greek/LXX numbering, validated against the text
+- **LXX–MT divergence** — verse-level pluses and minuses (Jeremiah's shorter text, 1 Samuel 17–18, Psalm 151, the Daniel additions) and word-level divergence rates per chapter
+- **Form map** — how Hebrew verb forms are rendered in Greek and back (wayyiqtol → aorist indicative 64%; aorist subjunctive ← yiqtol 58%)
+- **Recensions** — Old Greek vs. Theodotion Daniel, verse by verse
 
 ### Greek NT Analysis
 - **Mood usage** — subjunctive constructions, infinitive types, present vs. aorist imperatives
