@@ -140,6 +140,9 @@ def _map_book(book: str, lxx_book_id: str, lxx: pd.DataFrame) -> list[dict]:
         share = best / n_forms if n_forms else 0.0
 
         # Whole-book search: which LXX verse holds the most of this verse's forms?
+        # MACULA's Greek column follows the Old Greek, so against Theodotion the
+        # overlap evidence is weaker and the search must clear a higher bar.
+        min_hits, min_share = (5, 0.6) if lxx_book_id == "DanTh" else (_MIN_SEARCH_HITS, _MIN_SEARCH_SHARE)
         search: tuple[tuple[int, int], int] | None = None
         if forms and share < 0.5:
             votes: Counter = Counter()
@@ -148,7 +151,7 @@ def _map_book(book: str, lxx_book_id: str, lxx: pd.DataFrame) -> list[dict]:
                     votes[key] += min(forms.count(form), verses_lxx[key][form])
             if votes:
                 key, n = votes.most_common(1)[0]
-                if n >= _MIN_SEARCH_HITS and n / n_forms >= _MIN_SEARCH_SHARE:
+                if n >= min_hits and n / n_forms >= min_share:
                     search = (key, n)
 
         chosen: list[tuple[tuple[int, int], str, int]] = []
