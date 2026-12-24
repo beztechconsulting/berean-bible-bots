@@ -35,7 +35,7 @@ BOOKS = [
     ("Oba", "Obadiah", "OT", 31, 1),
     ("Jon", "Jonah", "OT", 32, 4),
     ("Mic", "Micah", "OT", 33, 7),
-    ("Nah", "Nahum", "OT", 34, 3),
+    ("Nam", "Nahum", "OT", 34, 3),   # USFM/SIL code (TAHOT, MACULA and TVTMS all use Nam)
     ("Hab", "Habakkuk", "OT", 35, 3),
     ("Zep", "Zephaniah", "OT", 36, 3),
     ("Hag", "Haggai", "OT", 37, 2),
@@ -77,7 +77,7 @@ PAULINE = {"Rom", "1Co", "2Co", "Gal", "Eph", "Php", "Col",
            "1Th", "2Th", "1Ti", "2Ti", "Tit", "Phm"}
 TORAH = {"Gen", "Exo", "Lev", "Num", "Deu"}
 PROPHETS = {"Isa", "Jer", "Lam", "Ezk", "Dan", "Hos", "Jol", "Amo",
-            "Oba", "Jon", "Mic", "Nah", "Hab", "Zep", "Hag", "Zec", "Mal"}
+            "Oba", "Jon", "Mic", "Nam", "Hab", "Zep", "Hag", "Zec", "Mal"}
 WRITINGS = {"Job", "Psa", "Pro", "Ecc", "Sng", "Rut", "Est",
             "Ezr", "Neh", "1Ch", "2Ch"}
 GOSPELS = {"Mat", "Mrk", "Luk", "Jhn"}

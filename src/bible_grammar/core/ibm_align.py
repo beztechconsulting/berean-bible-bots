@@ -62,6 +62,16 @@ def _extract_lxx_strongs(s: str) -> str:
     return m.group(1) if m else NULL
 
 
+def _target_map() -> dict[tuple, list[tuple]]:
+    """{(book_id, chapter, verse) in English numbering: [(lxx_book_id, ch, v), ...]} via the verse map."""
+    from . import verse_map as _vm
+    vmap = _vm.eng_lxx_verse_frame()
+    targets: dict[tuple, list[tuple]] = {}
+    for r in vmap.itertuples(index=False):
+        targets.setdefault((r.book_id, r.chapter, r.verse), []).append((r.lxx_book_id, r.lxx_chapter, r.lxx_verse))
+    return targets
+
+
 def _build_corpus(
     heb_df: pd.DataFrame,
     lxx_df: pd.DataFrame,
@@ -76,7 +86,10 @@ def _build_corpus(
     heb["tok"] = heb["strongs"].apply(_extract_heb_strongs)
     lxx["tok"] = lxx["strongs"].apply(_extract_lxx_strongs)
 
-    # Group by verse
+    # Group by verse. Hebrew (English numbering) and LXX (Greek numbering) are
+    # paired through the verse map, not by equal references.
+    targets = _target_map()
+
     heb_grouped = heb.groupby(["book_id", "chapter", "verse"])
     lxx_grouped = lxx.groupby(["book_id", "chapter", "verse"])
 
@@ -84,11 +97,10 @@ def _build_corpus(
 
     corpus = []
     for (book, ch, vs), hg in heb_grouped:
-        key = (book, ch, vs)
-        if key not in lxx_dict:
-            continue
+        l_toks: list[str] = []
+        for key in targets.get((book, ch, vs), []):
+            l_toks.extend(lxx_dict.get(key, []))
         h_toks = list(hg["tok"])
-        l_toks = lxx_dict[key]
         if h_toks and l_toks:
             corpus.append((h_toks, l_toks, book, ch, vs))
     return corpus
@@ -197,13 +209,16 @@ def build_word_alignment(
         for k, g in lxx.groupby(["book_id", "chapter", "verse"])
     }
 
+    targets = _target_map()
     rows = []
     for h_toks, l_toks, book, ch, vs in corpus:
         key = (book, ch, vs)
         hg = heb_by_verse.get(key)
-        lg = lxx_by_verse.get(key)
-        if hg is None or lg is None:
+        # LXX rows for the mapped verse(s), in the same order _build_corpus concatenated their tokens
+        l_frames = [lxx_by_verse[k] for k in targets.get(key, []) if k in lxx_by_verse]
+        if hg is None or not l_frames:
             continue
+        lg = pd.concat(l_frames).reset_index(drop=True)
 
         # For each Hebrew word, find best LXX alignment
         # h2g: best Greek for each Hebrew

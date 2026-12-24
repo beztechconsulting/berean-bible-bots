@@ -22,6 +22,7 @@ from __future__ import annotations
 from pathlib import Path
 import pandas as pd
 from ..core import db as _db
+from ..core import verse_map as _vm
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 _XREF_FILE = _REPO_ROOT / "scrollmapper-data" / "sources_backup" / "extras" / "cross_references.txt"
@@ -34,7 +35,7 @@ _SM_TO_BOOK_ID: dict[str, str] = {
     "Ezra": "Ezr", "Neh": "Neh", "Esth": "Est", "Job": "Job", "Ps": "Psa",
     "Prov": "Pro", "Eccl": "Ecc", "Song": "Sng", "Isa": "Isa", "Jer": "Jer",
     "Lam": "Lam", "Ezek": "Ezk", "Dan": "Dan", "Hos": "Hos", "Joel": "Jol",
-    "Amos": "Amo", "Obad": "Oba", "Jonah": "Jon", "Mic": "Mic", "Nah": "Nah",
+    "Amos": "Amo", "Obad": "Oba", "Jonah": "Jon", "Mic": "Mic", "Nah": "Nam",
     "Hab": "Hab", "Zeph": "Zep", "Hag": "Hag", "Zech": "Zec", "Mal": "Mal",
     "Matt": "Mat", "Mark": "Mrk", "Luke": "Luk", "John": "Jhn", "Acts": "Act",
     "Rom": "Rom", "1Cor": "1Co", "2Cor": "2Co", "Gal": "Gal", "Eph": "Eph",
@@ -55,7 +56,7 @@ _OT_IDS = {
     "Gen", "Exo", "Lev", "Num", "Deu", "Jos", "Jdg", "Rut", "1Sa", "2Sa",
     "1Ki", "2Ki", "1Ch", "2Ch", "Ezr", "Neh", "Est", "Job", "Psa", "Pro",
     "Ecc", "Sng", "Isa", "Jer", "Lam", "Ezk", "Dan", "Hos", "Jol", "Amo",
-    "Oba", "Jon", "Mic", "Nah", "Hab", "Zep", "Hag", "Zec", "Mal",
+    "Oba", "Jon", "Mic", "Nam", "Hab", "Zep", "Hag", "Zec", "Mal",
 }
 
 _xref_cache: pd.DataFrame | None = None
@@ -223,12 +224,10 @@ def verse_comparison(
             (words_df["source"] == "TAHOT")
         ][["word", "strongs", "stem", "part_of_speech"]].to_dict("records")
 
-        lxx_words = lxx_df[
-            (lxx_df["book_id"] == ot_b) &
-            (lxx_df["chapter"] == ot_ch) &
-            (lxx_df["verse"] == ot_vs)
-        ][["word", "lemma", "lemma_translit", "strongs", "part_of_speech",
-           "tense", "voice", "mood"]].to_dict("records")
+        # Resolve English → LXX numbering (Psalms, Jeremiah, etc.) via the verse map
+        lxx_words = _vm.lxx_rows_for_eng(lxx_df, ot_b, ot_ch, ot_vs)[
+            ["word", "lemma", "lemma_translit", "strongs", "part_of_speech",
+             "tense", "voice", "mood"]].to_dict("records")
 
         refs.append({
             "ot_ref": f"{ot_b} {ot_ch}:{ot_vs}",

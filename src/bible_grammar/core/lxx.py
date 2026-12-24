@@ -24,7 +24,7 @@ _LXX_TO_BOOK_ID: dict[str, str] = {
     "Qoh":   "Ecc", "Cant":  "Sng", "Isa":   "Isa", "Jer":   "Jer",
     "Lam":   "Lam", "Ezek":  "Ezk", "Dan":   "Dan", "Hos":   "Hos",
     "Joel":  "Jol", "Amos":  "Amo", "Obad":  "Oba", "Jonah": "Jon",
-    "Mic":   "Mic", "Nah":   "Nah", "Hab":   "Hab", "Zeph":  "Zep",
+    "Mic":   "Mic", "Nah":   "Nam", "Hab":   "Hab", "Zeph":  "Zep",
     "Hag":   "Hag", "Zech":  "Zec", "Mal":   "Mal",
 }
 
@@ -119,6 +119,13 @@ def load_lxx() -> pd.DataFrame:
             chapter = int(section[1]) if section and section[1] else 0
             verse = int(section[2]) if section and section[2] else 0
 
+            # Rahlfs' 2 Esdras = Ezra (ch. 1–10) + Nehemiah (ch. 11–23). Split it so
+            # the canonical book codes line up with the Hebrew side.
+            verse_book_id = book_id
+            if lxx_book == "2Esdr" and chapter > 10:
+                verse_book_id = "Neh"
+                chapter -= 10
+
             for word_num, word_node in enumerate(L.d(verse_node, "word"), start=1):
                 sp_raw = F.sp.v(word_node) or ""
                 tns_raw = F.tense.v(word_node) or ""
@@ -131,7 +138,7 @@ def load_lxx() -> pd.DataFrame:
 
                 rows.append({
                     "source":           "LXX",
-                    "book_id":          book_id,
+                    "book_id":          verse_book_id,
                     "lxx_book":         lxx_book,
                     "chapter":          chapter,
                     "verse":            verse,

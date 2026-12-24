@@ -41,6 +41,9 @@ file has the fullest detail (multiple examples, output description).
 | Command | What it does | Usage |
 |---|---|---|
 | `/lxx-consistency` | How uniformly LXX translators render a Hebrew root across books | `/lxx-consistency <strongs> [strongs2 ...]` |
+| `/lxx-divergence` | Where the LXX diverges from the MT: verse-level pluses and minuses, word-level divergence per chapter, lowest-overlap verses, token view of one verse | `/lxx-divergence <book> [chapter] [verse] [Th]` |
+| `/lxx-morph` | How Hebrew verb forms map to Greek verb forms in the LXX and back (qatal → aorist …; aorist subjunctive ← yiqtol …); matrix and heatmap | `/lxx-morph <hebrew-form> [stem] [book]` · `/lxx-morph greek <tense> [voice] [mood]` · `/lxx-morph matrix` |
+| `/verse-map` | Convert a reference between English/KJV, Hebrew/MT and Greek/LXX numbering; show which numbering the LXX edition follows; list verses present in only one text | `/verse-map <book> <ch>:<v> [eng\|heb\|grk]` · `/verse-map <book> profile` · `/verse-map <book> only` |
 
 ## Cross-Corpus and Thematic
 

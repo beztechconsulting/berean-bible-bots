@@ -28,6 +28,7 @@ parallel_words('Gen', 1, 1)
 from __future__ import annotations
 import pandas as pd
 from ..core import db as _db
+from ..core import verse_map as _vm
 from ..core.reference import book_info, BOOKS
 
 _BOOK_ORDER = {b[0]: b[3] for b in BOOKS}
@@ -61,11 +62,7 @@ def _verse_text(df: pd.DataFrame, source: str,
 
 
 def _lxx_verse(lxx_df: pd.DataFrame, book_id: str, chapter: int, verse: int) -> str:
-    rows = lxx_df[
-        (lxx_df["book_id"] == book_id) &
-        (lxx_df["chapter"] == chapter) &
-        (lxx_df["verse"] == verse)
-    ].sort_values("word_num")
+    rows = _vm.lxx_rows_for_eng(lxx_df, book_id, chapter, verse)
     return " ".join(rows["word"].tolist())
 
 
@@ -308,11 +305,7 @@ def parallel_words(
 
         if include_lxx:
             lxx_df = _lxx()
-            lxx_v = lxx_df[
-                (lxx_df["book_id"] == book_id) &
-                (lxx_df["chapter"] == chapter) &
-                (lxx_df["verse"] == verse)
-            ].sort_values("word_num")[
+            lxx_v = _vm.lxx_rows_for_eng(lxx_df, book_id, chapter, verse)[
                 ["word_num", "word", "transliteration", "translation",
                  "lemma", "lemma_translit", "strongs",
                  "tense", "voice", "mood", "part_of_speech"]

@@ -29,6 +29,7 @@ from __future__ import annotations
 import re
 import pandas as pd
 from ..core import db as _db
+from ..core import verse_map as _vm
 from .quotations import nt_quotations
 
 _CONTENT_POS = {'Noun', 'Verb', 'Adjective', 'Adverb'}
@@ -134,12 +135,8 @@ def quotation_align(
         ot_vs = xref['ot_verse']
         ot_ref = f"{ot_b} {ot_ch}:{ot_vs}"
 
-        # LXX verse — build set of normalised strongs present
-        lxx_verse = lxx_df[
-            (lxx_df['book_id'] == ot_b) &
-            (lxx_df['chapter'] == ot_ch) &
-            (lxx_df['verse'] == ot_vs)
-        ]
+        # LXX verse (English → LXX numbering via the verse map) — set of normalised strongs
+        lxx_verse = _vm.lxx_rows_for_eng(lxx_df, ot_b, ot_ch, ot_vs)
         lxx_strongs_set = {
             _norm_g(s)
             for s in lxx_verse['strongs'].dropna()

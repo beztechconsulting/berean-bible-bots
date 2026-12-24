@@ -71,9 +71,15 @@ def build_alignment(
         "lxx_pos", "lxx_tense", "lxx_voice", "lxx_mood",
     ]
 
-    # Cross-join on (book_id, chapter, verse) — every Hebrew word paired with
-    # every Greek word in the same verse
-    merged = heb.merge(lxx, on=["book_id", "chapter", "verse"], how="inner")
+    # Cross-join every Hebrew word with every Greek word in the *corresponding*
+    # verse. The two tables follow different numbering (English vs. Greek), so
+    # the pairing goes through the verse map rather than equal references.
+    from . import verse_map as _vm
+    vmap = _vm.eng_lxx_verse_frame()
+    lxx = lxx.rename(columns={"book_id": "lxx_book_id", "chapter": "lxx_chapter", "verse": "lxx_verse"})
+    merged = (heb.merge(vmap, on=["book_id", "chapter", "verse"], how="inner")
+                 .merge(lxx, on=["lxx_book_id", "lxx_chapter", "lxx_verse"], how="inner")
+                 .drop(columns=["lxx_book_id", "lxx_chapter", "lxx_verse"]))
     return merged
 
 

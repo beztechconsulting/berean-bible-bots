@@ -40,6 +40,7 @@ Maps how OT passages are echoed or quoted in the NT, using alignment data.
 | [Isaiah Intertextuality Network](intertextuality/isa-intertextuality.md) | Isaiah (full book) |
 | [Isaiah 53 Intertextuality Network](intertextuality/isa-53-intertextuality.md) | Isaiah 53 |
 | [Psalms 22 Intertextuality Network](intertextuality/psa-22-intertextuality.md) | Psalms 22 |
+| [LXX–MT Divergence: Pluses, Minuses and the Verb-Form Map](intertextuality/lxx-mt-divergence/lxx-mt-divergence.md) | Whole OT (LXX vs. MT) |
 
 ---
 

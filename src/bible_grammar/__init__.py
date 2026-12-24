@@ -39,6 +39,22 @@ from .lexical.semantic_profile import (
     semantic_profile, print_semantic_profile, save_semantic_profile)
 from .lexical.synonym import compare_synonyms, print_synonym_comparison, synonym_table
 from .intertextuality.quotation_align import quotation_align, print_quotation_align, batch_align
+# ── LXX–MT divergence toolkit (versification, pluses/minuses, form map, recensions) ──
+from .core.versification import (convert as convert_verse, eng_to_grk, eng_to_heb, heb_to_grk,
+                                 heb_to_eng, grk_to_eng, grk_to_heb, hebrew_ref, load_versification)
+from .core.verse_map import (load_verse_map, heb_to_lxx, lxx_to_heb, eng_to_lxx, lxx_to_eng,
+                             mt_only_verses, lxx_only_verses, numbering_profile)
+from .intertextuality.lxx_divergence import (verse_divergence, word_divergence, divergence_summary,
+                                             most_divergent_verses, verse_detail, print_divergence,
+                                             print_verse_detail, divergence_chart)
+from .intertextuality.lxx_morph_map import (load_morph_alignment, hebrew_to_greek_forms,
+                                            greek_to_hebrew_forms, morph_matrix,
+                                            examples as morph_examples, print_hebrew_to_greek,
+                                            print_greek_to_hebrew, print_morph_matrix, morph_heatmap)
+from .intertextuality.lxx_recensions import (daniel_verse_comparison, daniel_chapter_summary,
+                                             most_different_verses, edition_text,
+                                             print_daniel_comparison, print_verse_editions,
+                                             daniel_similarity_chart)
 from .names.divine_names import (divine_name_table, divine_name_summary, divine_name_by_section,
                            print_divine_names, divine_names_chart, divine_names_report,
                            OT_DIVINE_NAMES, NT_DIVINE_NAMES, LXX_DIVINE_NAMES)

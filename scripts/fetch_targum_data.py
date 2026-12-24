@@ -39,7 +39,7 @@ BOOKS = [
     ("Targum_Jonathan_on_Hosea",     "Jonathan", "Hos", 14),
     ("Targum_Jonathan_on_Amos",      "Jonathan", "Amo",  9),
     ("Targum_Jonathan_on_Micah",     "Jonathan", "Mic",  7),
-    ("Targum_Jonathan_on_Nahum",     "Jonathan", "Nah",  3),
+    ("Targum_Jonathan_on_Nahum",     "Jonathan", "Nam",  3),
     ("Targum_Jonathan_on_Habakkuk",  "Jonathan", "Hab",  3),
     ("Targum_Jonathan_on_Zechariah", "Jonathan", "Zec", 14),
     # Targum to Psalms
