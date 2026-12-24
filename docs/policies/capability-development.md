@@ -1,16 +1,18 @@
 ---
 type: policy
 scope: berean-bible-bots
-status: draft
+status: active
 created: 2026-09-10
-version: "0.1"
+updated: 2026-12-24
+version: "1.0"
 foundry-ref: "Operating Agreement F-1.7 §5 (Quality Standards) — Documentation as Teaching (Rationale Rule); Verification Honesty"
 ---
 
 # Capability Development Policy
 
-**Status: draft.** This project's Foundry alignment is still in progress — this document
-is one piece of that ongoing work, not a finished artifact. Expect it to change.
+**Status: active** (promoted 2026-12-24). Version 1.0 adds the notebook requirement and
+the single "done" checklist below; both were missing when PR #717 shipped four analysis
+tools without a notebook. See issue #719.
 
 This is the implementation/testing/documentation standard for an **analysis capability** —
 a Python module under `src/bible_grammar/` paired with its `.claude/commands/*.md` slash
@@ -23,6 +25,26 @@ capabilities have a committed test that verifies behavior against real corpus da
 Scope note, mirroring Foundry's own `documentation-standard.md`: this policy governs
 durable capability artifacts (code, docs, tests) — not code comments, commit messages, or
 conversational output during a session.
+
+---
+
+## The "Done" Checklist
+
+A capability is done when **all seven** of these exist. Nothing else in this document
+adds to the list; the sections below only say what each item must contain.
+
+| # | Artifact | Where | Checked by |
+|---|---|---|---|
+| 1 | Python module | `src/bible_grammar/<subpackage>/<name>.py`, exported from `__init__.py` | flake8, mypy |
+| 2 | Slash command | `.claude/commands/<name>.md` | `scripts/validate_capabilities.py` (issue #721) |
+| 3 | Feature documentation | a `##` section in `docs/features.md` with a `**Slash command:**` line and a `Notebook:` line | `validate_capabilities.py` |
+| 4 | Command cheat-sheet row | `docs/commands.md` | `validate_capabilities.py` |
+| 5 | README bullet | `README.md` Feature Summary, only for a new category-level capability | manual |
+| 6 | Behavioral test | `tests/unit/` or `tests/integration/`, run against real corpus data | pytest, coverage ratchet |
+| 7 | Notebook section | a section in a notebook under `notebooks/`, executed with outputs, registered in `scripts/build_mkdocs.py` and `notebooks/README.md` | `validate_capabilities.py` |
+
+The pull request that adds or changes a capability lists these seven items in its
+description and says which were touched.
 
 ---
 
@@ -60,6 +82,27 @@ A capability is not documented until all three of these exist:
 3. **`README.md`'s Feature Summary`** — a bullet, but only when the capability represents a
    new category-level capability, not for every incremental command (bar: does it expand
    what a reader scanning the Feature Summary alone would know exists).
+
+---
+
+## Notebook Requirements
+
+Notebooks are the interactive teaching surface of the project and the way students and
+non-programmers meet a capability, so a capability without one is invisible to most of its
+audience. A capability is not demonstrated until:
+
+1. It has a **section in a Jupyter notebook** under `notebooks/<corpus>/<topic>/`. A new
+   notebook is right when the capability opens a new topic (as `lxx_mt_divergence.ipynb`
+   did for LXX–MT divergence); otherwise add a section to the notebook that already covers
+   the topic. The section states the question the tool answers, runs the tool on a real
+   passage, and shows the result.
+2. The notebook is **executed with outputs stored** (`jupyter nbconvert --execute --inplace`),
+   because the site renders notebooks statically (`mkdocs-jupyter` with `execute: false`).
+   Re-execute when the capability's output changes.
+3. The notebook carries the standard **Colab setup cell** (run `scripts/inject_colab_setup.py`).
+4. It is **registered** in `NOTEBOOK_SECTIONS` in `scripts/build_mkdocs.py` and in the table
+   in `notebooks/README.md`, and the capability's `docs/features.md` section carries a
+   `Notebook:` line naming it.
 
 ---
 
@@ -106,9 +149,9 @@ immediately.
 
 ## Review Cadence
 
-- **Per-capability:** this policy's three requirement sections are the acceptance bar for
-  calling a new capability "done" — reference them in the PR description.
-- **Policy review:** revisit when Foundry's own OA or standards change in a way that affects
-  the cited sections, or when this project's broader Foundry-alignment work reaches a
-  checkpoint (this doc moves from `status: draft` to `status: active` at that point, mirroring
-  `docs/policies/autonomous-actions.md`).
+- **Per-capability:** the "Done" checklist is the acceptance bar for calling a new capability
+  done — reference it in the PR description.
+- **Mechanical check:** `scripts/validate_capabilities.py` (issue #721) cross-checks the
+  capability registry against the repo in CI; a failure there is a failure of this policy.
+- **Policy review:** revisit when the capability registry or the project ontology (issue #724)
+  changes what a capability is, or at the start of each course term.

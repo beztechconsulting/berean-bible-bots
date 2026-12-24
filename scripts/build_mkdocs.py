@@ -440,6 +440,7 @@ def build_nav() -> list:
     # Courses nav block is inserted by scripts/build_courses.py (update_nav)
     nav.extend(build_study_helps())
     nav.append({"Research Library": [{"Overview": "research/index.md"}]})
+    nav.extend(build_policies())
     nav.append({"API Reference": "reference/index.md"})
     return nav
 
@@ -495,6 +496,75 @@ def copy_static_assets() -> None:
         src = REPO / "docs" / fname
         if src.exists():
             shutil.copy2(src, MKDOCS_SRC / fname)
+
+
+# ── Standards & Policies ──────────────────────────────────────────────────────
+# docs/policies/ and docs/curriculum/ are the hand-authored sources (see
+# docs/policies/index.md); mkdocs_src/policies/ and mkdocs_src/curriculum/ are
+# generated copies (gitignored).  mkdocs_src/standards/ is served directly.
+# Before 2026-12-24 the "Standards & Policies" nav block was hand-maintained and
+# every run of this script silently deleted it (issue #719).
+
+POLICY_PAGES: list = [
+    ("index.md", "Overview"),
+    ("autonomous-actions.md", "Autonomous Actions"),
+    ("agent-identity.md", "Agent Identity & PR Workflow"),
+    ("capability-development.md", "Capability Development"),
+    ("test-coverage.md", "Test Coverage"),
+    ("session-content-pages.md", "Session Content Pages"),
+]
+
+STANDARD_PAGES: list = [
+    ("index.md", "Overview"),
+    ("exercises.md", "Exercise Standards"),
+    ("lessons.md", "Lesson Standards"),
+    ("reports.md", "Report Standards"),
+    ("language.md", "Language & Display"),
+]
+
+CURRICULUM_PAGES: list = [
+    ("index.md", "Overview"),
+    ("bbh.md", "BBH Chapter Map"),
+    ("bbg.md", "BBG Chapter Map"),
+    ("bba.md", "BBA Chapter Map"),
+]
+
+
+def _copy_docs_dir(name: str) -> None:
+    """Replace mkdocs_src/<name>/ with a copy of docs/<name>/."""
+    src = REPO / "docs" / name
+    dst = MKDOCS_SRC / name
+    if not src.is_dir():
+        return
+    if dst.exists():
+        shutil.rmtree(dst)
+    shutil.copytree(src, dst)
+
+
+def _page_entries(folder: str, pages: list) -> list:
+    entries = []
+    for fname, title in pages:
+        if (MKDOCS_SRC / folder / fname).exists():
+            entries.append({title: f"{folder}/{fname}"})
+    return entries
+
+
+def build_policies() -> list:
+    """Copy policies and curriculum pages into mkdocs_src and return the
+    'Standards & Policies' nav block."""
+    _copy_docs_dir("policies")
+    _copy_docs_dir("curriculum")
+    block: list = []
+    standards = _page_entries("standards", STANDARD_PAGES)
+    policies = _page_entries("policies", POLICY_PAGES)
+    curriculum = _page_entries("curriculum", CURRICULUM_PAGES)
+    if standards:
+        block.append({"Content Standards": standards})
+    if policies:
+        block.append({"Policies": policies})
+    if curriculum:
+        block.append({"Curriculum": curriculum})
+    return [{"Standards & Policies": block}] if block else []
 
 
 def build_api_reference() -> None:

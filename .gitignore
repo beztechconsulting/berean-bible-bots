@@ -39,6 +39,8 @@ mkdocs_out/
 # and are not committed.
 mkdocs_src/lessons/
 mkdocs_src/notebooks/
+mkdocs_src/policies/
+mkdocs_src/curriculum/
 mkdocs_src/reports/
 mkdocs_src/assets/
 mkdocs_src/javascripts/

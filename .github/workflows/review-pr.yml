@@ -49,9 +49,9 @@ jobs:
         # calling build_reports() directly rather than build_mkdocs.py's main():
         # main() also clears mkdocs_nav.yml's generated Courses section, which is
         # then only correctly refilled if build_courses.py runs right after it —
-        # order-dependent, and it also unconditionally wipes the HAND-MAINTAINED
-        # "Standards & Policies" nav section, which no build script knows how to
-        # regenerate. build_reports() alone only writes mkdocs_src/reports/ and
+        # order-dependent. (Until 2026-12-24 it also wiped the then hand-maintained
+        # "Standards & Policies" nav section; build_policies() now generates it.)
+        # build_reports() alone only writes mkdocs_src/reports/ and
         # never touches mkdocs_nav.yml at all — verified in an isolated git
         # worktree (not this repo's real working tree) that it fixes the target
         # validate_links warning with zero side effects on nav.yml.
@@ -59,8 +59,12 @@ jobs:
           python3 -c "
           import sys
           sys.path.insert(0, 'scripts')
-          from build_mkdocs import build_reports
+          from build_mkdocs import build_reports, build_policies
           build_reports()
+          # build_policies() copies docs/policies/ and docs/curriculum/ into
+          # mkdocs_src/ (gitignored) so validate_links can resolve the standards
+          # index's links to them; it only returns a nav list, never writes nav.yml.
+          build_policies()
           "
 
       - name: Build generated studies content

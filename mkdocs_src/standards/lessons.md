@@ -1,6 +1,6 @@
 # Lesson Standards
 
-This document specifies the required structure and conventions for all lesson content (BBH, BBG, BBA). See `CLAUDE.md` for the full chapter maps and chapter-numbering verification rules.
+This document specifies the required structure and conventions for all lesson content (BBH, BBG, BBA). See the curriculum pages (`docs/curriculum/bbh.md`, `bbg.md`, `bba.md`) for the full chapter maps and chapter-numbering verification rules.
 
 ## Contents
 
