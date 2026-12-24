@@ -106,7 +106,7 @@ class TestYareGovernance:
 # ── print_* wrapper ────────────────────────────────────────────────────────────
 
 class TestPrintVerbGovernance:
-    def test_prints_all_three_sections_for_batach(self, capsys) -> None:
+    def test_prints_all_three_sections_for_batach(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         print_verb_governance('H0982')
         out = capsys.readouterr().out

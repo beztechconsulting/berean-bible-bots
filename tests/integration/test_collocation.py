@@ -65,7 +65,7 @@ class TestCollocationsGreekNT:
 
 
 class TestPrintCollocations:
-    def test_prints_real_output(self, capsys) -> None:
+    def test_prints_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         # Observed: top row is H559 (אָמַר), matching TestCollocationsHebrewOT.
         _skip_if_missing()
         print_collocations('H7965', corpus='OT', top_n=5)

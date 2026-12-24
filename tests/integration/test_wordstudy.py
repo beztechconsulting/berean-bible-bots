@@ -91,7 +91,7 @@ class TestResolveStrongs:
 
 
 class TestPrintWordStudy:
-    def test_prints_real_output(self, capsys) -> None:
+    def test_prints_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         print_word_study('H7965')
         out = capsys.readouterr().out

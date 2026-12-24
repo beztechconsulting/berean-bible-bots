@@ -44,7 +44,7 @@ class TestFindCourseDirAndListCourseIds:
         (instance / "instance.yml").write_text("id: bbh-2026.1\n")
         return instance
 
-    def test_finds_direct_ungrouped_course(self, tmp_path: Path, monkeypatch) -> None:
+    def test_finds_direct_ungrouped_course(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(ns, "_COURSES_DIR", tmp_path)
         course_dir = tmp_path / "solo-course"
         course_dir.mkdir()
@@ -52,7 +52,9 @@ class TestFindCourseDirAndListCourseIds:
 
         assert ns._find_course_dir("solo-course") == course_dir
 
-    def test_missing_course_raises_systemexit_listing_available(self, tmp_path: Path, monkeypatch) -> None:
+    def test_missing_course_raises_systemexit_listing_available(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         monkeypatch.setattr(ns, "_COURSES_DIR", tmp_path)
         course_dir = tmp_path / "solo-course"
         course_dir.mkdir()
@@ -62,7 +64,7 @@ class TestFindCourseDirAndListCourseIds:
             ns._find_course_dir("does-not-exist")
 
     def test_list_course_ids_returns_group_name_when_course_yml_present(
-        self, tmp_path: Path, monkeypatch
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         # A group directory with its own course.yml (like the real
         # data/courses/bbh/) is itself listed, not descended into — the
@@ -72,7 +74,7 @@ class TestFindCourseDirAndListCourseIds:
         assert ns._list_course_ids() == "bbh"
 
     def test_list_course_ids_descends_into_ungrouped_subdirs(
-        self, tmp_path: Path, monkeypatch
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         # Without a course.yml at the group level, descend one level to
         # find real instance directories.

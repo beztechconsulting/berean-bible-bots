@@ -70,7 +70,7 @@ class TestParallelWords:
 
 
 class TestPrintParallel:
-    def test_prints_real_output(self, capsys) -> None:
+    def test_prints_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         print_parallel('Gen', 1, 1, end_verse=3)
         out = capsys.readouterr().out

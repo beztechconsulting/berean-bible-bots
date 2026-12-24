@@ -155,7 +155,7 @@ class TestTheologyProfile:
 
 
 class TestPrintFunctions:
-    def test_print_functions_produce_real_output(self, capsys) -> None:
+    def test_print_functions_produce_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         fns = (
             print_ot_domain_overview,
@@ -173,7 +173,7 @@ class TestPrintFunctions:
 
 
 class TestChartFunctions:
-    def test_chart_functions_produce_real_pngs(self, tmp_path, monkeypatch) -> None:
+    def test_chart_functions_produce_real_pngs(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         _skip_if_missing()
         monkeypatch.setattr(_mod, '_CHART_DIR', tmp_path)
         fns = (

@@ -53,7 +53,7 @@ class TestQuotationAlign:
 
 
 class TestPrintQuotationAlign:
-    def test_prints_real_output(self, capsys) -> None:
+    def test_prints_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         print_quotation_align('Mat', 4, 4)
         out = capsys.readouterr().out

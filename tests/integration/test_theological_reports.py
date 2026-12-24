@@ -84,7 +84,7 @@ class TestRunAllTheologicalReports:
 
 
 class TestPrintAllTrajectories:
-    def test_prints_real_output_for_selected_term(self, capsys) -> None:
+    def test_prints_real_output_for_selected_term(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         print_all_trajectories(keys=['shalom'])
         out = capsys.readouterr().out
@@ -94,7 +94,7 @@ class TestPrintAllTrajectories:
 
 
 class TestPrintTheologicalSummary:
-    def test_prints_a_row_per_term(self, capsys) -> None:
+    def test_prints_a_row_per_term(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         print_theological_summary()
         out = capsys.readouterr().out

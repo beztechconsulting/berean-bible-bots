@@ -231,7 +231,7 @@ def chart_nt_prep_breakdown(constructions: pd.DataFrame) -> Path:
                fontsize=8.5, bbox_to_anchor=(0.5, -0.05))
     fig.suptitle('"In the Name of" — Whose Name? by Preposition',
                  fontsize=11, fontweight='bold')
-    plt.tight_layout(rect=[0, 0.08, 1, 1])
+    plt.tight_layout(rect=(0, 0.08, 1, 1))
     out = REPORT_DIR / 'name-nt-prep-breakdown.png'
     fig.savefig(out, dpi=150, bbox_inches='tight')
     plt.close(fig)

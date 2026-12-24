@@ -46,7 +46,7 @@ class TestIntertextuality:
 
 
 class TestPrintIntertextuality:
-    def test_prints_real_output(self, capsys) -> None:
+    def test_prints_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         print_intertextuality('Psa', chapter=110, min_votes=20)
         out = capsys.readouterr().out
@@ -54,7 +54,7 @@ class TestPrintIntertextuality:
         assert 'Matthew 22:44' in out
         assert 'Hebrews' in out
 
-    def test_empty_result_prints_a_clear_message(self, capsys) -> None:
+    def test_empty_result_prints_a_clear_message(self, capsys: pytest.CaptureFixture[str]) -> None:
         # An absurdly high min_votes threshold should print the "no
         # citations found" fallback rather than crash on an empty df.
         _skip_if_missing()

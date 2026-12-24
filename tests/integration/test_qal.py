@@ -113,7 +113,7 @@ class TestQalSemanticCategories:
 
 
 class TestQalReport:
-    def test_writes_a_real_markdown_report(self, tmp_path: Path, monkeypatch) -> None:
+    def test_writes_a_real_markdown_report(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         # qal_report() generates its embedded charts internally via the
         # shared StemAnalysis instance's real _chart_dir — redirect it too,
         # or this silently writes real PNGs into the tracked output/ tree.
@@ -127,7 +127,7 @@ class TestQalReport:
 
 
 class TestPrintFunctions:
-    def test_print_functions_produce_real_output(self, capsys) -> None:
+    def test_print_functions_produce_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         fns = (
             print_qal_overview,
@@ -146,7 +146,7 @@ class TestPrintFunctions:
 
 
 class TestChartFunctions:
-    def test_chart_functions_produce_real_pngs(self, tmp_path, monkeypatch) -> None:
+    def test_chart_functions_produce_real_pngs(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         _skip_if_missing()
         monkeypatch.setattr(_mod._ANALYSIS, '_chart_dir', tmp_path)
         fns = (

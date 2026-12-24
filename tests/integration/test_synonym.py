@@ -63,7 +63,7 @@ class TestCompareSynonyms:
 
 
 class TestPrintSynonymComparison:
-    def test_prints_real_output(self, capsys) -> None:
+    def test_prints_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         # Observed: 211 occurrences for H0157, 11 for H2836, matching
         # TestCompareSynonyms's ground truth.
         _skip_if_missing()

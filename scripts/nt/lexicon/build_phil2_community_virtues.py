@@ -22,6 +22,7 @@ from __future__ import annotations
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 import matplotlib
 matplotlib.use('Agg')
@@ -68,7 +69,7 @@ def kjv_text(book: str, ch: int, vs: int) -> str:
 # Each entry: (strongs, lemma, translit, gloss, clause, kjv_render,
 #              etymology, semantic_note, ot_concept, theological_note,
 #              heb_roots)
-TERMS = [
+TERMS: list[dict[str, Any]] = [
     {
         'strongs': 'G3874',
         'lemma': 'παράκλησις',

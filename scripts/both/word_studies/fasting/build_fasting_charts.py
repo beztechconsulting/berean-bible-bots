@@ -101,7 +101,7 @@ verb2 = verb.copy()
 verb2['label'] = verb2['morph'].apply(morph_label)
 ct2 = verb2['label'].value_counts().sort_values()
 
-colors2 = plt.cm.Blues([0.3 + 0.55 * i / max(len(ct2) - 1, 1) for i in range(len(ct2))])
+colors2 = matplotlib.colormaps['Blues']([0.3 + 0.55 * i / max(len(ct2) - 1, 1) for i in range(len(ct2))])
 
 fig2, ax2 = plt.subplots(figsize=(9, 5))
 bars2 = ax2.barh(ct2.index, ct2.values, color=colors2)

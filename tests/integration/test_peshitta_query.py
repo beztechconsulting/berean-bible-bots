@@ -16,7 +16,7 @@ try:
     from bible_grammar.core.peshitta_query import query_peshitta
     _AVAILABLE = True
 except ImportError:
-    query_peshitta = None  # type: ignore[assignment]
+    query_peshitta = None
     _AVAILABLE = False
 
 _SYRNT_TF = Path(__file__).resolve().parents[2] / "syrnt" / "tf" / "0.1"

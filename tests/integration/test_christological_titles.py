@@ -52,7 +52,7 @@ class TestTitleCountsGospels:
 
 
 class TestPrintTitleCounts:
-    def test_prints_real_output(self, capsys) -> None:
+    def test_prints_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         print_title_counts(scope='gospels')
         out = capsys.readouterr().out

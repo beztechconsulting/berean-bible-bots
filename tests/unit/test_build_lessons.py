@@ -3,6 +3,7 @@ functions (against tmp fixtures, not real repo content). Per
 docs/policies/test-coverage.md's priority plan (issue #676, Phase 2).
 """
 
+import pytest
 import sys
 from pathlib import Path
 
@@ -50,7 +51,7 @@ class TestMdTitle:
 
 
 class TestReadChapterYml:
-    def test_reads_real_yaml_file(self, tmp_path: Path, monkeypatch) -> None:
+    def test_reads_real_yaml_file(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(bl, "_LESSONS", tmp_path)
         ch_dir = tmp_path / "bbh" / "ch26"
         ch_dir.mkdir(parents=True)
@@ -59,7 +60,7 @@ class TestReadChapterYml:
         data = bl._read_chapter_yml("bbh", "ch26")
         assert data == {"chapter": 26, "title": "Hophal Strong"}
 
-    def test_missing_file_returns_empty_dict(self, tmp_path: Path, monkeypatch) -> None:
+    def test_missing_file_returns_empty_dict(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(bl, "_LESSONS", tmp_path)
         assert bl._read_chapter_yml("bbh", "ch99") == {}
 

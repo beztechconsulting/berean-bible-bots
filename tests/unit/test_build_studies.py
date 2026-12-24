@@ -4,6 +4,7 @@ plan (issue #676, Phase 2). _update_nav() is tested against a tmp copy of
 mkdocs_nav.yml (via monkeypatching _NAV_PATH), never the real tracked file.
 """
 
+import pytest
 import sys
 from pathlib import Path
 
@@ -20,7 +21,9 @@ class TestBuildPsalm119Nav:
         assert "studies/psalm-119/analysis/psalm-119-report.md" in nav
         assert "- The Armor of God — Ephesians 6:10–18:\n" in nav
 
-    def test_only_lists_stanzas_whose_memorization_dir_exists(self, monkeypatch, tmp_path) -> None:
+    def test_only_lists_stanzas_whose_memorization_dir_exists(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    ) -> None:
         # With no memorization directories at all, no per-stanza lines
         # should appear — just the fixed structure.
         monkeypatch.setattr(bs, "_MKDOCS_STUDIES", tmp_path)
@@ -30,7 +33,7 @@ class TestBuildPsalm119Nav:
 
 
 class TestUpdateNav:
-    def test_replaces_content_between_sentinels(self, tmp_path, monkeypatch) -> None:
+    def test_replaces_content_between_sentinels(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         nav_file = tmp_path / "mkdocs_nav.yml"
         nav_file.write_text(
             "- Home: index.md\n"
@@ -49,7 +52,9 @@ class TestUpdateNav:
         assert "- Home: index.md" in result
         assert "- API Reference: reference/index.md" in result
 
-    def test_inserts_before_api_reference_when_sentinel_absent(self, tmp_path, monkeypatch) -> None:
+    def test_inserts_before_api_reference_when_sentinel_absent(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         # Simulates the nav having just been rewritten by build_mkdocs.py,
         # which strips the sentinel markers along with everything else.
         nav_file = tmp_path / "mkdocs_nav.yml"

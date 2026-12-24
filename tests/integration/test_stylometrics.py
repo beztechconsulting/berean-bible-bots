@@ -127,7 +127,7 @@ class TestStyleComparison:
 
 
 class TestPrintFunctions:
-    def test_print_functions_produce_real_output(self, capsys) -> None:
+    def test_print_functions_produce_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_ot_missing()
         _skip_if_nt_missing()
         fns = (
@@ -142,7 +142,7 @@ class TestPrintFunctions:
             out = capsys.readouterr().out
             assert len(out.strip()) > 30, f"{fn} produced no real output"
 
-    def test_print_profile_handles_unknown_book_gracefully(self, capsys) -> None:
+    def test_print_profile_handles_unknown_book_gracefully(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_ot_missing()
         print_style_profile('NotARealBook', lang='H')
         out = capsys.readouterr().out
@@ -150,7 +150,7 @@ class TestPrintFunctions:
 
 
 class TestChartFunctions:
-    def test_chart_functions_produce_real_pngs(self, tmp_path, monkeypatch) -> None:
+    def test_chart_functions_produce_real_pngs(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         _skip_if_ot_missing()
         _skip_if_nt_missing()
         monkeypatch.setattr(_mod, '_CHART_DIR', tmp_path)

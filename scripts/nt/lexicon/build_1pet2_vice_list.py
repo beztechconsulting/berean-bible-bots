@@ -22,6 +22,7 @@ from __future__ import annotations
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 import matplotlib
 matplotlib.use('Agg')
@@ -92,7 +93,7 @@ def _get_heb_root(s: str) -> str:
 
 # ── Term catalogue ─────────────────────────────────────────────────────────────
 
-TERMS = [
+TERMS: list[dict[str, Any]] = [
     {
         'strongs': 'G2549',
         'greek': 'κακία',

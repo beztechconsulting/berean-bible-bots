@@ -4,6 +4,7 @@ The chromadb/openai client code (_get_collection) needs real API
 credentials and isn't tested here — only the manifest and chunking logic.
 """
 
+import pytest
 import sys
 from pathlib import Path
 
@@ -51,11 +52,11 @@ class TestChunkText:
 
 
 class TestManifest:
-    def test_load_missing_manifest_returns_empty_dict(self, tmp_path: Path, monkeypatch) -> None:
+    def test_load_missing_manifest_returns_empty_dict(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(irl, "_MANIFEST_PATH", tmp_path / "manifest.json")
         assert irl._load_manifest() == {}
 
-    def test_save_then_load_roundtrips(self, tmp_path: Path, monkeypatch) -> None:
+    def test_save_then_load_roundtrips(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(irl, "_MANIFEST_PATH", tmp_path / "manifest.json")
         data = {"doc.pdf": {"hash": "abc123", "chunks": 5}}
         irl._save_manifest(data)

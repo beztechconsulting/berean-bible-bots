@@ -43,7 +43,7 @@ class TestVerseRefs:
 
 
 class TestRenderVersePark:
-    def test_genesis_1_1_produces_a_real_png(self, tmp_path) -> None:
+    def test_genesis_1_1_produces_a_real_png(self, tmp_path: Path) -> None:
         # No reportlab/font dependency here — render_verse_park uses
         # matplotlib (Agg backend), a hard, always-installed dependency,
         # unlike exercise_pdf/'s reportlab-based PDF generation.

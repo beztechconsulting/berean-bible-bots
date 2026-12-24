@@ -24,7 +24,7 @@ try:
     import build_bbg_exercises as bbg
     _AVAILABLE = True
 except ImportError:
-    bbg = None  # type: ignore[assignment]
+    bbg = None
     _AVAILABLE = False
 
 

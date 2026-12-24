@@ -2,6 +2,7 @@
 import matplotlib; matplotlib.use('Agg')  # noqa: E702
 import matplotlib.pyplot as plt
 from pathlib import Path
+import pandas as pd
 from bible_grammar.lexical.hapax import hapax_summary
 
 REPORT = Path('output/reports/both/lexicon/hapax-legomena-by-book.md')
@@ -14,7 +15,7 @@ ot_df = hapax_summary(corpus='OT')
 nt_df = hapax_summary(corpus='NT')
 
 
-def _bar(df, title, path):
+def _bar(df: pd.DataFrame, title: str, path: Path) -> None:
     fig, ax = plt.subplots(figsize=(13, 6))
     ax.bar(df['book'], df['hapax_count'], color='#2b8cbe', edgecolor='white')
     ax.set_title(title, fontsize=12, fontweight='bold')

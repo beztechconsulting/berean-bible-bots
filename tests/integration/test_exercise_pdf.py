@@ -14,6 +14,7 @@ guard used elsewhere.
 
 import sys
 from pathlib import Path
+from typing import Any, Callable
 
 import pytest
 
@@ -53,7 +54,7 @@ def _assert_real_pdf(path: str, *, min_pages: int = 1, min_bytes: int = 5000) ->
 
 
 class TestBBHExercisePDF:
-    def test_ch1_letter_recognition_generates_a_real_pdf(self, tmp_path) -> None:
+    def test_ch1_letter_recognition_generates_a_real_pdf(self, tmp_path: Path) -> None:
         _skip_if_missing()
         from bible_grammar.exercise_pdf.bbh import build_ch1_letter_recognition
         path = build_ch1_letter_recognition(out_dir=str(tmp_path))
@@ -61,7 +62,7 @@ class TestBBHExercisePDF:
 
 
 class TestBBGExercisePDF:
-    def test_ch3_alphabet_drill_generates_a_real_pdf(self, tmp_path) -> None:
+    def test_ch3_alphabet_drill_generates_a_real_pdf(self, tmp_path: Path) -> None:
         _skip_if_missing()
         from bible_grammar.exercise_pdf.bbg import build_bbg_ch3_alphabet_drill
         path = build_bbg_ch3_alphabet_drill(out_dir=str(tmp_path))
@@ -69,7 +70,7 @@ class TestBBGExercisePDF:
 
 
 class TestBBAExercisePDF:
-    def test_ch1_letter_recognition_generates_a_real_pdf(self, tmp_path) -> None:
+    def test_ch1_letter_recognition_generates_a_real_pdf(self, tmp_path: Path) -> None:
         _skip_if_missing()
         from bible_grammar.exercise_pdf.bba import build_bba_ch1_letter_recognition
         path = build_bba_ch1_letter_recognition(out_dir=str(tmp_path))
@@ -116,7 +117,8 @@ class TestAllBuildersProduceValidPdfs:
         "modname,name,fn", _ALL_BUILDERS,
         ids=[f"{m}:{n}" for m, n, _ in _ALL_BUILDERS],
     )
-    def test_builder_produces_valid_pdf(self, tmp_path, modname, name, fn) -> None:
+    def test_builder_produces_valid_pdf(self, tmp_path: Path, modname: str, name: str,
+                                        fn: Callable[..., Any] | None) -> None:
         _skip_if_missing()
         if fn is None:
             pytest.skip("reportlab not installed")
@@ -127,7 +129,7 @@ class TestAllBuildersProduceValidPdfs:
 
 
 class TestForceRebuildBehavior:
-    def test_skips_regeneration_when_file_exists(self, tmp_path, monkeypatch) -> None:
+    def test_skips_regeneration_when_file_exists(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         # _build_exercise_pdf's documented behavior: skip regeneration if the
         # file already exists and PDF_FORCE_REBUILD is not set — this is how
         # the batch rebuild in __main__.py avoids redoing all ~200 PDFs

@@ -2,6 +2,7 @@
 import matplotlib; matplotlib.use('Agg')  # noqa: E702
 import matplotlib.pyplot as plt
 from pathlib import Path
+import pandas as pd
 from bible_grammar.lexical.stats import verb_stems_by_book
 
 CHARTS = Path('output/charts/ot/verbs')
@@ -17,7 +18,7 @@ STEM_COLORS = {
 }
 
 
-def _stacked_bar(data, title, path):
+def _stacked_bar(data: pd.DataFrame, title: str, path: Path) -> None:
     books = data['book'].tolist()
     stems_present = [s for s in STEMS if s in data.columns]
     bottoms = [0.0] * len(books)
@@ -48,11 +49,11 @@ _stacked_bar(torah, 'Hebrew Verb Stems in Torah Books', CHARTS / 'torah_verb_ste
 # OT total bar
 ot_total_by_stem = df_all[[s for s in STEMS if s in df_all.columns]].sum()
 fig, ax = plt.subplots(figsize=(9, 5))
-ax.bar(ot_total_by_stem.index, ot_total_by_stem.values,
-       color=[STEM_COLORS.get(s, '#aaa') for s in ot_total_by_stem.index], edgecolor='white')
+total_bars = ax.bar(ot_total_by_stem.index, ot_total_by_stem.values,
+                    color=[STEM_COLORS.get(s, '#aaa') for s in ot_total_by_stem.index], edgecolor='white')
 ax.set_title('Hebrew Verb Stems — Entire Old Testament', fontsize=12, fontweight='bold')
 ax.set_ylabel('Token count')
-for bar, v in zip(ax.patches, ot_total_by_stem.values):
+for bar, v in zip(total_bars, ot_total_by_stem.values):
     ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 50,
             f'{int(v):,}', ha='center', fontsize=9)
 fig.tight_layout()
@@ -74,7 +75,7 @@ plt.close(fig)
 print(f"Chart: {CHARTS / 'ot-verb-stems-pie.png'}")
 
 
-def _report(title, chart_rel, report_path, extra_lines=None):
+def _report(title: str, chart_rel: str, report_path: Path, extra_lines: list[str] | None = None) -> None:
     lines = [
         f'# {title}',
         '',

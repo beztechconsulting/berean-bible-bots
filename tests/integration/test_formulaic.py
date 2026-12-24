@@ -175,7 +175,7 @@ class TestFormulaBookDistribution:
 
 
 class TestPrintFunctions:
-    def test_print_functions_produce_real_output(self, capsys) -> None:
+    def test_print_functions_produce_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_ot_missing()
         fns = (
             lambda: print_formula_concordance(HEBREW_FORMULAS['ko_amar_yhwh']['pattern'], lang='H'),
@@ -193,7 +193,7 @@ class TestPrintFunctions:
 
 
 class TestChartFunctions:
-    def test_chart_functions_produce_real_pngs(self, tmp_path, monkeypatch) -> None:
+    def test_chart_functions_produce_real_pngs(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         _skip_if_ot_missing()
         monkeypatch.setattr(_mod, '_CHART_DIR', tmp_path)
         out1 = formula_book_chart(HEBREW_FORMULAS['ko_amar_yhwh']['pattern'], lang='H')
@@ -206,7 +206,7 @@ class TestChartFunctions:
         assert Path(out2).exists()
         assert Path(out2).stat().st_size > 0
 
-    def test_chart_returns_none_for_unknown_formula_key(self, tmp_path, monkeypatch) -> None:
+    def test_chart_returns_none_for_unknown_formula_key(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         _skip_if_ot_missing()
         monkeypatch.setattr(_mod, '_CHART_DIR', tmp_path)
         assert formula_chapter_chart('Jer', 'not_a_real_key', lang='H') is None

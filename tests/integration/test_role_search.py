@@ -89,7 +89,7 @@ class TestObjectVerbs:
 # ── print_*, chart, comparison, and report wrappers ────────────────────────────
 
 class TestPrintRoleSummary:
-    def test_prints_real_output(self, capsys) -> None:
+    def test_prints_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         print_role_summary('H1254', 'OT')
         out = capsys.readouterr().out
@@ -98,7 +98,7 @@ class TestPrintRoleSummary:
 
 
 class TestPrintObjectSummary:
-    def test_prints_real_output(self, capsys) -> None:
+    def test_prints_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         print_object_summary(['H3068', 'H0430'], 'OT', books=['Gen'])
         out = capsys.readouterr().out

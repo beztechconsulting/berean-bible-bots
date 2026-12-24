@@ -2,6 +2,7 @@
 import matplotlib; matplotlib.use('Agg')  # noqa: E702
 import matplotlib.pyplot as plt
 from pathlib import Path
+import pandas as pd
 from bible_grammar.lexical.stats import verb_stems_by_book, greek_verb_forms
 
 REPORT = Path('output/reports/ot/verbs/verb-morphology-by-book.md')
@@ -18,7 +19,8 @@ STEMS = ['qal', 'niphal', 'piel', 'pual', 'hiphil', 'hophal', 'hithpael']
 STEM_COLORS = ['#4292c6', '#2ca25f', '#fd8d3c', '#9e9ac8', '#d62728', '#a65628', '#e7298a']
 
 
-def _grouped_bar(data, cats, colors, title, path, ylabel='Count'):
+def _grouped_bar(data: pd.DataFrame, cats: list[str], colors: list[str], title: str, path: Path,
+                 ylabel: str = 'Count') -> None:
     cats_present = [c for c in cats if c in data.columns]
     x = range(len(data))
     width = 0.8 / len(cats_present)

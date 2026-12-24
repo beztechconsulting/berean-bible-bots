@@ -98,7 +98,7 @@ class TestAspectComparison:
 
 
 class TestPrintFunctions:
-    def test_print_functions_produce_real_output(self, capsys) -> None:
+    def test_print_functions_produce_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         fns = (
             lambda: print_verb_form_profile('Gen', 1),

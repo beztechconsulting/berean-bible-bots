@@ -2,6 +2,7 @@
 import matplotlib; matplotlib.use('Agg')  # noqa: E702
 import matplotlib.pyplot as plt
 from pathlib import Path
+import pandas as pd
 from bible_grammar.lexical.stats import niphal_perfects_by_book
 
 REPORT_ALL = Path('output/reports/ot/verbs/niphal-perfects-by-book.md')
@@ -15,7 +16,7 @@ df = niphal_perfects_by_book()
 top20 = df.head(20)
 
 
-def _bar(data, title, path):
+def _bar(data: pd.DataFrame, title: str, path: Path) -> None:
     fig, ax = plt.subplots(figsize=(13, 6))
     ax.bar(data['book'], data['count'], color='#2b8cbe', edgecolor='white')
     ax.set_title(title, fontsize=12, fontweight='bold')
@@ -31,7 +32,7 @@ _bar(df, 'Niphal Perfect Verbs by OT Book', CHART_ALL)
 _bar(top20, 'Niphal Perfect Verbs — Top 20 Books', CHART_TOP)
 
 
-def _report(data, title, report_path, chart_path):
+def _report(data: pd.DataFrame, title: str, report_path: Path, chart_path: str) -> None:
     lines = [
         f'# {title}',
         '',

@@ -45,7 +45,7 @@ class TestWordTrajectory:
 
 
 class TestPrintTrajectory:
-    def test_prints_real_output(self, capsys) -> None:
+    def test_prints_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         print_trajectory('H7965')
         out = capsys.readouterr().out

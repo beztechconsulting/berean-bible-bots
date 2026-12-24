@@ -105,7 +105,7 @@ class TestNarrativeProfile:
 
 
 class TestPrintFunctions:
-    def test_print_functions_produce_real_output(self, capsys) -> None:
+    def test_print_functions_produce_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         fns = (
             lambda: print_ot_discourse_overview('Gen'),
@@ -122,7 +122,7 @@ class TestPrintFunctions:
 
 
 class TestChartFunctions:
-    def test_chart_functions_produce_real_pngs(self, tmp_path, monkeypatch) -> None:
+    def test_chart_functions_produce_real_pngs(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         _skip_if_missing()
         monkeypatch.setattr(_mod, '_CHART_DIR', tmp_path)
         for fn in (ot_discourse_density_chart, ot_discourse_peak_chart):

@@ -40,6 +40,7 @@ REPO = "beztechconsulting/berean-bible-bots"
 STATUS_CONTEXT = "claude-review"
 MAX_DIFF_CHARS = 500_000
 GITHUB_API = "https://api.github.com"
+_REPO_ROOT = Path(__file__).resolve().parent.parent
 REVIEWER_LOGIN = "bbb-reviewer-01[bot]"
 
 # Deliberately not ANTHROPIC_API_KEY — see module docstring: that name is
@@ -240,11 +241,27 @@ def _get_pr(pr_number: int, token: str) -> dict[str, Any]:
     return resp.json()
 
 
-def _get_diff(pr_number: int, token: str) -> str:
+def _get_diff(pr_number: int, token: str, pr: dict[str, Any] | None = None) -> str:
+    """The PR's unified diff.
+
+    GitHub answers 406 Not Acceptable for the diff media type once a PR exceeds
+    its size limits (roughly 300 files or 20,000 lines; a notebook re-serialization
+    gets there easily). In that case fall back to a local ``git diff`` between the
+    PR's base and head commits, fetching them first so the result does not depend
+    on what happens to be checked out.
+    """
     resp = requests.get(
         f"{GITHUB_API}/repos/{REPO}/pulls/{pr_number}",
         headers=_gh_headers(token, accept="application/vnd.github.diff"),
     )
+    if resp.status_code == 406 and pr is not None:
+        base, head = pr["base"]["sha"], pr["head"]["sha"]
+        print(f"  GitHub refused the diff (406: too large); using local git diff {base[:8]}...{head[:8]}")
+        subprocess.run(["git", "fetch", "-q", "origin", base, head], check=True, cwd=_REPO_ROOT)
+        result = subprocess.run(
+            ["git", "diff", f"{base}...{head}"], capture_output=True, text=True, check=True, cwd=_REPO_ROOT,
+        )
+        return result.stdout
     resp.raise_for_status()
     return resp.text
 
@@ -308,10 +325,14 @@ _DIFF_FILE_BLOCK_RE = _re.compile(
 # mkdocs_src/ block) — reviewing them adds no signal, only token cost.
 _GENERATED_PATH_PREFIXES = ("mkdocs_src/courses/",)
 _GENERATED_EXACT_PATHS = {"mkdocs_nav.yml"}
+# Notebooks are JSON with embedded outputs (base64 images, serialized tables); their
+# code is reviewable only through the module it calls, which is in src/ already.
+_GENERATED_SUFFIXES = (".ipynb",)
 
 
 def _is_generated_path(path: str) -> bool:
-    return path in _GENERATED_EXACT_PATHS or path.startswith(_GENERATED_PATH_PREFIXES)
+    return (path in _GENERATED_EXACT_PATHS or path.startswith(_GENERATED_PATH_PREFIXES)
+            or path.endswith(_GENERATED_SUFFIXES))
 
 
 def _filter_generated_files(diff: str) -> tuple[str, int, int]:
@@ -546,7 +567,7 @@ def main() -> None:
         print("Done.")
         sys.exit(2)
 
-    diff = _get_diff(args.pr, token)
+    diff = _get_diff(args.pr, token, pr)
     print(f"  Diff  : {len(diff):,} chars")
 
     print(f"Running AI review ({args.model})...")
