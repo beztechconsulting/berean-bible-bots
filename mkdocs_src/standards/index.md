@@ -9,4 +9,4 @@ These documents define the rules for each content domain in the Berean Bible Bot
 | [Report Standards](reports.md) | Build scripts, CSV exports, README indexes, report structure, nav registration | manual + `scripts/validate_nav.py` |
 | [Language & Display Standards](language.md) | No transliterations, table format, RTL/bidi, NT text tradition, BBH naming | manual + `scripts/validate_links.py` |
 
-For operational policies (what agents are permitted to do autonomously), see [`docs/policies/`](../policies/).
+For operational policies (what agents may do autonomously, what a finished capability is, how coverage is measured), see the [Policies index](../policies/index.md). Curriculum chapter maps live under [Curriculum](../curriculum/index.md).

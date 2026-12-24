@@ -1,16 +1,17 @@
 ---
 type: policy
 scope: berean-bible-bots
-status: draft
+status: active
 created: 2026-09-10
-version: "0.1"
+updated: 2026-12-24
+version: "1.0"
 foundry-ref: "Operating Agreement F-1.7 §5 (Quality Standards) — Behavioral Verification Principle"
 ---
 
 # Test Coverage Policy
 
-**Status: draft.** This project's Foundry alignment is still in progress — this document
-is one piece of that ongoing work, not a finished artifact. Expect it to change.
+**Status: active** (promoted 2026-12-24, issue #719). The ratchet it describes has been
+enforced in CI since September 2026 and the full-suite floor stands at 71.90%.
 
 This is the coverage-measurement and coverage-regression policy for this repo. It exists
 because, until now, there was no tooling installed (`pytest-cov`/`coverage`), no

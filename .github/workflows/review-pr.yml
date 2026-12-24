@@ -49,9 +49,9 @@ jobs:
         # calling build_reports() directly rather than build_mkdocs.py's main():
         # main() also clears mkdocs_nav.yml's generated Courses section, which is
         # then only correctly refilled if build_courses.py runs right after it —
-        # order-dependent, and it also unconditionally wipes the HAND-MAINTAINED
-        # "Standards & Policies" nav section, which no build script knows how to
-        # regenerate. build_reports() alone only writes mkdocs_src/reports/ and
+        # order-dependent. (Until 2026-12-24 it also wiped the then hand-maintained
+        # "Standards & Policies" nav section; build_policies() now generates it.)
+        # build_reports() alone only writes mkdocs_src/reports/ and
         # never touches mkdocs_nav.yml at all — verified in an isolated git
         # worktree (not this repo's real working tree) that it fixes the target
         # validate_links warning with zero side effects on nav.yml.

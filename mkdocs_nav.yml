@@ -783,16 +783,23 @@ nav:
     - Hebrews 12:22–24 — "Ye Are Come To": study-helps/nt/hebrews-12-come-to/hebrews12-come-to.md
 - Research Library:
   - Overview: research/index.md
-- Standards &amp; Policies:
+- Standards & Policies:
   - Content Standards:
     - Overview: standards/index.md
     - Exercise Standards: standards/exercises.md
     - Lesson Standards: standards/lessons.md
     - Report Standards: standards/reports.md
-    - Language &amp; Display: standards/language.md
+    - Language & Display: standards/language.md
   - Policies:
+    - Overview: policies/index.md
     - Autonomous Actions: policies/autonomous-actions.md
+    - Agent Identity & PR Workflow: policies/agent-identity.md
     - Capability Development: policies/capability-development.md
-    - Session Content Pages: policies/session-content-pages.md
     - Test Coverage: policies/test-coverage.md
+    - Session Content Pages: policies/session-content-pages.md
+  - Curriculum:
+    - Overview: curriculum/index.md
+    - BBH Chapter Map: curriculum/bbh.md
+    - BBG Chapter Map: curriculum/bbg.md
+    - BBA Chapter Map: curriculum/bba.md
 - API Reference: reference/index.md
