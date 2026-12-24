@@ -16,6 +16,10 @@ files=(
     translations.parquet
     word_alignment.parquet
     words.parquet
+    versification.parquet
+    lxx_verse_map.parquet
+    lxx_morph_align.parquet
+    macula_verb_governance.parquet
 )
 
 for f in "${files[@]}"; do
