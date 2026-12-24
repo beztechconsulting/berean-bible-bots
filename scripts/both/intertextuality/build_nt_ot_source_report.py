@@ -444,9 +444,8 @@ def build_report(stats: pd.DataFrame) -> None:
 
     for _, row in stats.iterrows():
         bk = row['book_id']
-        note = NOTES.get(bk, '')
-        if isinstance(note, tuple):
-            note = note[0]
+        raw_note = NOTES.get(bk, '')
+        note = str(raw_note[0] if isinstance(raw_note, tuple) else raw_note)
         lines.append(f"### {row['book']} ({bk})")
         lines.append('')
         if row['total_pairs'] == 0:

@@ -81,7 +81,7 @@ class TestDivineSpeechVerses:
 
 
 class TestPrintFunctions:
-    def test_print_functions_produce_real_output(self, capsys) -> None:
+    def test_print_functions_produce_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         fns = (
             lambda: print_speaker_summary(['H3068', 'H0430'], books=['Isa']),

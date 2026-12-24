@@ -3,6 +3,7 @@ checks. Known-good/known-bad, per docs/policies/test-coverage.md's priority
 plan (issue #662).
 """
 
+import pytest
 import sys
 from pathlib import Path
 
@@ -21,7 +22,7 @@ exercises: []
 
 
 class TestCheckChapter:
-    def test_minimal_valid_chapter_has_no_errors(self, tmp_path: Path, monkeypatch) -> None:
+    def test_minimal_valid_chapter_has_no_errors(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(validate_lessons, "_REPO", tmp_path)
         ch_dir = tmp_path / "ch99"
         ch_dir.mkdir()
@@ -35,7 +36,7 @@ class TestCheckChapter:
         assert warnings == []
 
     def test_missing_required_field_and_lesson_md_are_errors(
-        self, tmp_path: Path, monkeypatch
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         monkeypatch.setattr(validate_lessons, "_REPO", tmp_path)
         ch_dir = tmp_path / "ch99"
@@ -53,7 +54,7 @@ class TestCheckChapter:
         assert any("lesson.md" in e for e in errors)
 
     def test_missing_flashcards_and_exercises_keys_are_warnings(
-        self, tmp_path: Path, monkeypatch
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         # Omitting the keys entirely (vs. an explicit []) is a "possibly
         # forgotten" signal — a warning, not an error.
@@ -74,7 +75,7 @@ class TestCheckChapter:
 
 
 class TestCheckExercise:
-    def test_complete_exercise_has_no_errors(self, tmp_path: Path, monkeypatch) -> None:
+    def test_complete_exercise_has_no_errors(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(validate_lessons, "_REPO", tmp_path)
         ex_dir = tmp_path / "ch99-test-exercise"
         ex_dir.mkdir()
@@ -90,9 +91,7 @@ class TestCheckExercise:
         validate_lessons._check_exercise(ex_dir, errors, warnings)
         assert errors == []
 
-    def test_missing_exercise_yml_and_formats_are_errors(
-        self, tmp_path: Path, monkeypatch
-    ) -> None:
+    def test_missing_exercise_yml_and_formats_are_errors(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(validate_lessons, "_REPO", tmp_path)
         ex_dir = tmp_path / "ch99-empty-exercise"
         ex_dir.mkdir()

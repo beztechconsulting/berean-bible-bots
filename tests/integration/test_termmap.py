@@ -50,7 +50,7 @@ class TestTermMapDefault:
 
 
 class TestPrintTermMap:
-    def test_prints_real_output_for_single_root(self, capsys) -> None:
+    def test_prints_real_output_for_single_root(self, capsys: pytest.CaptureFixture[str]) -> None:
         # print_term_map takes the DataFrame returned by term_map(), not a
         # Strong's number directly.
         _skip_if_missing()
@@ -60,7 +60,7 @@ class TestPrintTermMap:
         assert 'H7965' in out
         assert '237' in out
 
-    def test_theme_filter_narrows_to_one_theme(self, capsys) -> None:
+    def test_theme_filter_narrows_to_one_theme(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         df = term_map()
         print_term_map(df, theme='Peace')

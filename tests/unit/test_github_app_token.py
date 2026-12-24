@@ -3,6 +3,7 @@ and the bot git-author string format. Per docs/policies/test-coverage.md's
 priority plan (issue #676, Phase 2). No network/credentials needed.
 """
 
+import pytest
 import json
 import sys
 from pathlib import Path
@@ -44,7 +45,7 @@ class TestNormalizePem:
 
 
 class TestGitAuthorString:
-    def test_builds_expected_bot_author_string(self, tmp_path, monkeypatch) -> None:
+    def test_builds_expected_bot_author_string(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         config_path = tmp_path / "github-apps.json"
         config_path.write_text(json.dumps({
             "author": {"slug": "bbb-author-01", "installation_id": 158082057},
@@ -54,7 +55,7 @@ class TestGitAuthorString:
         result = github_app_token.git_author_string("author")
         assert result == "bbb-author-01[bot] <158082057+bbb-author-01[bot]@users.noreply.github.com>"
 
-    def test_missing_config_file_raises_systemexit(self, tmp_path, monkeypatch) -> None:
+    def test_missing_config_file_raises_systemexit(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(github_app_token, "CONFIG_PATH", tmp_path / "does-not-exist.json")
         try:
             github_app_token.git_author_string("author")
@@ -62,7 +63,7 @@ class TestGitAuthorString:
         except SystemExit as exc:
             assert "not found" in str(exc)
 
-    def test_missing_slug_field_raises_systemexit(self, tmp_path, monkeypatch) -> None:
+    def test_missing_slug_field_raises_systemexit(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         config_path = tmp_path / "github-apps.json"
         config_path.write_text(json.dumps({"author": {"installation_id": 1}}))
         monkeypatch.setattr(github_app_token, "CONFIG_PATH", config_path)

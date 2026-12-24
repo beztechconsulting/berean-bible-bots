@@ -84,14 +84,15 @@ jobs:
           FAILED=0
           BODY=""
 
-          if ! python -m flake8 src/ > /tmp/flake8.txt 2>&1; then
+          # Scope and flags per docs/policies/code-quality.md
+          if ! python -m flake8 src/ scripts/ tests/ > /tmp/flake8.txt 2>&1; then
             FAILED=1
             BODY="${BODY}
           ### flake8
           $(cat /tmp/flake8.txt)"
           fi
 
-          if ! python -m mypy src/ --ignore-missing-imports --no-error-summary --no-warn-unused-ignores > /tmp/mypy.txt 2>&1; then
+          if ! python -m mypy src/ scripts/ tests/ --ignore-missing-imports --explicit-package-bases --no-error-summary --no-warn-unused-ignores > /tmp/mypy.txt 2>&1; then
             FAILED=1
             BODY="${BODY}
           ### mypy

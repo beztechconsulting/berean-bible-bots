@@ -14,7 +14,7 @@ before working in that area.
 ## Always-on rules
 
 1. All changes go on a feature branch and reach `main` through a pull request. Never push to `main`.
-2. Before every commit run `python -m flake8 src/` and `python -m mypy src/ --ignore-missing-imports` and fix every error.
+2. Before every commit run `python -m flake8 src/ scripts/ tests/` and `python -m mypy src/ scripts/ tests/ --ignore-missing-imports --explicit-package-bases` and fix every error. Every function is fully type-annotated.
 3. After non-trivial changes, commit and push without asking. Ask before creating, AI-reviewing or merging a PR (Phase 1).
 4. A new analysis capability is done only when all seven artifacts in the Capability Development checklist exist, including a behavioral test and a notebook section, and it has a record in `capabilities.yml` (checked by `scripts/validate_capabilities.py`).
 5. No transliterations of Hebrew, Aramaic or Greek in any output.
@@ -32,6 +32,7 @@ Index: `docs/policies/index.md`
 | `docs/policies/agent-identity.md` | committing, opening, reviewing or merging a PR; bot identities and credentials |
 | `docs/policies/capability-development.md` | adding or changing an analysis tool (the seven-artifact "done" checklist) |
 | `docs/policies/test-coverage.md` | writing tests, raising or interpreting the coverage baseline |
+| `docs/policies/code-quality.md` | annotations, lint and type-check scope, accepted ignores, dependency pins |
 | `docs/policies/session-content-pages.md` | adding an HTML content page to a course session |
 
 ## Standards (what finished content looks like)

@@ -50,7 +50,7 @@ class TestGenreCompareNT:
 
 
 class TestPrintGenreCompare:
-    def test_prints_real_output(self, capsys) -> None:
+    def test_prints_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         print_genre_compare('OT', 'verb_stem')
         out = capsys.readouterr().out

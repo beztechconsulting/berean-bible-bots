@@ -3,6 +3,7 @@ Known-good/known-bad, per docs/policies/test-coverage.md's priority plan
 (issue #662).
 """
 
+import pytest
 import sys
 from pathlib import Path
 
@@ -12,9 +13,7 @@ import validate_exercises  # noqa: E402
 
 
 class TestCheckThreeFormats:
-    def test_all_three_formats_present_has_no_errors(
-        self, tmp_path: Path, monkeypatch
-    ) -> None:
+    def test_all_three_formats_present_has_no_errors(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(validate_exercises, "_REPO", tmp_path)
         ex_dir = tmp_path / "ch99-test-exercise"
         ex_dir.mkdir()
@@ -27,7 +26,7 @@ class TestCheckThreeFormats:
         validate_exercises.check_three_formats(ex_dir, errors, warnings)
         assert errors == []
 
-    def test_missing_pdf_is_an_error(self, tmp_path: Path, monkeypatch) -> None:
+    def test_missing_pdf_is_an_error(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         # This is the exact rule from feedback_exercise_formats: every
         # exercise must always have all three formats — never just two.
         monkeypatch.setattr(validate_exercises, "_REPO", tmp_path)
@@ -44,9 +43,7 @@ class TestCheckThreeFormats:
 
 
 class TestCheckAnswerRowEmpty:
-    def test_answer_row_with_content_is_not_flagged(
-        self, tmp_path: Path, monkeypatch
-    ) -> None:
+    def test_answer_row_with_content_is_not_flagged(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(validate_exercises, "_REPO", tmp_path)
         ex_dir = tmp_path / "ch99-test-exercise"
         ex_dir.mkdir()
@@ -60,9 +57,7 @@ class TestCheckAnswerRowEmpty:
         validate_exercises.check_answer_row_empty(ex_dir, errors, warnings)
         assert errors == []
 
-    def test_answer_row_with_no_text_is_a_blocking_error(
-        self, tmp_path: Path, monkeypatch
-    ) -> None:
+    def test_answer_row_with_no_text_is_a_blocking_error(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         # Caught in production on ch34-function-sort.html before this check
         # existed — an answer row that reveals nothing when clicked.
         monkeypatch.setattr(validate_exercises, "_REPO", tmp_path)
@@ -82,9 +77,7 @@ class TestCheckAnswerRowEmpty:
 
 
 class TestCheckAnswerRowAlignment:
-    def test_matching_cell_counts_are_not_flagged(
-        self, tmp_path: Path, monkeypatch
-    ) -> None:
+    def test_matching_cell_counts_are_not_flagged(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(validate_exercises, "_REPO", tmp_path)
         ex_dir = tmp_path / "ch99-test-exercise"
         ex_dir.mkdir()
@@ -100,7 +93,7 @@ class TestCheckAnswerRowAlignment:
         validate_exercises.check_answer_row_alignment(ex_dir, errors, warnings)
         assert warnings == []
 
-    def test_bunched_answer_cells_are_flagged(self, tmp_path: Path, monkeypatch) -> None:
+    def test_bunched_answer_cells_are_flagged(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         # The exact rule from feedback_answer_row_columns: every answer-row
         # <td> must align cell-for-cell — never bunch content into fewer cells.
         monkeypatch.setattr(validate_exercises, "_REPO", tmp_path)

@@ -140,7 +140,7 @@ class _DataCapture:
 def _extract(cls: type) -> tuple[str, list[dict]]:
     """Run cls._build on a DataCapture instance; return (instructions, merged_tables)."""
 
-    class Capture(_DataCapture, cls):  # type: ignore[misc]
+    class Capture(_DataCapture, cls):
         def _build_base(self) -> None:
             cls._build(self)  # type: ignore[attr-defined]
 

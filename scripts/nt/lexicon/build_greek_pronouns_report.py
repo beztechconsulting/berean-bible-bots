@@ -222,7 +222,7 @@ def chart_case_breakdown() -> Path:
                fontsize=8.5, bbox_to_anchor=(0.5, -0.05))
     fig.suptitle('NT Personal Pronouns — Case Breakdown by Person/Number',
                  fontsize=11, fontweight='bold')
-    plt.tight_layout(rect=[0, 0.06, 1, 1])
+    plt.tight_layout(rect=(0, 0.06, 1, 1))
     return _save(fig, 'pronouns-case-breakdown.png')
 
 

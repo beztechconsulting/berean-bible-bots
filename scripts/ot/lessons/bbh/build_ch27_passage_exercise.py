@@ -166,8 +166,8 @@ ALL_ITEMS = ITEMS_A + ITEMS_B + ITEMS_C
 
 # ── Markdown ──────────────────────────────────────────────────────────────────
 
-def _item_md(num, form, ref, heb, kjv, is_hiphil,
-             conj, pgn, root, wclass, gloss,
+def _item_md(num: str, form: str, ref: str, heb: str, kjv: str, is_hiphil: str,
+             conj: str, pgn: str, root: str, wclass: str, gloss: str,
              show_answers: bool) -> str:
     lines = [
         f'**{num}.** {heb}',

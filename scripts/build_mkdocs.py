@@ -511,6 +511,7 @@ POLICY_PAGES: list = [
     ("agent-identity.md", "Agent Identity & PR Workflow"),
     ("capability-development.md", "Capability Development"),
     ("test-coverage.md", "Test Coverage"),
+    ("code-quality.md", "Code Quality"),
     ("session-content-pages.md", "Session Content Pages"),
 ]
 

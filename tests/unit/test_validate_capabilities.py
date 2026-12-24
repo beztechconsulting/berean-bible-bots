@@ -6,6 +6,7 @@ See docs/policies/capability-development.md and issue #721.
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -71,7 +72,7 @@ COMMANDS_MD = '''# Cheat sheet
 TEST_PY = '''
 from bible_grammar.lexical.wordstudy import print_wordstudy
 
-def test_it():
+def test_it() -> None:
     print_wordstudy("x")
 '''
 
@@ -86,7 +87,7 @@ def _notebook(code: str) -> str:
     })
 
 
-def _registry(**overrides) -> dict:
+def _registry(**overrides: Any) -> dict[str, Any]:
     cap = {
         "id": "word-study", "kind": "analysis", "title": "Word Study",
         "modules": ["bible_grammar.lexical.wordstudy"],
@@ -257,14 +258,17 @@ class TestMain:
         import yaml
         (repo / "capabilities.yml").write_text(yaml.safe_dump(reg, sort_keys=False))
 
-    def test_main_ok(self, mini_repo: Path, monkeypatch: pytest.MonkeyPatch, capsys) -> None:
+    def test_main_ok(
+        self, mini_repo: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+    ) -> None:
         self._write_registry(mini_repo, _registry())
         monkeypatch.setattr(sys, "argv", ["validate_capabilities.py"])
         assert vc.main() == 0
         assert "OK" in capsys.readouterr().out
 
-    def test_main_strict_turns_warning_into_failure(self, mini_repo: Path, monkeypatch: pytest.MonkeyPatch,
-                                                    capsys) -> None:
+    def test_main_strict_turns_warning_into_failure(
+        self, mini_repo: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+    ) -> None:
         self._write_registry(mini_repo, _registry(notebooks=[], waivers={"notebook": "#731"}))
         monkeypatch.setattr(sys, "argv", ["validate_capabilities.py"])
         assert vc.main() == 0
@@ -272,7 +276,9 @@ class TestMain:
         assert vc.main() == 1
         assert "1 warning(s)" in capsys.readouterr().out
 
-    def test_main_missing_registry(self, mini_repo: Path, monkeypatch: pytest.MonkeyPatch, capsys) -> None:
+    def test_main_missing_registry(
+        self, mini_repo: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+    ) -> None:
         monkeypatch.setattr(sys, "argv", ["validate_capabilities.py"])
         assert vc.main() == 1
         assert "not found" in capsys.readouterr().out

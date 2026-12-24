@@ -3,6 +3,7 @@ Known-good/known-bad, per docs/policies/test-coverage.md's priority plan
 (issue #662).
 """
 
+import pytest
 import sys
 from pathlib import Path
 
@@ -30,7 +31,7 @@ class TestCollectPaths:
 
 
 class TestMain:
-    def _setup_nav(self, tmp_path: Path, monkeypatch, nav_yaml: str) -> None:
+    def _setup_nav(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, nav_yaml: str) -> Path:
         docs_dir = tmp_path / "mkdocs_src"
         docs_dir.mkdir()
         nav_file = tmp_path / "mkdocs_nav.yml"
@@ -40,7 +41,9 @@ class TestMain:
         monkeypatch.setattr(sys, "argv", ["validate_nav.py"])
         return docs_dir
 
-    def test_all_referenced_files_present_passes(self, tmp_path, monkeypatch, capsys) -> None:
+    def test_all_referenced_files_present_passes(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+    ) -> None:
         docs_dir = self._setup_nav(tmp_path, monkeypatch, "- Home: index.md\n")
         (docs_dir / "index.md").write_text("# Home\n")
 
@@ -48,7 +51,9 @@ class TestMain:
         assert exit_code == 0
         assert "OK" in capsys.readouterr().out
 
-    def test_missing_tracked_file_is_an_error(self, tmp_path, monkeypatch, capsys) -> None:
+    def test_missing_tracked_file_is_an_error(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+    ) -> None:
         self._setup_nav(tmp_path, monkeypatch, "- Missing: does-not-exist.md\n")
         # Not gitignored (tmp_path isn't inside a git repo at all — git
         # check-ignore returns a non-match, i.e. "not ignored").
@@ -61,7 +66,7 @@ class TestMain:
         assert "ERROR" in out
 
     def test_missing_gitignored_file_is_a_warning_not_an_error(
-        self, tmp_path, monkeypatch, capsys
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
     ) -> None:
         self._setup_nav(tmp_path, monkeypatch, "- Generated: reports/foo.md\n")
         monkeypatch.setattr(validate_nav, "_is_gitignored", lambda path: True)

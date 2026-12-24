@@ -3,6 +3,7 @@ import matplotlib; matplotlib.use('Agg')  # noqa: E702
 import matplotlib.pyplot as plt
 import pandas as pd
 from pathlib import Path
+from typing import Any
 from bible_grammar.lexical.stats import greek_verb_forms
 
 REPORT_NT = Path('output/reports/nt/verbs/greek-nt-tense-voice-heatmap.md')
@@ -24,7 +25,7 @@ TENSES = ['present', 'imperfect', 'future', 'aorist', 'perfect', 'pluperfect']
 VOICES = ['active', 'middle', 'passive']
 
 
-def _heatmap(pivot, title, path):
+def _heatmap(pivot: pd.DataFrame, title: str, path: Path) -> None:
     fig, ax = plt.subplots(figsize=(10, 5))
     im = ax.imshow(pivot.values, aspect='auto', cmap='Blues')
     ax.set_xticks(range(len(pivot.columns)))
@@ -44,12 +45,12 @@ def _heatmap(pivot, title, path):
     print(f"Chart: {path}")
 
 
-def _pivot_tense_voice(df):
+def _pivot_tense_voice(df: pd.DataFrame) -> pd.DataFrame:
     tenses = [t for t in TENSES if t in df.columns]
     voices = [v for v in VOICES if v in df.columns]
     rows = []
     for t in tenses:
-        row = {}
+        row: dict[str, Any] = {}
         for v in voices:
             if t in df.columns and v in df.columns:
                 row[v] = df[t].sum()  # simplified; real impl uses crosstab
@@ -79,7 +80,7 @@ _heatmap(nt_crosstab, 'Greek NT Verb Tense × Voice', CHART_NT)
 _heatmap(pau_crosstab, 'Greek Verb Tense × Voice — Pauline Letters', CHART_PAU)
 
 
-def _report(title, chart_rel, report_path):
+def _report(title: str, chart_rel: str, report_path: Path) -> None:
     lines = [
         f'# {title}',
         '',

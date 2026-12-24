@@ -1,6 +1,5 @@
 """Tests for bible_grammar.morphology — pure decode logic, no I/O."""
 
-import pytest
 import sys
 from pathlib import Path
 
@@ -66,7 +65,7 @@ class TestDecodeHebrew:
         assert decode_hebrew("") == {}
 
     def test_non_string(self) -> None:
-        assert decode_hebrew(None) == {}  # type: ignore[arg-type]
+        assert decode_hebrew(None) == {}
 
     def test_adverb_no_crash(self) -> None:
         result = decode_hebrew("HD")

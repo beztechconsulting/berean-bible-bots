@@ -18,6 +18,7 @@ import json
 import re
 import sqlite3
 from pathlib import Path
+from typing import Any, Sequence
 
 APKG_DIR = Path('temp')
 OUT_ROOT = Path('data/lessons/bbh/additional-resources')
@@ -225,7 +226,7 @@ def convert_paradigm() -> None:
                   'Infinitive Absolute', 'Participle', 'Participle Active',
                   'Participle Passive']
 
-    def sort_key(c):
+    def sort_key(c: Sequence[Any]) -> tuple[int, int, Any]:
         si = STEM_ORDER.index(c[1]) if c[1] in STEM_ORDER else 99
         ci = next((i for i, x in enumerate(CONJ_ORDER) if x in c[2]), 99)
         return (si, ci, c[3])

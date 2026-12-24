@@ -4,7 +4,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-import pytest
 from unittest.mock import patch
 
 import pandas as pd
@@ -13,19 +12,19 @@ from bible_grammar.stems._stem_analysis import StemConfig, StemAnalysis, _DEFAUL
 
 
 class TestStemConfig:
-    def test_defaults_populated(self):
+    def test_defaults_populated(self) -> None:
         cfg = StemConfig(name='niphal', macula_value='niphal', display='Niphal')
         assert cfg.conj_order == _DEFAULT_CONJ_ORDER
         assert 'Narrative' in cfg.genre_books
         assert len(cfg.default_comparison_books) > 0
 
-    def test_custom_conj_order(self):
+    def test_custom_conj_order(self) -> None:
         custom = ['qatal', 'yiqtol']
         cfg = StemConfig(name='piel', macula_value='piel', display='Piel',
                          conj_order=custom)
         assert cfg.conj_order == custom
 
-    def test_independent_defaults(self):
+    def test_independent_defaults(self) -> None:
         cfg1 = StemConfig(name='piel', macula_value='piel', display='Piel')
         cfg2 = StemConfig(name='niphal', macula_value='niphal', display='Niphal')
         cfg1.conj_order.append('extra')
@@ -51,7 +50,7 @@ class TestStemAnalysisConjugationProfile:
             'english': ['say'] * 10,
         })
 
-    def test_conjugation_profile_counts(self):
+    def test_conjugation_profile_counts(self) -> None:
         sa = self._make_analysis()
         df = self._mock_hiphil_df()
         # Patch data() to return our mock
@@ -62,7 +61,7 @@ class TestStemAnalysisConjugationProfile:
         qatal_row = result[result['form'] == 'qatal']
         assert qatal_row.iloc[0]['count'] == 4
 
-    def test_conjugation_profile_pct_sums(self):
+    def test_conjugation_profile_pct_sums(self) -> None:
         sa = self._make_analysis()
         df = self._mock_hiphil_df()
         with patch.object(sa, 'data', return_value=df):
@@ -71,14 +70,14 @@ class TestStemAnalysisConjugationProfile:
         non_zero = result[result['count'] > 0]
         assert abs(non_zero['pct'].sum() - 100.0) < 0.5
 
-    def test_conjugation_profile_empty(self):
+    def test_conjugation_profile_empty(self) -> None:
         sa = self._make_analysis()
         empty = pd.DataFrame({'stem': [], 'type_': []})
         with patch.object(sa, 'data', return_value=empty):
             result = sa.conjugation_profile()
         assert result['pct'].sum() == 0.0
 
-    def test_conjugation_profile_has_all_conj_rows(self):
+    def test_conjugation_profile_has_all_conj_rows(self) -> None:
         sa = self._make_analysis()
         df = self._mock_hiphil_df()
         with patch.object(sa, 'data', return_value=df):
@@ -102,7 +101,7 @@ class TestStemAnalysisTopRoots:
             'english': ['say', 'say', 'say', 'go', 'go', 'see'],
         })
 
-    def test_top_roots_returns_correct_order(self):
+    def test_top_roots_returns_correct_order(self) -> None:
         sa = self._make_analysis()
         df = self._mock_df()
         with patch.object(sa, 'data', return_value=df):
@@ -111,14 +110,14 @@ class TestStemAnalysisTopRoots:
         assert result.iloc[0]['root'] == 'אמר'
         assert result.iloc[0]['count'] == 3
 
-    def test_top_roots_pct_sums_to_100(self):
+    def test_top_roots_pct_sums_to_100(self) -> None:
         sa = self._make_analysis()
         df = self._mock_df()
         with patch.object(sa, 'data', return_value=df):
             result = sa.top_roots(n=10)
         assert abs(result['pct'].sum() - 100.0) < 0.5
 
-    def test_top_roots_has_gloss(self):
+    def test_top_roots_has_gloss(self) -> None:
         sa = self._make_analysis()
         df = self._mock_df()
         with patch.object(sa, 'data', return_value=df):
@@ -128,7 +127,7 @@ class TestStemAnalysisTopRoots:
 
 
 class TestStemAnalysisSemanticCategories:
-    def test_semantic_categories_columns(self):
+    def test_semantic_categories_columns(self) -> None:
         cfg = StemConfig(name='hiphil', macula_value='hiphil', display='Hiphil')
         sa = StemAnalysis(cfg)
         df = pd.DataFrame({

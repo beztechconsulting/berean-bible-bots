@@ -51,7 +51,7 @@ class TestMorphDistributionVerb:
 
 
 class TestPrintMorphDistribution:
-    def test_prints_real_output(self, capsys) -> None:
+    def test_prints_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         print_morph_distribution('H1254')
         out = capsys.readouterr().out

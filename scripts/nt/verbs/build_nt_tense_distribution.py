@@ -18,6 +18,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 import matplotlib.patches as mpatches  # noqa: E402
+from matplotlib.artist import Artist  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
@@ -336,7 +337,7 @@ def chart_present_aorist_ratio(rates: pd.DataFrame) -> Path:
                  fontsize=10, fontweight='bold')
 
     # Legend for genres
-    handles = [mpatches.Patch(color=genre_colors[g], label=g) for g in genre_order]
+    handles: list[Artist] = [mpatches.Patch(color=genre_colors[g], label=g) for g in genre_order]
     diag_line = plt.Line2D(
         [0], [0], linestyle='--', color='k', alpha=0.4, label='Present = Aorist'
     )

@@ -164,5 +164,5 @@ class TestNormGreek:
     def test_placeholders_and_non_greek_are_empty(self) -> None:
         assert norm_greek("’’") == ""
         assert norm_greek("") == ""
-        assert norm_greek(None) == ""  # type: ignore[arg-type]
+        assert norm_greek(None) == ""
         assert norm_greek("---") == ""

@@ -89,7 +89,7 @@ class TestDomainComparison:
 
 
 class TestPrintDomainSummary:
-    def test_prints_real_output(self, capsys) -> None:
+    def test_prints_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         print_domain_summary(12, top_n=5)
         out = capsys.readouterr().out
@@ -98,7 +98,7 @@ class TestPrintDomainSummary:
 
 
 class TestPrintDomainRole:
-    def test_prints_real_output(self, capsys) -> None:
+    def test_prints_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         print_domain_role(33, 'G2424', top_n=5)
         out = capsys.readouterr().out

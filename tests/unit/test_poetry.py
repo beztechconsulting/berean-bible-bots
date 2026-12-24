@@ -201,7 +201,7 @@ class TestParallelism:
 
 @pytest.mark.integration
 class TestPoetryReport:
-    def test_writes_a_real_markdown_report(self, tmp_path) -> None:
+    def test_writes_a_real_markdown_report(self, tmp_path: Path) -> None:
         # poetry_report() takes an output_dir override — never let it write
         # to the real (git-tracked) output/reports/ in a test.
         _skip_if_missing()
@@ -250,7 +250,7 @@ class TestMeter:
 
 
 class TestPrintFunctions:
-    def test_print_functions_produce_real_output(self, capsys) -> None:
+    def test_print_functions_produce_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         fns = (
             lambda: print_verse_analysis('Psa', 1, 1),

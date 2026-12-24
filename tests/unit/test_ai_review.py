@@ -74,7 +74,7 @@ class TestFilterGeneratedFiles:
 
 
 class TestCallWithRetries:
-    def test_succeeds_first_try_without_sleeping(self, monkeypatch) -> None:
+    def test_succeeds_first_try_without_sleeping(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(ai_review.time, "sleep", MagicMock())
         fn = MagicMock(return_value="ok")
         result = ai_review._call_with_retries(fn, "test")
@@ -82,7 +82,7 @@ class TestCallWithRetries:
         assert fn.call_count == 1
         ai_review.time.sleep.assert_not_called()
 
-    def test_retries_transient_error_then_succeeds(self, monkeypatch) -> None:
+    def test_retries_transient_error_then_succeeds(self, monkeypatch: pytest.MonkeyPatch) -> None:
         sleep_mock = MagicMock()
         monkeypatch.setattr(ai_review.time, "sleep", sleep_mock)
         fn = MagicMock(side_effect=[_rate_limit_error(), _rate_limit_error(), "ok"])
@@ -91,14 +91,14 @@ class TestCallWithRetries:
         assert fn.call_count == 3
         assert sleep_mock.call_count == 2
 
-    def test_exhausts_retries_and_raises_systemexit(self, monkeypatch) -> None:
+    def test_exhausts_retries_and_raises_systemexit(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(ai_review.time, "sleep", MagicMock())
         fn = MagicMock(side_effect=_rate_limit_error())
         with pytest.raises(SystemExit, match="failed after"):
             ai_review._call_with_retries(fn, "test-label")
         assert fn.call_count == ai_review.MAX_TRANSIENT_RETRIES
 
-    def test_non_retryable_error_propagates_immediately(self, monkeypatch) -> None:
+    def test_non_retryable_error_propagates_immediately(self, monkeypatch: pytest.MonkeyPatch) -> None:
         # A bad-auth/malformed-request style error is not in _RETRYABLE_ERRORS —
         # retrying it would just burn time on a guaranteed repeat failure.
         monkeypatch.setattr(ai_review.time, "sleep", MagicMock())
@@ -146,7 +146,7 @@ class TestGetValidatorOutput:
     def test_no_files_in_diff_short_circuits(self) -> None:
         assert ai_review._get_validator_output("") == "(no exercise files in this diff)"
 
-    def test_filters_validator_output_to_diff_paths(self, monkeypatch) -> None:
+    def test_filters_validator_output_to_diff_paths(self, monkeypatch: pytest.MonkeyPatch) -> None:
         diff = (
             "diff --git a/data/lessons/bbh/ch1/exercises/foo/foo.html b/...\n"
             "+<table></table>\n"
@@ -162,7 +162,7 @@ class TestGetValidatorOutput:
         assert "ch1/exercises/foo" in output
         assert "ch2/exercises/bar" not in output
 
-    def test_no_relevant_warnings_reports_clean(self, monkeypatch) -> None:
+    def test_no_relevant_warnings_reports_clean(self, monkeypatch: pytest.MonkeyPatch) -> None:
         diff = "diff --git a/data/lessons/bbh/ch1/exercises/foo/foo.html b/...\n"
         fake_result = MagicMock(stdout="", stderr="")
         with patch.object(ai_review.subprocess, "run", return_value=fake_result):
@@ -171,7 +171,7 @@ class TestGetValidatorOutput:
 
 
 class TestContentRejectionCircuitBreaker:
-    def test_stops_after_max_rejections_without_calling_the_model(self, monkeypatch) -> None:
+    def test_stops_after_max_rejections_without_calling_the_model(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(sys, "argv", ["ai_review.py", "--pr", "999"])
         monkeypatch.setattr(ai_review, "_get_reviewer_token", lambda: "fake-token")
         monkeypatch.setattr(
@@ -205,7 +205,7 @@ class TestContentRejectionCircuitBreaker:
 
 
 class TestPreflightTokenCountEscalation:
-    def test_haiku_escalates_to_opus_when_diff_exceeds_context_window(self, monkeypatch) -> None:
+    def test_haiku_escalates_to_opus_when_diff_exceeds_context_window(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv(ai_review.API_KEY_ENV_VAR, "sk-ant-fake")
 
         fake_client = MagicMock()
@@ -234,7 +234,7 @@ class TestPreflightTokenCountEscalation:
         create_kwargs = fake_client.messages.create.call_args.kwargs
         assert create_kwargs["model"] == ai_review.ESCALATION_MODEL
 
-    def test_haiku_stays_on_haiku_for_a_small_diff(self, monkeypatch) -> None:
+    def test_haiku_stays_on_haiku_for_a_small_diff(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv(ai_review.API_KEY_ENV_VAR, "sk-ant-fake")
 
         fake_client = MagicMock()

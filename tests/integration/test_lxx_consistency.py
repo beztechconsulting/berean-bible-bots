@@ -23,6 +23,7 @@ from bible_grammar.intertextuality.lxx_consistency import (
 def _nfc(s: str) -> str:
     return unicodedata.normalize('NFC', s)
 
+
 _WORD_ALIGNMENT_PARQUET = (
     Path(__file__).resolve().parents[2] / "data" / "processed" / "word_alignment.parquet"
 )
@@ -76,7 +77,7 @@ class TestDivergentRendering:
 
 
 class TestPrintLxxConsistency:
-    def test_prints_real_output_with_divergent_books(self, capsys) -> None:
+    def test_prints_real_output_with_divergent_books(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         print_lxx_consistency('H6664')
         out = capsys.readouterr().out
@@ -84,7 +85,7 @@ class TestPrintLxxConsistency:
         assert 'Psalms' in out
         assert 'Isaiah' in out
 
-    def test_no_alignment_data_prints_a_clear_message(self, capsys) -> None:
+    def test_no_alignment_data_prints_a_clear_message(self, capsys: pytest.CaptureFixture[str]) -> None:
         # An invalid/unresolvable Strong's number should hit the
         # total_aligned == 0 branch and print a clear message, not crash.
         _skip_if_missing()

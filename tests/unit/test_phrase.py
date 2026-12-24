@@ -106,7 +106,7 @@ class TestResolveToken:
 
     def test_unsupported_type_raises(self) -> None:
         with pytest.raises(TypeError):
-            _resolve_token(42)  # type: ignore[arg-type]
+            _resolve_token(42)
 
 
 @pytest.mark.integration
@@ -141,7 +141,7 @@ class TestProximitySearchBehavioral:
 
 @pytest.mark.integration
 class TestPrintFunctions:
-    def test_print_proximity_results_prints_real_output(self, capsys) -> None:
+    def test_print_proximity_results_prints_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         df = proximity_search(['H0530', 'H2617'], within=5)
         print_proximity_results(df, max_rows=3)
@@ -149,7 +149,7 @@ class TestPrintFunctions:
         assert 'Psa' in out
         assert len(out.strip()) > 50
 
-    def test_print_phrase_results_prints_real_output(self, capsys) -> None:
+    def test_print_phrase_results_prints_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         df = phrase_search(['H1697', 'H3068'], book='Jer')
         print_phrase_results(df, max_rows=3)

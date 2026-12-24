@@ -48,7 +48,7 @@ class TestBookProfile:
 
 
 class TestPrintProfile:
-    def test_prints_real_output(self, capsys) -> None:
+    def test_prints_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         print_profile('Gen')
         out = capsys.readouterr().out

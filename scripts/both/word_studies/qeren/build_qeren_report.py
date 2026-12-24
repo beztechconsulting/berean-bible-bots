@@ -32,12 +32,12 @@ noun = ot[ot['strong_h'] == 'H7161'].copy()
 # Psa, not 1Sa/2Sa/1Ki/2Ki/1Ch/2Ch (those books absent from dataset).
 
 
-def vul_text(book, ch, vs):
+def vul_text(book: str, ch: int, vs: int) -> str:
     r = vul[(vul['book_id'] == book) & (vul['chapter'] == ch) & (vul['verse'] == vs)]
     return r['text'].values[0] if len(r) else ''
 
 
-def kjv_text(book, ch, vs):
+def kjv_text(book: str, ch: int, vs: int) -> str:
     r = kjv[(kjv['book_id'] == book) & (kjv['chapter'] == ch) & (kjv['verse'] == vs)]
     return r['text'].values[0] if len(r) else ''
 
@@ -253,7 +253,7 @@ fig3, ax4 = plt.subplots(figsize=(9, 5))
 sem_labels = sem_counts.index.tolist()
 sem_vals = sem_counts.values.tolist()
 sem_clrs = [SEM_COLORS.get(lbl, '#aaaaaa') for lbl in sem_labels]
-wedges3, texts3, autos3 = ax4.pie(
+wedges3, texts3, autos3 = ax4.pie(  # type: ignore[misc]  # autopct given, so pie() returns 3 values
     sem_vals, labels=sem_labels, autopct='%1.0f%%',
     startangle=130, colors=sem_clrs,
     explode=[0.04] * len(sem_vals),

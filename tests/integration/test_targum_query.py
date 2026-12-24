@@ -24,7 +24,7 @@ def _skip_if_missing() -> None:
 
 
 class TestLoadTargumMissingData:
-    def test_raises_file_not_found_with_a_helpful_message(self, monkeypatch) -> None:
+    def test_raises_file_not_found_with_a_helpful_message(self, monkeypatch: pytest.MonkeyPatch) -> None:
         # This test needs no real data — it verifies the real, unconditional
         # behavior when the cache is absent, by pointing _PARQUET at a path
         # that never exists.

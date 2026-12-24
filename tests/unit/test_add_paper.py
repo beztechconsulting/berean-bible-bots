@@ -4,6 +4,7 @@ priority plan (issue #676, Phase 2). Anthropic API calls are mocked —
 no real network calls (same pattern as tests/unit/test_ai_review.py).
 """
 
+import pytest
 import sys
 from pathlib import Path
 from unittest.mock import MagicMock, patch
@@ -14,11 +15,11 @@ import add_paper as ap  # noqa: E402
 
 
 class TestBiblioHelpers:
-    def test_load_missing_biblio_returns_empty_list(self, tmp_path: Path, monkeypatch) -> None:
+    def test_load_missing_biblio_returns_empty_list(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(ap, "_BIBLIO_PATH", tmp_path / "bibliography.json")
         assert ap._load_biblio() == []
 
-    def test_save_sorts_entries_by_filename(self, tmp_path: Path, monkeypatch) -> None:
+    def test_save_sorts_entries_by_filename(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(ap, "_BIBLIO_PATH", tmp_path / "bibliography.json")
         entries = [{"filename": "zeta.pdf"}, {"filename": "alpha.pdf"}]
         ap._save_biblio(entries)
@@ -31,12 +32,12 @@ class TestBiblioHelpers:
 
 
 class TestInferMetadata:
-    def test_no_api_key_returns_empty_dict_without_calling_the_api(self, monkeypatch) -> None:
+    def test_no_api_key_returns_empty_dict_without_calling_the_api(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
         result = ap._infer_metadata("Some paper text about Hebrew syntax.")
         assert result == {}
 
-    def test_successful_call_parses_json_response(self, monkeypatch) -> None:
+    def test_successful_call_parses_json_response(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-fake")
         fake_client = MagicMock()
         text_block = MagicMock()
@@ -49,7 +50,7 @@ class TestInferMetadata:
 
         assert result == {"title": "Test Paper", "author": "Doe, J.", "year": "2020"}
 
-    def test_response_wrapped_in_markdown_fence_is_unwrapped(self, monkeypatch) -> None:
+    def test_response_wrapped_in_markdown_fence_is_unwrapped(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-fake")
         fake_client = MagicMock()
         text_block = MagicMock()
@@ -62,7 +63,7 @@ class TestInferMetadata:
 
         assert result == {"title": "Fenced"}
 
-    def test_api_error_returns_empty_dict_not_an_exception(self, monkeypatch) -> None:
+    def test_api_error_returns_empty_dict_not_an_exception(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-fake")
         fake_client = MagicMock()
         fake_client.messages.create.side_effect = RuntimeError("boom")

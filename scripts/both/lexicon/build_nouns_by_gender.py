@@ -16,7 +16,7 @@ ot_gender = ot_noun_gender_profile()
 nt_gender = nt_noun_gender_profile()
 
 
-def _stacked(df, title, path, colors):
+def _stacked(df: pd.DataFrame, title: str, path: Path, colors: list[str]) -> None:
     fig, ax = plt.subplots(figsize=(13, 6))
     df_pct = df.set_index('book').div(df.set_index('book').sum(axis=1), axis=0) * 100
     bottom = pd.Series([0.0] * len(df_pct), index=df_pct.index)

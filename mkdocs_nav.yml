@@ -797,6 +797,7 @@ nav:
     - Agent Identity & PR Workflow: policies/agent-identity.md
     - Capability Development: policies/capability-development.md
     - Test Coverage: policies/test-coverage.md
+    - Code Quality: policies/code-quality.md
     - Session Content Pages: policies/session-content-pages.md
   - Curriculum:
     - Overview: curriculum/index.md

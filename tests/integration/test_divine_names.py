@@ -77,7 +77,7 @@ class TestDivineNameBySection:
 
 
 class TestPrintDivineNames:
-    def test_prints_real_output(self, capsys) -> None:
+    def test_prints_real_output(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         print_divine_names('OT')
         out = capsys.readouterr().out

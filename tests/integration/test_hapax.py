@@ -106,7 +106,7 @@ class TestHapaxSummary:
 
 
 class TestHapaxTable:
-    def test_prints_real_output_for_job(self, capsys) -> None:
+    def test_prints_real_output_for_job(self, capsys: pytest.CaptureFixture[str]) -> None:
         _skip_if_missing()
         hapax_table(book='Job', top_n=5)
         out = capsys.readouterr().out
@@ -115,7 +115,7 @@ class TestHapaxTable:
         assert 'H1623' in out
         assert '175 more' in out
 
-    def test_empty_result_prints_a_clear_message(self, capsys) -> None:
+    def test_empty_result_prints_a_clear_message(self, capsys: pytest.CaptureFixture[str]) -> None:
         # A part_of_speech filter that matches nothing real should print
         # the "No hapax legomena found" message rather than crash.
         _skip_if_missing()
