@@ -16,11 +16,11 @@ before working in that area.
 1. All changes go on a feature branch and reach `main` through a pull request. Never push to `main`.
 2. Before every commit run `python -m flake8 src/ scripts/ tests/` and `python -m mypy src/ scripts/ tests/ --ignore-missing-imports --explicit-package-bases` and fix every error. Every function is fully type-annotated.
 3. After non-trivial changes, commit and push without asking. When an issue's branch is complete and green, open the PR and run the AI review without asking. Ask before merging (Phase 1).
-4. A new analysis capability is done only when all seven artifacts in the Capability Development checklist exist, including a behavioral test and a notebook section, and it has a record in `capabilities.yml` (checked by `scripts/validate_capabilities.py`).
+4. A new analysis capability is done only when all seven artifacts in the Capability Development checklist exist, including a behavioral test and a notebook section, and it has a record in `capabilities.yml` (checked by `scripts/toolkit/validate_capabilities.py`).
 5. No transliterations of Hebrew, Aramaic or Greek in any output.
 6. Create GitHub issues with `--assignee dnovick`.
-7. Use `scripts/new_session.py` to scaffold sessions; run `scripts/validate_courses.py` before committing course content.
-8. Before a substantial PR, run `python scripts/check_coverage.py --full` locally.
+7. Use `scripts/site/new_session.py` to scaffold sessions; run `scripts/site/validate_courses.py` before committing course content.
+8. Before a substantial PR, run `python scripts/toolkit/check_coverage.py --full` locally.
 
 ## Policies (how the project is built and operated)
 
@@ -62,8 +62,9 @@ against the relevant map before generating a lesson, exercise or deck.
 | Notebooks | `notebooks/` (index in `notebooks/README.md`) |
 | Reports and charts | `output/reports/`, `output/charts/` |
 | Course content | `data/lessons/`, `data/courses/` |
-| Site build | `scripts/build_mkdocs.py`, `build_courses.py`, `build_studies.py`; nav in `mkdocs_nav.yml` |
-| Processed data | `data/processed/` (built by `scripts/build_db.py` and the loaders' first run) |
+| Scripts | `scripts/toolkit/` (data builders, coverage, review, registry validator), `scripts/site/` (site builders, content validators, `new_session.py`), `scripts/archive/` (retired one-offs), `scripts/both|ot|nt/` (report builders); see `scripts/README.md` |
+| Site build | `scripts/site/build_mkdocs.py`, `build_courses.py`, `build_studies.py`; nav in `mkdocs_nav.yml` |
+| Processed data | `data/processed/` (built by `scripts/toolkit/build_db.py` and the loaders' first run) |
 | Tests | `tests/unit/` (no data needed) and `tests/integration/` (need `data/processed/`) |
 
 ## Environment notes

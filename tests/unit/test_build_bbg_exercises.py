@@ -1,4 +1,4 @@
-"""Tests for scripts/build_bbg_exercises.py's pure column-classification
+"""Tests for scripts/site/build_bbg_exercises.py's pure column-classification
 and HTML input-widget builders. Per docs/policies/test-coverage.md's
 priority plan (issue #676, Phase 2). This is the exact rule from
 feedback_use_dropdowns: finite fields must use <select>, not free-text.
@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "site"))
 
 try:
     import build_bbg_exercises as bbg

@@ -1,4 +1,4 @@
-"""Tests for scripts/validate_capabilities.py — the capability registry check.
+"""Tests for scripts/toolkit/validate_capabilities.py — the capability registry check.
 Known-good / known-bad against a miniature repo in tmp_path; no corpus data needed.
 See docs/policies/capability-development.md and issue #721.
 """
@@ -10,7 +10,7 @@ from typing import Any
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "toolkit"))
 
 import validate_capabilities as vc  # noqa: E402
 
@@ -120,8 +120,8 @@ def mini_repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
         _notebook("from bible_grammar import print_wordstudy\nprint_wordstudy('x')"))
     (tmp_path / "notebooks/README.md").write_text(
         "| [both/lexicon/word_study.ipynb](both/lexicon/word_study.ipynb) | word study |\n")
-    (tmp_path / "scripts").mkdir()
-    (tmp_path / "scripts/build_mkdocs.py").write_text(
+    (tmp_path / "scripts/site").mkdir(parents=True)
+    (tmp_path / "scripts/site/build_mkdocs.py").write_text(
         'NOTEBOOK_SECTIONS = [("both/lexicon/word_study.ipynb", "Word Study")]\n')
 
     monkeypatch.setattr(vc, "_REPO", tmp_path)
@@ -131,7 +131,7 @@ def mini_repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     monkeypatch.setattr(vc, "_COMMANDS_MD", tmp_path / "docs/commands.md")
     monkeypatch.setattr(vc, "_COMMANDS_DIR", tmp_path / ".claude/commands")
     monkeypatch.setattr(vc, "_NOTEBOOKS", tmp_path / "notebooks")
-    monkeypatch.setattr(vc, "_BUILD_MKDOCS", tmp_path / "scripts/build_mkdocs.py")
+    monkeypatch.setattr(vc, "_BUILD_MKDOCS", tmp_path / "scripts/site/build_mkdocs.py")
     monkeypatch.setattr(vc, "_NB_README", tmp_path / "notebooks/README.md")
     return tmp_path
 
@@ -183,7 +183,7 @@ class TestCheck:
         assert any("does not reference any listed module" in e for e in rep.errors)
 
     def test_unregistered_notebook_fails(self, mini_repo: Path) -> None:
-        (mini_repo / "scripts/build_mkdocs.py").write_text("NOTEBOOK_SECTIONS = []\n")
+        (mini_repo / "scripts/site/build_mkdocs.py").write_text("NOTEBOOK_SECTIONS = []\n")
         rep = vc.check(_registry())
         assert any("NOTEBOOK_SECTIONS" in e for e in rep.errors)
 

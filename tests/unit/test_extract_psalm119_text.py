@@ -1,4 +1,4 @@
-"""Tests for scripts/extract_psalm119_text.py's pure text-processing
+"""Tests for scripts/site/extract_psalm119_text.py's pure text-processing
 helpers. Per docs/policies/test-coverage.md's priority plan (issue #676,
 Phase 2).
 """
@@ -6,7 +6,7 @@ Phase 2).
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "site"))
 
 import extract_psalm119_text as ept  # noqa: E402
 

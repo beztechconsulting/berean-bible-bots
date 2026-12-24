@@ -18,7 +18,7 @@ Commits made by Claude or another agent use the author bot identity so they appe
 
 ```bash
 # Get the --author string:
-BOT_AUTHOR=$(python scripts/github_app_token.py --role author --git-author)
+BOT_AUTHOR=$(python scripts/toolkit/github_app_token.py --role author --git-author)
 
 # Use it when committing:
 git commit --author="$BOT_AUTHOR" -m "$(cat <<'MSG'
@@ -40,14 +40,14 @@ back to the owner's identity. Say so in the PR description rather than silently 
 PRs are created by `bbb-author-01[bot]` and reviewed by `bbb-reviewer-01[bot]`.
 
 ```bash
-GH_TOKEN=$(python scripts/github_app_token.py --role author) \
+GH_TOKEN=$(python scripts/toolkit/github_app_token.py --role author) \
   gh pr create --title "..." --body "..."
 ```
 
 ## Automated review
 
 `.github/workflows/review-pr.yml` runs on every PR: `flake8`, `mypy`,
-`scripts/check_coverage.py` (fast unit tests only, via `pytest tests/ -m "not integration"`,
+`scripts/toolkit/check_coverage.py` (fast unit tests only, via `pytest tests/ -m "not integration"`,
 plus the coverage-must-not-decrease ratchet against `coverage-baseline.json`),
 `validate_courses`, `validate_lessons`, `validate_exercises`, `validate_nav`, and
 `validate_links --strict` (`validate_tables` is informational). Integration and behavioral
@@ -62,15 +62,15 @@ collaborator status and their reviews do not count toward required-approval coun
 
 ## AI code review (manual)
 
-Run `scripts/ai_review.py` against the PR before merging. It sends the diff to Claude Haiku
+Run `scripts/toolkit/ai_review.py` against the PR before merging. It sends the diff to Claude Haiku
 (default) and escalates to Claude Opus 5 only for diffs over 190K tokens. It checks ten
 project-specific rules, posts a review comment via `bbb-reviewer-01[bot]`, and posts a
 `claude-review` commit status. Branch protection requires this status to be green.
 
 ```bash
 source .venv/bin/activate
-python scripts/ai_review.py --pr <n>                         # claude-haiku by default
-python scripts/ai_review.py --pr <n> --model claude-opus-5   # rare; large diffs only
+python scripts/toolkit/ai_review.py --pr <n>                         # claude-haiku by default
+python scripts/toolkit/ai_review.py --pr <n> --model claude-opus-5   # rare; large diffs only
 ```
 
 **Credentials.** The script reads a metered-API key from the `BBB_REVIEW_KEY` environment
@@ -92,7 +92,7 @@ After both `review` and `claude-review` status checks pass:
 
 ```bash
 # When merging as an agent (squash commit shows as bbb-author-01[bot]):
-GH_TOKEN=$(python scripts/github_app_token.py --role author) \
+GH_TOKEN=$(python scripts/toolkit/github_app_token.py --role author) \
   gh pr merge <n> --squash
 git checkout main && git pull
 ```
@@ -113,5 +113,5 @@ Set in GitHub → Settings → Secrets → Actions:
 - `~/.config/berean-bots/author-01-app.pem` — author app private key
 - `~/.config/berean-bots/reviewer-01-app.pem` — reviewer app private key
 
-See `scripts/github_app_token.py` for the config file format. These files must be present on
+See `scripts/toolkit/github_app_token.py` for the config file format. These files must be present on
 every machine agent sessions run from; they are not synced with the repository.

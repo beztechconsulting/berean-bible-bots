@@ -1,4 +1,4 @@
-"""Tests for scripts/build_research_page.py's pure logic — sorting,
+"""Tests for scripts/site/build_research_page.py's pure logic — sorting,
 tag extraction, and HTML row rendering for the research library index page.
 Per docs/policies/test-coverage.md's priority plan (issue #676, Phase 2).
 No I/O — all functions take plain dicts.
@@ -7,7 +7,7 @@ No I/O — all functions take plain dicts.
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "site"))
 
 import build_research_page as brp  # noqa: E402
 

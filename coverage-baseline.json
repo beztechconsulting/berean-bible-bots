@@ -2,5 +2,5 @@
   "unit_min_percent": 12.56,
   "full_min_percent": 71.9,
   "updated": "2026-12-23",
-  "notes": "Raised with the LXX-MT divergence toolkit (#716): core/versification.py, core/verse_map.py, intertextuality/lxx_divergence.py, lxx_morph_map.py, lxx_recensions.py and the report build script, all with unit (TVTMS parser) and integration (builders, results, printers, charts, report) tests. unit_min_percent unchanged. full_min_percent measured in the fully-provisioned dev venv on Python 3.13, 70.79% -> 71.90%. Update only via scripts/check_coverage.py --update-baseline, in the same PR that earns the increase; see docs/policies/test-coverage.md."
+  "notes": "Raised with the LXX-MT divergence toolkit (#716): core/versification.py, core/verse_map.py, intertextuality/lxx_divergence.py, lxx_morph_map.py, lxx_recensions.py and the report build script, all with unit (TVTMS parser) and integration (builders, results, printers, charts, report) tests. unit_min_percent unchanged. full_min_percent measured in the fully-provisioned dev venv on Python 3.13, 70.79% -> 71.90%. Update only via scripts/toolkit/check_coverage.py --update-baseline, in the same PR that earns the increase; see docs/policies/test-coverage.md."
 }

@@ -92,7 +92,7 @@ the short form `assets: ["a.html", "b.svg"]`.
 ### 4. Validate and commit
 
 ```bash
-python scripts/validate_courses.py   # must pass
+python scripts/site/validate_courses.py   # must pass
 python -m flake8 src/                # must pass
 ```
 

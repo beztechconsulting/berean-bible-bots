@@ -1,4 +1,4 @@
-"""Tests for scripts/build_studies.py's nav-block builder and the
+"""Tests for scripts/site/build_studies.py's nav-block builder and the
 sentinel-based nav updater. Per docs/policies/test-coverage.md's priority
 plan (issue #676, Phase 2). _update_nav() is tested against a tmp copy of
 mkdocs_nav.yml (via monkeypatching _NAV_PATH), never the real tracked file.
@@ -8,7 +8,7 @@ import pytest
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "site"))
 
 import build_studies as bs  # noqa: E402
 

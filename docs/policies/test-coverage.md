@@ -44,8 +44,8 @@ tests need `data/processed/*.parquet` built locally, and CI never builds that da
 
 | Mode | Command | What it measures | Enforced where |
 |---|---|---|---|
-| **unit** | `python scripts/check_coverage.py` | `pytest tests/ -m "not integration"` | CI (`review-pr.yml`), blocking — matches the existing pytest CI step |
-| **full** | `python scripts/check_coverage.py --full` | the complete suite, integration tests included | Local only, manual — run before a substantial PR, the same way `ai_review.py` is a manual step CI can't fully replace |
+| **unit** | `python scripts/toolkit/check_coverage.py` | `pytest tests/ -m "not integration"` | CI (`review-pr.yml`), blocking — matches the existing pytest CI step |
+| **full** | `python scripts/toolkit/check_coverage.py --full` | the complete suite, integration tests included | Local only, manual — run before a substantial PR, the same way `ai_review.py` is a manual step CI can't fully replace |
 
 Both floors live in `coverage-baseline.json` at the repo root (`unit_min_percent`,
 `full_min_percent`). `--full` skips gracefully (exit 0, with a warning) rather than failing
@@ -57,8 +57,8 @@ report a misleadingly low number, not a real regression.
 The baseline is only ever raised deliberately, in the same PR that earns the increase:
 
 ```bash
-python scripts/check_coverage.py --update-baseline          # after adding unit tests
-python scripts/check_coverage.py --full --update-baseline   # after adding integration tests
+python scripts/toolkit/check_coverage.py --update-baseline          # after adding unit tests
+python scripts/toolkit/check_coverage.py --full --update-baseline   # after adding integration tests
 ```
 
 Never hand-edit `coverage-baseline.json`'s percentages — the tolerance (0.1 percentage
@@ -116,7 +116,7 @@ This is a stricter, more honest signal — a test suite can hit 100% line covera
 never exercising a function's error paths or `else` branches at all. The tradeoff: branch
 coverage percentages are meaningfully lower than line-coverage percentages for the same
 test suite (measured at the point of this change: line/statement coverage was 24.39% full,
-10.71% unit; the combined branch+statement number `scripts/check_coverage.py` actually
+10.71% unit; the combined branch+statement number `scripts/toolkit/check_coverage.py` actually
 reports is lower — 23.15% full, 9.34% unit). `coverage-baseline.json` was re-measured under
 this metric when it was turned on — the ratchet still works the same way, just against a
 different (stricter) number.
@@ -150,7 +150,7 @@ missed by the original sweep, and the last few untested `core/` modules).
 
 ## Review Cadence
 
-- **Per-PR:** `scripts/check_coverage.py` runs automatically in CI (unit mode); run
+- **Per-PR:** `scripts/toolkit/check_coverage.py` runs automatically in CI (unit mode); run
   `--full` locally before a substantial PR.
 - **Policy review:** revisit when Foundry's own OA or standards change in a way that affects
   the cited section, or when this project's broader Foundry-alignment work reaches a

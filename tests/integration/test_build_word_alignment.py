@@ -1,4 +1,4 @@
-"""Behavioral test for scripts/build_word_alignment.py — has no importable
+"""Behavioral test for scripts/toolkit/build_word_alignment.py — has no importable
 functions of its own (top-level script body, no `if __name__` guard even),
 so the only way to exercise it is to actually run it. Requires real word
 data (data/processed/words.parquet + lxx.parquet, or build_db.py's inputs).
@@ -29,7 +29,7 @@ class TestBuildWordAlignmentScript:
         # pairs, finishing in under a minute.
         _skip_if_missing()
         result = subprocess.run(
-            [sys.executable, str(_REPO / "scripts" / "build_word_alignment.py")],
+            [sys.executable, str(_REPO / "scripts" / "toolkit" / "build_word_alignment.py")],
             capture_output=True, text=True, cwd=_REPO, timeout=180,
         )
         assert result.returncode == 0, result.stdout + result.stderr

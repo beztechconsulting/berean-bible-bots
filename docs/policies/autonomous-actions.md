@@ -42,9 +42,9 @@ This document is the **per-domain trust matrix** that the Foundry Operating Agre
 | 5 | **Branch creation** | 2 | `git checkout -b` + `git push -u` for the standard PR workflow | Deleting branches is Phase 1 |
 | 6 | **GitHub — issue creation** | 2 | `gh issue create --assignee dnovick` when identifying new work items during a session | Issue body must accurately describe the work; owner reviews in GitHub |
 | 7 | **GitHub — PR creation** | 2 | `gh pr create` via author bot, once a feature branch's work for an issue is complete and flake8, mypy, the unit tests and the validators pass locally | PR body states what was run and the evidence (capability policy); owner reviews the PR itself. Promoted 2026-12-24 after 4 owner-requested PRs in one day with no incidents |
-| 8 | **GitHub — AI code review** | 2 | `python scripts/ai_review.py --pr N` on a PR Claude opened, after the `review` workflow is green, and again after each push | Posts review comment + `claude-review` status via reviewer bot. Haiku by default (cents per run); Opus escalation only for diffs over 190K tokens. Promoted 2026-12-24 |
+| 8 | **GitHub — AI code review** | 2 | `python scripts/toolkit/ai_review.py --pr N` on a PR Claude opened, after the `review` workflow is green, and again after each push | Posts review comment + `claude-review` status via reviewer bot. Haiku by default (cents per run); Opus escalation only for diffs over 190K tokens. Promoted 2026-12-24 |
 | 9 | **GitHub — PR merge** | 1 | `gh pr merge --squash` | Owner requests explicitly in session; both `review` and `claude-review` status checks must be green |
-| 10 | **Anthropic API (ai_review.py)** | 2 | Direct API calls via `scripts/ai_review.py` | Only as part of domain 8; `BBB_REVIEW_KEY` (metered workspace key), never a subscription credential. Any other direct API use stays Phase 1 |
+| 10 | **Anthropic API (ai_review.py)** | 2 | Direct API calls via `scripts/toolkit/ai_review.py` | Only as part of domain 8; `BBB_REVIEW_KEY` (metered workspace key), never a subscription credential. Any other direct API use stays Phase 1 |
 
 ---
 
@@ -73,7 +73,7 @@ Regardless of any future promotions, the following remain owner-gated:
 - Modifying branch protection rules or GitHub App permissions
 - Any action affecting billing, secrets, or repository access
 - Installing new Python packages or MCP servers
-- Direct Anthropic API use other than `scripts/ai_review.py` under domain 8
+- Direct Anthropic API use other than `scripts/toolkit/ai_review.py` under domain 8
 
 These are not candidates for promotion — they are owner-only by design.
 
@@ -100,7 +100,7 @@ Phase 2 actions are broadly covered by the allow list (`git *`, `python *`, `gh 
 - `Bash(gh pr view *)` — reading PR details (Phase 2)
 - `Bash(gh pr list *)` — listing PRs (Phase 2)
 
-Since 2026-12-24 `gh pr create *` and `python scripts/ai_review.py *` may be added to the allow list (domains 7 and 8 are Phase 2). `gh pr merge` and `gh pr review` remain outside it and prompt for approval (Phase 1).
+Since 2026-12-24 `gh pr create *` and `python scripts/toolkit/ai_review.py *` may be added to the allow list (domains 7 and 8 are Phase 2). `gh pr merge` and `gh pr review` remain outside it and prompt for approval (Phase 1).
 
 ### Maintenance
 

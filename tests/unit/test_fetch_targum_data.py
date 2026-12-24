@@ -1,4 +1,4 @@
-"""Tests for scripts/fetch_targum_data.py's response parsing — no real
+"""Tests for scripts/toolkit/fetch_targum_data.py's response parsing — no real
 network calls (urllib.request.urlopen is mocked). Per
 docs/policies/test-coverage.md's priority plan (issue #676, Phase 2).
 """
@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "toolkit"))
 
 import fetch_targum_data as ftd  # noqa: E402
 

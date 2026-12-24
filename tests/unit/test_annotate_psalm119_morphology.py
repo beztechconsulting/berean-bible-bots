@@ -1,4 +1,4 @@
-"""Tests for scripts/annotate_psalm119_morphology.py's TAHOT morph-code
+"""Tests for scripts/site/annotate_psalm119_morphology.py's TAHOT morph-code
 parsing — pure logic, no I/O. Per docs/policies/test-coverage.md's
 priority plan (issue #676, Phase 2).
 """
@@ -6,7 +6,7 @@ priority plan (issue #676, Phase 2).
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "site"))
 
 import annotate_psalm119_morphology as apm  # noqa: E402
 

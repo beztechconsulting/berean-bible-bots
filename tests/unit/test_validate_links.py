@@ -1,4 +1,4 @@
-"""Tests for scripts/validate_links.py — relative markdown link resolution.
+"""Tests for scripts/site/validate_links.py — relative markdown link resolution.
 Known-good/known-bad, per docs/policies/test-coverage.md's priority plan
 (issue #662).
 """
@@ -7,7 +7,7 @@ import pytest
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "site"))
 
 import validate_links  # noqa: E402
 

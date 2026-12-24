@@ -36,19 +36,19 @@ adds to the list; the sections below only say what each item must contain.
 | # | Artifact | Where | Checked by |
 |---|---|---|---|
 | 1 | Python module | `src/bible_grammar/<subpackage>/<name>.py`, exported from `__init__.py` | flake8, mypy |
-| 2 | Slash command | `.claude/commands/<name>.md` | `scripts/validate_capabilities.py` (issue #721) |
+| 2 | Slash command | `.claude/commands/<name>.md` | `scripts/toolkit/validate_capabilities.py` (issue #721) |
 | 3 | Feature documentation | a `##` section in `docs/features.md` with a `**Slash command:**` line and a `Notebook:` line | `validate_capabilities.py` |
 | 4 | Command cheat-sheet row | `docs/commands.md` | `validate_capabilities.py` |
 | 5 | README bullet | `README.md` Feature Summary, only for a new category-level capability | manual |
 | 6 | Behavioral test | `tests/unit/` or `tests/integration/`, run against real corpus data | pytest, coverage ratchet |
-| 7 | Notebook section | a section in a notebook under `notebooks/`, executed with outputs, registered in `scripts/build_mkdocs.py` and `notebooks/README.md` | `validate_capabilities.py` |
+| 7 | Notebook section | a section in a notebook under `notebooks/`, executed with outputs, registered in `scripts/site/build_mkdocs.py` and `notebooks/README.md` | `validate_capabilities.py` |
 
 The pull request that adds or changes a capability lists these seven items in its
 description and says which were touched.
 
 **Registry.** Every capability has a record in `capabilities.yml` at the repo root naming
 its modules, commands, features.md sections, tests and notebooks.
-`scripts/validate_capabilities.py` checks each record against the repo and runs in the
+`scripts/toolkit/validate_capabilities.py` checks each record against the repo and runs in the
 PR review workflow; it also fails when a module with a public `print_*` function or a
 `.claude/commands/*.md` file has no record. A known gap may be waived with
 `waivers: {notebook: "#<issue>"}` (or `features`, `test`), which turns the failure into
@@ -109,8 +109,8 @@ audience. A capability is not demonstrated until:
 2. The notebook is **executed with outputs stored** (`jupyter nbconvert --execute --inplace`),
    because the site renders notebooks statically (`mkdocs-jupyter` with `execute: false`).
    Re-execute when the capability's output changes.
-3. The notebook carries the standard **Colab setup cell** (run `scripts/inject_colab_setup.py`).
-4. It is **registered** in `NOTEBOOK_SECTIONS` in `scripts/build_mkdocs.py` and in the table
+3. The notebook carries the standard **Colab setup cell** (run `scripts/toolkit/inject_colab_setup.py`).
+4. It is **registered** in `NOTEBOOK_SECTIONS` in `scripts/site/build_mkdocs.py` and in the table
    in `notebooks/README.md`, and the capability's `docs/features.md` section carries a
    `Notebook:` line naming it.
 
@@ -161,7 +161,7 @@ immediately.
 
 - **Per-capability:** the "Done" checklist is the acceptance bar for calling a new capability
   done — reference it in the PR description.
-- **Mechanical check:** `scripts/validate_capabilities.py` (issue #721) cross-checks the
+- **Mechanical check:** `scripts/toolkit/validate_capabilities.py` (issue #721) cross-checks the
   capability registry against the repo in CI; a failure there is a failure of this policy.
 - **Policy review:** revisit when the capability registry or the project ontology (issue #724)
   changes what a capability is, or at the start of each course term.

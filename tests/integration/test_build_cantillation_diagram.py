@@ -1,4 +1,4 @@
-"""Behavioral tests for scripts/build_cantillation_diagram.py, requiring
+"""Behavioral tests for scripts/toolkit/build_cantillation_diagram.py, requiring
 real corpus data — data/processed/macula_syntax_ot.parquet.
 Per docs/policies/test-coverage.md's priority plan (issue #676, Phase 2).
 
@@ -17,7 +17,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "toolkit"))
 
 from bible_grammar.ot.cantillation import render_verse_park  # noqa: E402
 import build_cantillation_diagram as bcd  # noqa: E402

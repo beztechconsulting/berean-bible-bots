@@ -10,7 +10,7 @@
 - **Front of card:** Hebrew character or syllable
 - **Back of card:** Name / transliteration / pronunciation
 - **Edit source:** `data/decks/bbh/ch2-vowels-deck.yaml`
-- **Rebuild:** `python scripts/build_bbh_decks.py`
+- **Rebuild:** `python scripts/site/build_bbh_decks.py`
 
 ---
 

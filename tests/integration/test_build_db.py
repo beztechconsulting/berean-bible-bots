@@ -1,4 +1,4 @@
-"""Behavioral tests for scripts/build_db.py and the core parsers it wraps
+"""Behavioral tests for scripts/toolkit/build_db.py and the core parsers it wraps
 (bible_grammar.core.ingest, .translations, .lxx) — all previously untested.
 Requires the stepbible-data and (for LXX) TextFabric-cached submodule data.
 Per docs/policies/test-coverage.md's priority plan (issue #676, Phase 2).
@@ -73,7 +73,7 @@ class TestBuildDbScript:
         # same effect).
         _skip_if_missing()
         result = subprocess.run(
-            [sys.executable, str(_REPO / "scripts" / "build_db.py")],
+            [sys.executable, str(_REPO / "scripts" / "toolkit" / "build_db.py")],
             capture_output=True, text=True, cwd=_REPO, timeout=120,
         )
         assert result.returncode == 0, result.stdout + result.stderr

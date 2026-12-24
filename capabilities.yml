@@ -1,7 +1,7 @@
 # capabilities.yml — registry of analysis capabilities (and workflow commands).
 #
 # This is the machine-readable form of the "done" checklist in
-# docs/policies/capability-development.md.  scripts/validate_capabilities.py checks
+# docs/policies/capability-development.md.  scripts/toolkit/validate_capabilities.py checks
 # every entry against the repo in CI.  Adding or changing a capability means adding or
 # updating its record here.
 #

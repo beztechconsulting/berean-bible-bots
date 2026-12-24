@@ -13,14 +13,14 @@ on:
       - 'data/courses/**'
       - 'data/lessons/**'
       - 'data/studies/**'
-      - 'scripts/build_mkdocs.py'
-      - 'scripts/build_courses.py'
-      - 'scripts/build_lessons.py'
-      - 'scripts/build_studies.py'
-      - 'scripts/build_research_page.py'
+      - 'scripts/site/build_mkdocs.py'
+      - 'scripts/site/build_courses.py'
+      - 'scripts/site/build_lessons.py'
+      - 'scripts/site/build_studies.py'
+      - 'scripts/site/build_research_page.py'
       - 'data/research/bibliography.json'
-      - 'scripts/validate_courses.py'
-      - 'scripts/validate_lessons.py'
+      - 'scripts/site/validate_courses.py'
+      - 'scripts/site/validate_lessons.py'
       - 'docs_hooks.py'
       - 'notebooks/**'
       - 'notebook-setup/**'
@@ -49,22 +49,22 @@ jobs:
             mkdocs-jupyter==0.25.1
 
       - name: Validate course content
-        run: python scripts/validate_courses.py
+        run: python scripts/site/validate_courses.py
 
       - name: Validate lesson content
-        run: python scripts/validate_lessons.py
+        run: python scripts/site/validate_lessons.py
 
       - name: Build MkDocs source tree
-        run: python scripts/build_mkdocs.py
+        run: python scripts/site/build_mkdocs.py
 
       - name: Build course pages
-        run: python scripts/build_courses.py
+        run: python scripts/site/build_courses.py
 
       - name: Build studies pages
-        run: python scripts/build_studies.py
+        run: python scripts/site/build_studies.py
 
       - name: Build research library page
-        run: python scripts/build_research_page.py
+        run: python scripts/site/build_research_page.py
 
       - name: Build MkDocs site
         run: mkdocs build

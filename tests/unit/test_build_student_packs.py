@@ -1,4 +1,4 @@
-"""Tests for scripts/build_student_packs.py's pure title-extraction
+"""Tests for scripts/site/build_student_packs.py's pure title-extraction
 helpers. Per docs/policies/test-coverage.md's priority plan (issue #676,
 Phase 2).
 """
@@ -6,7 +6,7 @@ Phase 2).
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "site"))
 
 import build_student_packs as bsp  # noqa: E402
 

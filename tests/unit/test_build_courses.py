@@ -1,4 +1,4 @@
-"""Tests for scripts/build_courses.py's pure formatting/slug helpers, plus a
+"""Tests for scripts/site/build_courses.py's pure formatting/slug helpers, plus a
 real behavioral test of load_all_instances() against the actual
 data/courses/ tree. Per docs/policies/test-coverage.md's priority plan
 (issue #676, Phase 2).
@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "site"))
 
 import build_courses as bc  # noqa: E402
 

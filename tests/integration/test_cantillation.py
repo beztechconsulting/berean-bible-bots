@@ -58,7 +58,7 @@ class TestRenderVerse:
 
 class TestRenderVersePark:
     def test_genesis_1_1_produces_a_real_png(self, tmp_path: Path) -> None:
-        # build_one() (in scripts/build_cantillation_diagram.py) hardcodes
+        # build_one() (in scripts/toolkit/build_cantillation_diagram.py) hardcodes
         # OUTPUT_ROOT = 'output/reports/ot/cantillation', which IS
         # git-tracked — never call it directly in a test. render_verse_park
         # itself takes an explicit output_path override, so call it

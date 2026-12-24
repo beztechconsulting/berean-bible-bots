@@ -1,4 +1,4 @@
-"""Tests for scripts/build_hebrew_roots_deck.py's pure helpers. Per
+"""Tests for scripts/site/build_hebrew_roots_deck.py's pure helpers. Per
 docs/policies/test-coverage.md's priority plan (issue #676, Phase 2).
 """
 
@@ -6,7 +6,7 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "site"))
 
 import build_hebrew_roots_deck as bhr  # noqa: E402
 

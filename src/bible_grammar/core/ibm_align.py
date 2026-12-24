@@ -277,7 +277,7 @@ def load_word_alignment() -> pd.DataFrame:
     if WORD_ALIGN_PARQUET.exists():
         return pd.read_parquet(WORD_ALIGN_PARQUET)
     raise FileNotFoundError(
-        "No word alignment data found. Run: python scripts/build_word_alignment.py"
+        "No word alignment data found. Run: python scripts/toolkit/build_word_alignment.py"
     )
 
 

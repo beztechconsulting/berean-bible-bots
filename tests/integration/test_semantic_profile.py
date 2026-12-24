@@ -1,7 +1,7 @@
 """Behavioral tests for bible_grammar.lexical.semantic_profile (/semantic-profile),
 requiring real corpus data — data/processed/ plus the word-level Hebrew<->LXX
 alignment (data/processed/word_alignment.parquet, built via
-scripts/build_word_alignment.py).
+scripts/toolkit/build_word_alignment.py).
 """
 
 import sys

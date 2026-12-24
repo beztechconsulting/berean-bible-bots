@@ -1,4 +1,4 @@
-"""Tests for scripts/validate_tables.py — the bold-summary-row markdown table
+"""Tests for scripts/site/validate_tables.py — the bold-summary-row markdown table
 check. Known-good/known-bad, per docs/policies/test-coverage.md's priority
 plan (issue #662): the validate_*.py scripts are the actual CI-enforced
 quality gate for all lesson/exercise content, and had zero test coverage.
@@ -8,7 +8,7 @@ import pytest
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "site"))
 
 import validate_tables  # noqa: E402
 

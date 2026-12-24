@@ -1,4 +1,4 @@
-"""Tests for scripts/ai_review.py's real branching logic — the generated-file
+"""Tests for scripts/toolkit/ai_review.py's real branching logic — the generated-file
 diff filter, retry/backoff, the content-rejection circuit breaker, and the
 pre-flight token-count escalation — per docs/policies/test-coverage.md's
 priority plan (issue #662, item 3). No real network calls: the Anthropic
@@ -13,7 +13,7 @@ import anthropic
 import httpx
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "toolkit"))
 
 import ai_review  # noqa: E402
 

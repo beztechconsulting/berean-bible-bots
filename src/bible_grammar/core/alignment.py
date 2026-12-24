@@ -97,7 +97,7 @@ def load_alignment() -> pd.DataFrame:
     if ALIGNMENT_PARQUET.exists():
         return pd.read_parquet(ALIGNMENT_PARQUET)
     raise FileNotFoundError(
-        "No alignment data found. Run: python scripts/build_db.py"
+        "No alignment data found. Run: python scripts/toolkit/build_db.py"
     )
 
 

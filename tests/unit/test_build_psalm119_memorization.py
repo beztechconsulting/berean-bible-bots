@@ -1,4 +1,4 @@
-"""Tests for scripts/build_psalm119_memorization.py's pure helpers, plus a
+"""Tests for scripts/site/build_psalm119_memorization.py's pure helpers, plus a
 real behavioral check of load_stanzas() against the actual
 data/studies/psalm-119/psalm-119-text.yaml. Per docs/policies/test-coverage.md's
 priority plan (issue #676, Phase 2).
@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "site"))
 
 import build_psalm119_memorization as bpm  # noqa: E402
 
