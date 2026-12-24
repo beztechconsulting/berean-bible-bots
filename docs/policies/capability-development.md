@@ -60,8 +60,9 @@ starts with adding its record.
 ## Implementation Requirements
 
 - Module lives under the matching subpackage (`core/`, `ot/`, `nt/`, `lexical/`, `names/`,
-  `discourse/`, `stems/`, `reporting/`, `intertextuality/`, `verbal_syntax/`, `exercise_pdf/`)
-  — create a new subpackage only if the capability doesn't fit an existing one.
+  `discourse/`, `stems/`, `reporting/`, `intertextuality/`, `verbal_syntax/`)
+  — create a new subpackage only if the capability doesn't fit an existing one. Course-content
+  code (exercise PDFs, site builders) belongs in `src/berean_site/`, not here (issue #725).
 - Public functions are exported from `src/bible_grammar/__init__.py`, grouped near related
   existing imports (not appended at the end).
 - `flake8` and `mypy --ignore-missing-imports` pass clean (already required by `CLAUDE.md`'s

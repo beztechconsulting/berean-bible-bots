@@ -2,8 +2,8 @@
 Run all exercise PDF builders.
 
 Usage:
-    python3 -m bible_grammar.exercise_pdf           # skip existing PDFs
-    python3 -m bible_grammar.exercise_pdf --force   # rebuild everything
+    python3 -m berean_site.exercise_pdf           # skip existing PDFs
+    python3 -m berean_site.exercise_pdf --force   # rebuild everything
 """
 import os
 import sys

@@ -17,7 +17,7 @@ from typing import Any
 
 sys.path.insert(0, '.')
 
-from src.bible_grammar.exercise_pdf import bbg as _bbg  # noqa: E402
+from src.berean_site.exercise_pdf import bbg as _bbg  # noqa: E402
 
 OUT_ROOT = Path('data/lessons/bbg')
 

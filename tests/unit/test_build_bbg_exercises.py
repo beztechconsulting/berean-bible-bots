@@ -3,7 +3,7 @@ and HTML input-widget builders. Per docs/policies/test-coverage.md's
 priority plan (issue #676, Phase 2). This is the exact rule from
 feedback_use_dropdowns: finite fields must use <select>, not free-text.
 
-build_bbg_exercises.py imports bible_grammar.exercise_pdf at module level
+build_bbg_exercises.py imports berean_site.exercise_pdf at module level
 (to introspect exercise classes), which imports reportlab unconditionally
 via _base.py — deliberately not installed in CI (see review-pr.yml's
 install-step comment and tests/integration/test_exercise_pdf.py). The
@@ -30,7 +30,7 @@ except ImportError:
 
 def _skip_if_missing() -> None:
     if not _AVAILABLE:
-        pytest.skip("reportlab not installed (build_bbg_exercises.py imports bible_grammar.exercise_pdf)")
+        pytest.skip("reportlab not installed (build_bbg_exercises.py imports berean_site.exercise_pdf)")
 
 
 class TestDetermineInputs:

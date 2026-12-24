@@ -9,7 +9,7 @@ Produces an AcroForm PDF with:
   a "Show Answers" button (JavaScript AcroForm action)
 
 Usage:
-    from bible_grammar.exercise_pdf import ExercisePDF
+    from berean_site.exercise_pdf import ExercisePDF
     pdf = ExercisePDF(title, subtitle)
     pdf.add_passage(ref, hebrew, english)
     pdf.add_verb_table(verbs)   # list of VerbEntry

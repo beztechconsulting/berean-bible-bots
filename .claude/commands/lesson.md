@@ -18,7 +18,7 @@ Each exercise gets its own named subdirectory under `exercises/`:
 - `output/lessons/<language>/<textbook>/ch<N>/exercises/<exercise-name>/` — one directory per exercise
   - `<exercise-name>.md` — Markdown version with answer key
   - `<exercise-name>.html` — interactive HTML with fillable fields and inline answer reveal
-  - `<exercise-name>.pdf` — fillable PDF with AcroForm text fields (generated via `exercise_pdf.py`)
+  - `<exercise-name>.pdf` — fillable PDF with AcroForm text fields (generated via `berean_site.exercise_pdf`)
 
 Example: `exercises/ch26-passage-exercise/ch26-passage-exercise.{md,html,pdf}`
 - `output/lessons/<language>/<textbook>/ch<N>/ch<N>-anki-deck.md` — morphology flashcard list
