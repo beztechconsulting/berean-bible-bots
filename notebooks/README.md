@@ -120,7 +120,7 @@ the notebooks running in VS Code (5–10 minutes).
 | [nt/syntax/style_analysis.ipynb](nt/syntax/style_analysis.ipynb) | Greek NT style and authorship stylometrics: participle-to-finite ratio, optative/ἵνα density, MSTTR vocabulary richness, Luke-Acts unity, Pauline authentic vs. disputed clustering, Johannine fingerprint, full NT heatmap |
 | [nt/syntax/information_structure.ipynb](nt/syntax/information_structure.ipynb) | Greek NT information structure: postpositive particle density (δέ/γάρ/οὖν/μέν/ἀλλά), explicit subject pronoun frequency, asyndeton %, Gospel comparison, Pauline γάρ as argumentative connective, Luke-Acts unity, Johannine signature, full NT heatmap |
 | [nt/syntax/speech_acts.ipynb](nt/syntax/speech_acts.ipynb) | NT speech act classification (Searle): rule-based classifier, Gospel synoptic comparison, Pauline directive vs. assertive in undisputed vs. Pastorals, Johannine ἐγώ εἰμι assertives, Hebrews directive/assertive chapter breakdown, full NT heatmap |
-| [nt/syntax/louw_nida_domains.ipynb](nt/syntax/louw_nida_domains.ipynb) | Louw-Nida sub-domain precision queries: 92.4% of NT tokens tagged with LN codes, 6,907 sub-domains, domain breakdowns (faith/31, communication/33, ethics/88, religious activity/53), book/genre heatmaps |
+| [nt/syntax/louw_nida_domains.ipynb](nt/syntax/louw_nida_domains.ipynb) | Louw-Nida sub-domain precision queries: 92.4% of NT tokens tagged with LN codes, 6,907 sub-domains, domain breakdowns (faith/31, communication/33, ethics/88, religious activity/53), book/genre heatmaps; top-level domain queries and subject-filtered domain search (`/domain-search`) |
 
 ### Discourse
 
@@ -160,7 +160,7 @@ the notebooks running in VS Code (5–10 minutes).
 | [both/intertextuality/lxx_analysis.ipynb](both/intertextuality/lxx_analysis.ipynb) | LXX as a queryable corpus: load/query, key theological words (diatheke, eirene, theos), verb morphology, word distribution, frequency tables, OT→LXX→NT pipeline (lxx_alignment) |
 | [both/intertextuality/lxx_mt_divergence.ipynb](both/intertextuality/lxx_mt_divergence.ipynb) | LXX–MT divergence: English/MT/Greek versification conversion and the text-validated verse map, MT-only and LXX-only verses (pluses/minuses) with word-level overlap, Hebrew ↔ Greek verb-form map (wayyiqtol → aorist, aorist subjunctive ← yiqtol), Old Greek vs. Theodotion Daniel |
 | [both/intertextuality/theological_trajectories.ipynb](both/intertextuality/theological_trajectories.ipynb) | Cross-testament trajectories: print_trajectory for shalom/berith/ruach; starting from Greek (agape); trajectory reports; 14 pre-built theological term reports (bara, berith, ruach, shalom, tsedeq, hesed, yeshua, kavod, ahav, emunah, torah, padah, kaphar, qadosh) |
-| [both/intertextuality/nt_quotations.ipynb](both/intertextuality/nt_quotations.ipynb) | NT quotations from the OT: detecting explicit citations and allusions |
+| [both/intertextuality/nt_quotations.ipynb](both/intertextuality/nt_quotations.ipynb) | NT quotations from the OT: detecting explicit citations and allusions; OT-side intertextuality network for a passage (`/intertextuality`) |
 | [both/intertextuality/parallel_passage.ipynb](both/intertextuality/parallel_passage.ipynb) | Synoptic parallel passage comparison |
 
 

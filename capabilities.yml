@@ -128,9 +128,8 @@ capabilities:
   - Louw-Nida Domain Search
   tests:
   - tests/integration/test_domain_search.py
-  notebooks: []
-  waivers:
-    notebook: '#731'
+  notebooks:
+  - notebooks/nt/syntax/louw_nida_domains.ipynb
 - id: export
   kind: analysis
   title: HTML & CSV Export
@@ -237,9 +236,8 @@ capabilities:
   - Intertextuality Network
   tests:
   - tests/integration/test_intertextuality.py
-  notebooks: []
-  waivers:
-    notebook: '#731'
+  notebooks:
+  - notebooks/both/intertextuality/nt_quotations.ipynb
 - id: lxx-consistency
   kind: analysis
   title: LXX Translation Consistency
@@ -348,13 +346,12 @@ capabilities:
   title: NT Louw-Nida Domain Profile
   modules:
   - bible_grammar.nt.nt_louw_nida
-  features_sections: []
+  features_sections:
+  - NT Louw-Nida Sub-Domain Profile
   tests:
   - tests/integration/test_nt_louw_nida.py
   notebooks:
   - notebooks/nt/syntax/louw_nida_domains.ipynb
-  waivers:
-    features: '#731'
 - id: nt-mood-usage
   kind: analysis
   title: NT Mood Usage
@@ -393,13 +390,12 @@ capabilities:
   title: NT Verb Morphology
   modules:
   - bible_grammar.nt.nt_verb_profile
-  features_sections: []
+  features_sections:
+  - NT Verb Morphology
   tests:
   - tests/integration/test_nt_verb_profile.py
   notebooks:
   - notebooks/nt/verbs/nt_verbs.ipynb
-  waivers:
-    features: '#731'
 - id: ot-discourse-structure
   kind: analysis
   title: OT Discourse Structure
@@ -460,13 +456,12 @@ capabilities:
   title: OT Semantic Domains (SDBH)
   modules:
   - bible_grammar.ot.ot_semantic_domains
-  features_sections: []
+  features_sections:
+  - OT Semantic Domains (SDBH)
   tests:
   - tests/integration/test_ot_semantic_domains.py
   notebooks:
   - notebooks/ot/semantic_domains/ot_semantic_domains.ipynb
-  waivers:
-    features: '#731'
 - id: ot-speaker
   kind: analysis
   title: OT Speaker Attribution
