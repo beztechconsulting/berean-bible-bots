@@ -26,7 +26,7 @@ Edit the source. Never edit a generated copy.
 |---|---|---|
 | [Autonomous Actions](autonomous-actions.md) | Which actions an agent may take alone (Phase 2), which need the owner first (Phase 1), which are owner-only. | active 1.0 |
 | [Agent Identity and PR Workflow](agent-identity.md) | Bot commit identity, opening and merging PRs, the automated and AI reviews, credentials. | active 1.0 |
-| [Capability Development](capability-development.md) | The seven artifacts every analysis capability needs: module, command, feature docs, cheat-sheet row, README bullet, behavioral test, notebook. | active 1.0 |
+| [Capability Development](capability-development.md) | The seven artifacts every analysis capability needs: module, command, feature docs, cheat-sheet row, README bullet, behavioral test, notebook. Recorded in `capabilities.yml`, checked by `scripts/validate_capabilities.py`. | active 1.1 |
 | [Test Coverage](test-coverage.md) | Coverage must not decrease; two measurement modes; how to raise the baseline. | active 1.0 |
 | [Session Content Pages](session-content-pages.md) | How a course session gets an HTML content page. | active 1.0 |
 
@@ -47,7 +47,7 @@ files to find them:
 1. All changes go on a feature branch and reach `main` through a pull request.
 2. `python -m flake8 src/` and `python -m mypy src/ --ignore-missing-imports` pass before every commit.
 3. Commit and push after any non-trivial change without asking; ask before creating, reviewing or merging a PR.
-4. A new analysis capability ships with all seven artifacts in the Capability Development checklist.
+4. A new analysis capability ships with all seven artifacts in the Capability Development checklist and a record in `capabilities.yml`.
 5. No transliterations of Hebrew, Aramaic or Greek in any output.
 6. GitHub issues are created with `--assignee dnovick`.
 

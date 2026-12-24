@@ -1,0 +1,725 @@
+# capabilities.yml — registry of analysis capabilities (and workflow commands).
+#
+# This is the machine-readable form of the "done" checklist in
+# docs/policies/capability-development.md.  scripts/validate_capabilities.py checks
+# every entry against the repo in CI.  Adding or changing a capability means adding or
+# updating its record here.
+#
+# kind: analysis — a module (or modules) under src/bible_grammar/ with public print_*
+#   functions.  Needs: modules, features_sections (## headings in docs/features.md),
+#   tests, notebooks.  commands is optional (not every tool has a slash command).
+# kind: workflow — a slash command with no analysis module (/lesson, /lint, ...).
+# waivers: {features|test|notebook: "#issue"} — a known gap, tracked by that issue;
+#   the validator warns instead of failing until the waiver is removed.
+# exempt_modules: modules with print_* that are deliberately not capabilities.
+#
+# Paths are repo-relative.  Module names are dotted import paths.
+
+version: 1
+exempt_modules: []
+capabilities:
+- id: aramaic-nominal
+  kind: analysis
+  title: Biblical Aramaic Nominal System
+  modules:
+  - bible_grammar.ot.aramaic_nominal
+  features_sections:
+  - Biblical Aramaic Nominal System
+  tests:
+  - tests/integration/test_aramaic_nominal.py
+  notebooks:
+  - notebooks/ot/aramaic/aramaic_nominal.ipynb
+- id: aramaic-verbs
+  kind: analysis
+  title: Biblical Aramaic Verb Morphology
+  modules:
+  - bible_grammar.ot.aramaic_profile
+  features_sections:
+  - Biblical Aramaic Verb Morphology
+  tests:
+  - tests/integration/test_aramaic_profile.py
+  notebooks:
+  - notebooks/ot/aramaic/aramaic_overview.ipynb
+- id: book-profiles
+  kind: analysis
+  title: Book Profiles
+  modules:
+  - bible_grammar.reporting.profiles
+  features_sections:
+  - Book Profiles
+  tests:
+  - tests/integration/test_profiles.py
+  notebooks:
+  - notebooks/both/survey/book_profiles.ipynb
+- id: christological-titles
+  kind: analysis
+  title: Christological Titles
+  modules:
+  - bible_grammar.names.christological_titles
+  commands:
+  - /christological-titles
+  features_sections:
+  - Christological Titles
+  tests:
+  - tests/integration/test_christological_titles.py
+  notebooks:
+  - notebooks/both/survey/christological_titles.ipynb
+- id: collocations
+  kind: analysis
+  title: Collocation Statistics
+  modules:
+  - bible_grammar.lexical.collocation
+  commands:
+  - /collocations
+  features_sections:
+  - Collocation Statistics
+  tests:
+  - tests/integration/test_collocation.py
+  notebooks:
+  - notebooks/both/lexicon/collocation_and_phrase.ipynb
+  - notebooks/both/lexicon/language_analysis.ipynb
+- id: derived-stems
+  kind: analysis
+  title: Derived Stem Verb Morphology
+  modules:
+  - bible_grammar.stems.qal
+  - bible_grammar.stems.niphal
+  - bible_grammar.stems.piel
+  - bible_grammar.stems.pual
+  - bible_grammar.stems.hophal
+  - bible_grammar.stems.hithpael
+  features_sections:
+  - Derived Stem Verb Morphology
+  tests:
+  - tests/integration/test_qal.py
+  - tests/integration/test_niphal.py
+  - tests/integration/test_piel.py
+  - tests/integration/test_pual.py
+  - tests/integration/test_hophal.py
+  - tests/integration/test_hithpael.py
+  notebooks:
+  - notebooks/ot/verbs/qal.ipynb
+  - notebooks/ot/verbs/niphal.ipynb
+  - notebooks/ot/verbs/piel.ipynb
+  - notebooks/ot/verbs/pual.ipynb
+  - notebooks/ot/verbs/hophal.ipynb
+  - notebooks/ot/verbs/hithpael.ipynb
+- id: divine-names
+  kind: analysis
+  title: Divine Names Analysis
+  modules:
+  - bible_grammar.names.divine_names
+  commands:
+  - /divine-names
+  features_sections:
+  - Divine Names Analysis
+  tests:
+  - tests/integration/test_divine_names.py
+  notebooks:
+  - notebooks/both/survey/divine_names.ipynb
+- id: domain-search
+  kind: analysis
+  title: Louw-Nida Domain Search
+  modules:
+  - bible_grammar.lexical.domain_search
+  commands:
+  - /domain-search
+  features_sections:
+  - Louw-Nida Domain Search
+  tests:
+  - tests/integration/test_domain_search.py
+  notebooks: []
+  waivers:
+    notebook: '#731'
+- id: export
+  kind: analysis
+  title: HTML & CSV Export
+  modules:
+  - bible_grammar.reporting.export
+  commands:
+  - /export
+  features_sections:
+  - HTML & CSV Export
+  tests:
+  - tests/integration/test_export.py
+  notebooks:
+  - notebooks/dev/export_and_profiles.ipynb
+- id: formulaic-language
+  kind: analysis
+  title: Formulaic Language
+  modules:
+  - bible_grammar.discourse.formulaic
+  features_sections:
+  - Formulaic Language
+  tests:
+  - tests/integration/test_formulaic.py
+  notebooks:
+  - notebooks/both/lexicon/formulaic_language.ipynb
+- id: genre-compare
+  kind: analysis
+  title: Genre Comparison
+  modules:
+  - bible_grammar.discourse.genre_compare
+  commands:
+  - /genre-compare
+  features_sections:
+  - Genre Comparison
+  tests:
+  - tests/integration/test_genre_compare.py
+  notebooks:
+  - notebooks/both/survey/genre_compare.ipynb
+- id: greek-demonstratives
+  kind: analysis
+  title: Greek Demonstratives
+  modules:
+  - bible_grammar.nt.nt_demonstratives
+  features_sections:
+  - Greek Demonstratives
+  tests:
+  - tests/integration/test_nt_demonstratives.py
+  notebooks:
+  - notebooks/nt/syntax/demonstratives.ipynb
+- id: greek-prepositions
+  kind: analysis
+  title: Greek Preposition Analysis
+  modules:
+  - bible_grammar.nt.greek_prepositions
+  features_sections:
+  - Greek Preposition Analysis
+  tests:
+  - tests/integration/test_greek_prepositions.py
+  notebooks:
+  - notebooks/nt/syntax/prepositions.ipynb
+- id: hebrew-prepositions
+  kind: analysis
+  title: Hebrew Preposition Analysis
+  modules:
+  - bible_grammar.ot.prepositions
+  features_sections:
+  - Hebrew Preposition Analysis
+  tests:
+  - tests/integration/test_prepositions.py
+  notebooks:
+  - notebooks/ot/syntax/prepositions.ipynb
+- id: hiphil
+  kind: analysis
+  title: Hiphil Verb Morphology
+  modules:
+  - bible_grammar.stems.hiphil
+  commands:
+  - /hiphil
+  features_sections:
+  - Hiphil (הִפְעִיל) Verb Morphology
+  tests:
+  - tests/integration/test_hiphil.py
+  notebooks:
+  - notebooks/ot/verbs/hiphil.ipynb
+- id: information-structure
+  kind: analysis
+  title: Information Structure
+  modules:
+  - bible_grammar.discourse.information_structure
+  features_sections:
+  - Information Structure
+  tests:
+  - tests/integration/test_information_structure.py
+  notebooks:
+  - notebooks/nt/syntax/information_structure.ipynb
+  - notebooks/ot/syntax/information_structure.ipynb
+- id: intertextuality
+  kind: analysis
+  title: Intertextuality Network
+  modules:
+  - bible_grammar.intertextuality.intertextuality
+  commands:
+  - /intertextuality
+  features_sections:
+  - Intertextuality Network
+  tests:
+  - tests/integration/test_intertextuality.py
+  notebooks: []
+  waivers:
+    notebook: '#731'
+- id: lxx-consistency
+  kind: analysis
+  title: LXX Translation Consistency
+  modules:
+  - bible_grammar.intertextuality.lxx_consistency
+  commands:
+  - /lxx-consistency
+  features_sections:
+  - LXX Translation Consistency
+  tests:
+  - tests/integration/test_lxx_consistency.py
+  notebooks:
+  - notebooks/both/intertextuality/lxx_analysis.ipynb
+  - notebooks/both/lexicon/language_analysis.ipynb
+- id: lxx-divergence
+  kind: analysis
+  title: LXX–MT Divergence (Pluses and Minuses)
+  modules:
+  - bible_grammar.intertextuality.lxx_divergence
+  commands:
+  - /lxx-divergence
+  features_sections:
+  - LXX–MT Divergence (Pluses and Minuses)
+  tests:
+  - tests/integration/test_lxx_divergence.py
+  - tests/integration/test_lxx_toolkit_build.py
+  notebooks:
+  - notebooks/both/intertextuality/lxx_mt_divergence.ipynb
+- id: lxx-morph
+  kind: analysis
+  title: LXX Form Map (Hebrew ↔ Greek Verb Morphology)
+  modules:
+  - bible_grammar.intertextuality.lxx_morph_map
+  commands:
+  - /lxx-morph
+  features_sections:
+  - LXX Form Map (Hebrew ↔ Greek Verb Morphology)
+  tests:
+  - tests/integration/test_lxx_divergence.py
+  - tests/integration/test_lxx_toolkit_build.py
+  notebooks:
+  - notebooks/both/intertextuality/lxx_mt_divergence.ipynb
+- id: lxx-query
+  kind: analysis
+  title: LXX as a Queryable Corpus
+  modules:
+  - bible_grammar.core.lxx_query
+  commands:
+  - /lxx-query
+  features_sections:
+  - LXX as a Queryable Corpus
+  tests:
+  - tests/integration/test_lxx_query.py
+  notebooks:
+  - notebooks/both/intertextuality/lxx_analysis.ipynb
+- id: lxx-recensions
+  kind: analysis
+  title: 'LXX Recensions: Old Greek vs. Theodotion Daniel'
+  modules:
+  - bible_grammar.intertextuality.lxx_recensions
+  features_sections:
+  - 'LXX Recensions: Old Greek vs. Theodotion Daniel'
+  tests:
+  - tests/integration/test_lxx_divergence.py
+  - tests/integration/test_lxx_toolkit_build.py
+  notebooks:
+  - notebooks/both/intertextuality/lxx_mt_divergence.ipynb
+- id: morph-chart
+  kind: analysis
+  title: Morphological Distribution
+  modules:
+  - bible_grammar.lexical.morph_chart
+  commands:
+  - /morph-chart
+  features_sections:
+  - Morphological Distribution
+  tests:
+  - tests/integration/test_morph_chart.py
+  notebooks:
+  - notebooks/both/lexicon/language_analysis.ipynb
+  - notebooks/both/lexicon/morph_distribution.ipynb
+- id: nt-coreference
+  kind: analysis
+  title: NT Coreference & Anaphora
+  modules:
+  - bible_grammar.nt.nt_coreference
+  features_sections:
+  - NT Coreference & Anaphora
+  tests:
+  - tests/integration/test_nt_coreference.py
+  notebooks:
+  - notebooks/nt/syntax/coreference.ipynb
+- id: nt-discourse-particles
+  kind: analysis
+  title: NT Discourse Particles
+  modules:
+  - bible_grammar.nt.nt_discourse
+  features_sections:
+  - NT Discourse Particles
+  tests:
+  - tests/integration/test_nt_discourse.py
+  notebooks:
+  - notebooks/nt/discourse/discourse_particles.ipynb
+- id: nt-louw-nida
+  kind: analysis
+  title: NT Louw-Nida Domain Profile
+  modules:
+  - bible_grammar.nt.nt_louw_nida
+  features_sections: []
+  tests:
+  - tests/integration/test_nt_louw_nida.py
+  notebooks:
+  - notebooks/nt/syntax/louw_nida_domains.ipynb
+  waivers:
+    features: '#731'
+- id: nt-mood-usage
+  kind: analysis
+  title: NT Mood Usage
+  modules:
+  - bible_grammar.nt.nt_moods
+  features_sections:
+  - NT Mood Usage
+  tests:
+  - tests/integration/test_nt_moods.py
+  notebooks:
+  - notebooks/nt/syntax/mood_usage.ipynb
+- id: nt-noun-morphology
+  kind: analysis
+  title: NT Noun Morphology
+  modules:
+  - bible_grammar.nt.nt_noun_profile
+  features_sections:
+  - NT Noun Morphology
+  tests:
+  - tests/integration/test_nt_noun_profile.py
+  notebooks:
+  - notebooks/nt/nouns/nt_nouns.ipynb
+- id: nt-participle-analysis
+  kind: analysis
+  title: NT Participle Analysis
+  modules:
+  - bible_grammar.nt.nt_participles
+  features_sections:
+  - NT Participle Analysis
+  tests:
+  - tests/integration/test_nt_participles.py
+  notebooks:
+  - notebooks/nt/syntax/participles.ipynb
+- id: nt-verb-profile
+  kind: analysis
+  title: NT Verb Morphology
+  modules:
+  - bible_grammar.nt.nt_verb_profile
+  features_sections: []
+  tests:
+  - tests/integration/test_nt_verb_profile.py
+  notebooks:
+  - notebooks/nt/verbs/nt_verbs.ipynb
+  waivers:
+    features: '#731'
+- id: ot-discourse-structure
+  kind: analysis
+  title: OT Discourse Structure
+  modules:
+  - bible_grammar.ot.ot_discourse
+  features_sections:
+  - OT Discourse Structure
+  tests:
+  - tests/integration/test_ot_discourse.py
+  notebooks:
+  - notebooks/ot/syntax/discourse_structure.ipynb
+- id: ot-noun-morphology
+  kind: analysis
+  title: OT Noun Morphology
+  modules:
+  - bible_grammar.ot.ot_noun_profile
+  features_sections:
+  - OT Noun Morphology
+  tests:
+  - tests/integration/test_ot_noun_profile.py
+  notebooks:
+  - notebooks/ot/nouns/ot_nouns.ipynb
+- id: ot-number-morphology
+  kind: analysis
+  title: OT Number Morphology
+  modules:
+  - bible_grammar.ot.ot_numbers
+  features_sections:
+  - OT Number Morphology
+  tests:
+  - tests/integration/test_ot_numbers.py
+  notebooks:
+  - notebooks/ot/numbers/ot_numbers.ipynb
+- id: ot-participant-tracking
+  kind: analysis
+  title: OT Participant Tracking
+  modules:
+  - bible_grammar.ot.ot_participant
+  features_sections:
+  - OT Participant Tracking
+  tests:
+  - tests/integration/test_ot_participant.py
+  notebooks:
+  - notebooks/ot/speakers/participant_tracking.ipynb
+- id: ot-predicate-args
+  kind: analysis
+  title: OT Predicate-Argument Structure
+  modules:
+  - bible_grammar.ot.ot_predicate_args
+  features_sections:
+  - OT Predicate-Argument Structure
+  tests:
+  - tests/integration/test_ot_predicate_args.py
+  notebooks:
+  - notebooks/ot/syntax/predicate_argument.ipynb
+- id: ot-semantic-domains
+  kind: analysis
+  title: OT Semantic Domains (SDBH)
+  modules:
+  - bible_grammar.ot.ot_semantic_domains
+  features_sections: []
+  tests:
+  - tests/integration/test_ot_semantic_domains.py
+  notebooks:
+  - notebooks/ot/semantic_domains/ot_semantic_domains.ipynb
+  waivers:
+    features: '#731'
+- id: ot-speaker
+  kind: analysis
+  title: OT Speaker Attribution
+  modules:
+  - bible_grammar.ot.ot_speaker
+  commands:
+  - /ot-speaker
+  features_sections:
+  - OT Speaker Attribution
+  tests:
+  - tests/integration/test_ot_speaker.py
+  notebooks:
+  - notebooks/ot/speakers/speaker_attribution.ipynb
+- id: parallel-passages
+  kind: analysis
+  title: Parallel Passages
+  modules:
+  - bible_grammar.intertextuality.parallel
+  features_sections:
+  - Parallel Passages
+  tests:
+  - tests/integration/test_parallel.py
+  notebooks:
+  - notebooks/both/intertextuality/parallel_passage.ipynb
+- id: phrase-search
+  kind: analysis
+  title: Phrase & Proximity Search
+  modules:
+  - bible_grammar.lexical.phrase
+  commands:
+  - /phrase-search
+  features_sections:
+  - Phrase & Proximity Search
+  tests:
+  - tests/unit/test_phrase.py
+  notebooks:
+  - notebooks/both/lexicon/collocation_and_phrase.ipynb
+  - notebooks/both/lexicon/language_analysis.ipynb
+- id: poetry
+  kind: analysis
+  title: Hebrew Poetry Analysis
+  modules:
+  - bible_grammar.ot.poetry
+  commands:
+  - /poetry
+  features_sections:
+  - Hebrew Poetry Analysis
+  tests:
+  - tests/unit/test_poetry.py
+  notebooks:
+  - notebooks/ot/syntax/poetry.ipynb
+- id: quotation-align
+  kind: analysis
+  title: NT Quotation Word Alignment
+  modules:
+  - bible_grammar.intertextuality.quotation_align
+  features_sections:
+  - NT Quotation Word Alignment
+  tests:
+  - tests/integration/test_quotation_align.py
+  notebooks:
+  - notebooks/both/intertextuality/nt_quotations.ipynb
+  - notebooks/both/lexicon/language_analysis.ipynb
+- id: role-search
+  kind: analysis
+  title: Syntactic Role Search
+  modules:
+  - bible_grammar.names.role_search
+  commands:
+  - /role-search
+  - /object-search
+  features_sections:
+  - Syntactic Role Search
+  - Object / Argument Search
+  tests:
+  - tests/integration/test_role_search.py
+  notebooks:
+  - notebooks/nt/syntax/syntactic_roles_nt.ipynb
+  - notebooks/ot/speakers/syntactic_roles_ot.ipynb
+- id: semantic-profile
+  kind: analysis
+  title: Semantic Profile
+  modules:
+  - bible_grammar.lexical.semantic_profile
+  commands:
+  - /semantic-profile
+  features_sections:
+  - Semantic Profile
+  tests:
+  - tests/integration/test_semantic_profile.py
+  notebooks:
+  - notebooks/both/lexicon/language_analysis.ipynb
+- id: speech-acts
+  kind: analysis
+  title: Speech Act Classification
+  modules:
+  - bible_grammar.discourse.speech_acts
+  features_sections:
+  - Speech Act Classification
+  tests:
+  - tests/integration/test_speech_acts.py
+  notebooks:
+  - notebooks/nt/syntax/speech_acts.ipynb
+  - notebooks/ot/speakers/speech_acts.ipynb
+- id: stylometrics
+  kind: analysis
+  title: Stylometrics & Register Analysis
+  modules:
+  - bible_grammar.discourse.stylometrics
+  features_sections:
+  - Stylometrics & Register Analysis
+  tests:
+  - tests/integration/test_stylometrics.py
+  notebooks:
+  - notebooks/nt/syntax/style_analysis.ipynb
+  - notebooks/ot/syntax/register_analysis.ipynb
+- id: synonym
+  kind: analysis
+  title: Synonym Comparison
+  modules:
+  - bible_grammar.lexical.synonym
+  commands:
+  - /synonym
+  features_sections:
+  - Synonym Comparison
+  tests:
+  - tests/integration/test_synonym.py
+  notebooks:
+  - notebooks/both/lexicon/language_analysis.ipynb
+- id: term-map
+  kind: analysis
+  title: Theological Term Map
+  modules:
+  - bible_grammar.lexical.termmap
+  commands:
+  - /term-map
+  features_sections:
+  - Theological Term Map
+  tests:
+  - tests/integration/test_termmap.py
+  notebooks:
+  - notebooks/both/intertextuality/theological_trajectories.ipynb
+  - notebooks/both/lexicon/language_analysis.ipynb
+- id: theological-term-reports
+  kind: analysis
+  title: Theological Term Reports
+  modules:
+  - bible_grammar.reporting.theological_reports
+  commands:
+  - /trajectory
+  features_sections:
+  - Theological Term Reports
+  tests:
+  - tests/integration/test_theological_reports.py
+  notebooks:
+  - notebooks/both/intertextuality/theological_trajectories.ipynb
+- id: trajectory
+  kind: analysis
+  title: Cross-Testament Trajectory
+  modules:
+  - bible_grammar.lexical.trajectory
+  commands:
+  - /trajectory
+  features_sections:
+  - Cross-Testament Trajectory
+  tests:
+  - tests/integration/test_trajectory.py
+  notebooks:
+  - notebooks/both/intertextuality/theological_trajectories.ipynb
+- id: verb-prep
+  kind: analysis
+  title: Verb Governance (Prepositions and Direct Object)
+  modules:
+  - bible_grammar.ot.verb_governance
+  commands:
+  - /verb-prep
+  features_sections:
+  - Verb Governance (Prepositions and Direct Object)
+  tests:
+  - tests/integration/test_verb_governance.py
+  notebooks: []
+  waivers:
+    notebook: '#726'
+- id: verbal-syntax
+  kind: analysis
+  title: Hebrew Verbal Syntax Analysis
+  modules:
+  - bible_grammar.verbal_syntax.clause_types
+  - bible_grammar.verbal_syntax.conditionals
+  - bible_grammar.verbal_syntax.disjunctive
+  - bible_grammar.verbal_syntax.infinitives
+  - bible_grammar.verbal_syntax.particles
+  - bible_grammar.verbal_syntax.relative_clauses
+  - bible_grammar.verbal_syntax.verb_forms
+  commands:
+  - /verbal-syntax
+  features_sections:
+  - Hebrew Verbal Syntax Analysis
+  tests:
+  - tests/integration/test_clause_types.py
+  - tests/integration/test_conditionals.py
+  - tests/integration/test_disjunctive.py
+  - tests/integration/test_infinitives.py
+  - tests/integration/test_particles.py
+  - tests/integration/test_relative_clauses.py
+  - tests/integration/test_verb_forms.py
+  notebooks:
+  - notebooks/ot/syntax/verbal_syntax.ipynb
+- id: verse-map
+  kind: analysis
+  title: Versification Map (English ↔ Hebrew ↔ Greek)
+  modules:
+  - bible_grammar.core.verse_map
+  - bible_grammar.core.versification
+  commands:
+  - /verse-map
+  features_sections:
+  - Versification Map (English ↔ Hebrew ↔ Greek)
+  tests:
+  - tests/unit/test_versification.py
+  - tests/integration/test_lxx_toolkit_build.py
+  notebooks:
+  - notebooks/both/intertextuality/lxx_mt_divergence.ipynb
+- id: word-study
+  kind: analysis
+  title: Word Study
+  modules:
+  - bible_grammar.lexical.wordstudy
+  commands:
+  - /word-study
+  features_sections:
+  - Word Study
+  tests:
+  - tests/integration/test_wordstudy.py
+  notebooks:
+  - notebooks/both/lexicon/word_study.ipynb
+- id: lesson
+  kind: workflow
+  title: Generate a lesson package
+  commands:
+  - /lesson
+- id: vocab
+  kind: workflow
+  title: Build vocabulary Anki decks
+  commands:
+  - /vocab
+- id: nugget
+  kind: workflow
+  title: Daily example sentence
+  commands:
+  - /nugget
+- id: lint
+  kind: workflow
+  title: Lint before commit
+  commands:
+  - /lint

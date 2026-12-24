@@ -16,7 +16,7 @@ before working in that area.
 1. All changes go on a feature branch and reach `main` through a pull request. Never push to `main`.
 2. Before every commit run `python -m flake8 src/` and `python -m mypy src/ --ignore-missing-imports` and fix every error.
 3. After non-trivial changes, commit and push without asking. Ask before creating, AI-reviewing or merging a PR (Phase 1).
-4. A new analysis capability is done only when all seven artifacts in the Capability Development checklist exist, including a behavioral test and a notebook section.
+4. A new analysis capability is done only when all seven artifacts in the Capability Development checklist exist, including a behavioral test and a notebook section, and it has a record in `capabilities.yml` (checked by `scripts/validate_capabilities.py`).
 5. No transliterations of Hebrew, Aramaic or Greek in any output.
 6. Create GitHub issues with `--assignee dnovick`.
 7. Use `scripts/new_session.py` to scaffold sessions; run `scripts/validate_courses.py` before committing course content.

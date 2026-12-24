@@ -150,6 +150,15 @@ jobs:
           $(tail -5 /tmp/links.txt)"
           fi
 
+          # validate_capabilities: capabilities.yml vs. the repo (module, command, docs,
+          # tests, notebook for every analysis capability) — docs/policies/capability-development.md
+          if ! python scripts/validate_capabilities.py > /tmp/capabilities.txt 2>&1; then
+            FAILED=1
+            BODY="${BODY}
+          ### validate_capabilities
+          $(cat /tmp/capabilities.txt)"
+          fi
+
           # validate_tables: warnings only (non-blocking); use --strict locally to fail
           python scripts/validate_tables.py > /tmp/tables.txt 2>&1 || true
           TABLES_WARNS=$(grep -c "^WARN" /tmp/tables.txt || true)
@@ -186,7 +195,7 @@ jobs:
         run: |
           gh pr review ${{ github.event.pull_request.number }} \
             --approve \
-            --body "All automated checks passed: flake8, mypy, pytest (unit) + coverage ratchet, validate_courses, validate_lessons, validate_exercises, validate_nav, validate_tables."
+            --body "All automated checks passed: flake8, mypy, pytest (unit) + coverage ratchet, validate_courses, validate_lessons, validate_exercises, validate_nav, validate_links, validate_capabilities, validate_tables."
 
       - name: Request changes
         if: steps.checks.outputs.failed != '0'
