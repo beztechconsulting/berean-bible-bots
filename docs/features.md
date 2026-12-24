@@ -366,6 +366,8 @@ the remaining 233 are the genuine minuses (Jeremiah's shorter text, 1 Samuel
 17–18, Proverbs, the Kings miscellanies). Greek Daniel is mapped twice
 (`daniel='OG'` or `'Th'`). **Slash command:** `/verse-map Psa 51:1`
 
+Notebook: `notebooks/both/intertextuality/lxx_mt_divergence.ipynb`
+
 ---
 
 ## LXX–MT Divergence (Pluses and Minuses)
@@ -392,6 +394,8 @@ divergence_chart('Jer')            # → output/charts/both/lxx/jer-lxx-divergen
 
 Word-level figures are upper bounds (MACULA does not align every token); the
 verse-level lists are reliable. **Slash command:** `/lxx-divergence Jer`
+
+Notebook: `notebooks/both/intertextuality/lxx_mt_divergence.ipynb`
 
 ---
 
@@ -427,6 +431,8 @@ Hebrew form labels are MACULA's (`qatal`, `yiqtol`, `wayyiqtol`, `weqatal`,
 `imperative`, `jussive`, `cohortative`, `participle active/passive`,
 `infinitive construct/absolute`). **Slash command:** `/lxx-morph yiqtol torah`
 
+Notebook: `notebooks/both/intertextuality/lxx_mt_divergence.ipynb`
+
 ---
 
 ## LXX Recensions: Old Greek vs. Theodotion Daniel
@@ -450,6 +456,8 @@ daniel_similarity_chart()          # → output/charts/both/lxx/daniel-og-vs-the
 Adding another Greek edition later (Swete, Brenton) means loading it in
 `core/lxx.py` under its own `lxx_book`, listing it in `lxx_recensions.EDITIONS`,
 and rebuilding the verse map.
+
+Notebook: `notebooks/both/intertextuality/lxx_mt_divergence.ipynb`
 
 ---
 

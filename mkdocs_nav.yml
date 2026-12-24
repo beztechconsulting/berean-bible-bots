@@ -448,6 +448,7 @@ nav:
       - Formulaic Language: notebooks/both/lexicon/formulaic_language.ipynb
     - Intertextuality:
       - LXX Analysis: notebooks/both/intertextuality/lxx_analysis.ipynb
+      - LXX–MT Divergence: notebooks/both/intertextuality/lxx_mt_divergence.ipynb
       - Theological Trajectories: notebooks/both/intertextuality/theological_trajectories.ipynb
       - NT Quotations: notebooks/both/intertextuality/nt_quotations.ipynb
       - Parallel Passages: notebooks/both/intertextuality/parallel_passage.ipynb

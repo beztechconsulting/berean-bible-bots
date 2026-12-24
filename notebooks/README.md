@@ -158,6 +158,7 @@ the notebooks running in VS Code (5–10 minutes).
 | Notebook | Description |
 |---|---|
 | [both/intertextuality/lxx_analysis.ipynb](both/intertextuality/lxx_analysis.ipynb) | LXX as a queryable corpus: load/query, key theological words (diatheke, eirene, theos), verb morphology, word distribution, frequency tables, OT→LXX→NT pipeline (lxx_alignment) |
+| [both/intertextuality/lxx_mt_divergence.ipynb](both/intertextuality/lxx_mt_divergence.ipynb) | LXX–MT divergence: English/MT/Greek versification conversion and the text-validated verse map, MT-only and LXX-only verses (pluses/minuses) with word-level overlap, Hebrew ↔ Greek verb-form map (wayyiqtol → aorist, aorist subjunctive ← yiqtol), Old Greek vs. Theodotion Daniel |
 | [both/intertextuality/theological_trajectories.ipynb](both/intertextuality/theological_trajectories.ipynb) | Cross-testament trajectories: print_trajectory for shalom/berith/ruach; starting from Greek (agape); trajectory reports; 14 pre-built theological term reports (bara, berith, ruach, shalom, tsedeq, hesed, yeshua, kavod, ahav, emunah, torah, padah, kaphar, qadosh) |
 | [both/intertextuality/nt_quotations.ipynb](both/intertextuality/nt_quotations.ipynb) | NT quotations from the OT: detecting explicit citations and allusions |
 | [both/intertextuality/parallel_passage.ipynb](both/intertextuality/parallel_passage.ipynb) | Synoptic parallel passage comparison |

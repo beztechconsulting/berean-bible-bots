@@ -116,6 +116,7 @@ NOTEBOOK_SECTIONS = [
         ]),
         ("Intertextuality", [
             ("both/intertextuality/lxx_analysis.ipynb", "LXX Analysis"),
+            ("both/intertextuality/lxx_mt_divergence.ipynb", "LXX–MT Divergence"),
             ("both/intertextuality/theological_trajectories.ipynb", "Theological Trajectories"),
             ("both/intertextuality/nt_quotations.ipynb", "NT Quotations"),
             ("both/intertextuality/parallel_passage.ipynb", "Parallel Passages"),
