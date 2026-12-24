@@ -59,8 +59,12 @@ jobs:
           python3 -c "
           import sys
           sys.path.insert(0, 'scripts')
-          from build_mkdocs import build_reports
+          from build_mkdocs import build_reports, build_policies
           build_reports()
+          # build_policies() copies docs/policies/ and docs/curriculum/ into
+          # mkdocs_src/ (gitignored) so validate_links can resolve the standards
+          # index's links to them; it only returns a nav list, never writes nav.yml.
+          build_policies()
           "
 
       - name: Build generated studies content
