@@ -24,7 +24,7 @@ work (issue #654) and tracked as issue #662.
 As of this policy's creation, whole-repo coverage is **13.54%** (measured with all local
 data built — see [Two measurement modes](#two-measurement-modes) below). That number is low
 mainly because it includes ~20,000 lines of hand-tuned exercise-PDF generation code
-(`src/bible_grammar/exercise_pdf/bbh.py` alone is 12,000+ lines) and dozens of `scripts/`
+(`src/berean_site/exercise_pdf/bbh.py` alone is 12,000+ lines) and dozens of `scripts/`
 report builders that were never designed to be tested in isolation — not because the tested
 capabilities themselves are unreliable (see the 23 analysis capabilities behaviorally tested
 under issue #654, batches 1–5).

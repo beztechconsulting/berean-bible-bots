@@ -91,7 +91,7 @@ Be specific about file paths when flagging issues.
    all three files from the start: `<name>.md`, `<name>.html`, and `<name>.pdf` — flag that as
    blocking. For an EXISTING exercise directory whose `.html`/`.md` is modified without a
    corresponding `.pdf` change: this is NOT blocking on its own — PDF generation for existing
-   exercises is driven by an independent Python data structure (`src/bible_grammar/exercise_pdf/*.py`),
+   exercises is driven by an independent Python data structure (`src/berean_site/exercise_pdf/*.py`),
    not derived from the `.html`/`.md`, so content-only fixes legitimately don't require a same-PR
    PDF regen. Only flag it (as a warning, not blocking) if the PR description does not already
    name a tracking issue for the resulting drift. This rule does NOT apply to course reading

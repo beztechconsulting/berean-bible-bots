@@ -10,7 +10,7 @@ Each exercise is built in two formats:
            per-column answer rows (not a collapsed colspan string)
   .md    — static reference with answer key table
 
-PDFs are generated via src.bible_grammar.exercise_pdf.bbh.
+PDFs are generated via src.berean_site.exercise_pdf.bbh.
 
 Usage:
     python3 scripts/ot/lessons/bbh/build_ch27_parsing_exercises.py
@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, '.')
-from src.bible_grammar.exercise_pdf.bbh import (  # noqa: E402
+from src.berean_site.exercise_pdf.bbh import (  # noqa: E402
     build_ch27_bg_drill_exercise,
     build_ch27_nh_contrast_exercise,
     build_ch27_weak_form_id_exercise,

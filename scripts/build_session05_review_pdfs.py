@@ -17,7 +17,7 @@ from typing import List, Tuple, Type
 _REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(_REPO, 'src'))
 
-from bible_grammar.exercise_pdf import ExercisePDF  # noqa: E402
+from berean_site.exercise_pdf import ExercisePDF  # noqa: E402
 
 _SESSION_DIR = os.path.join(
     _REPO, 'data', 'courses', 'bbh', 'bbh-2026.1', 'session-05', 'exercises'

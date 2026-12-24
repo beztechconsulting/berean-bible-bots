@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, '.')
-from src.bible_grammar.exercise_pdf.bbh import build_ch27_exercise  # noqa: E402
+from src.berean_site.exercise_pdf.bbh import build_ch27_exercise  # noqa: E402
 
 OUT_DIR = Path(
     'data/lessons/bbh/ch27/exercises/ch27-passage-exercise'

@@ -1,7 +1,7 @@
 # Pre-Commit Lint Check
 
-Run flake8 and mypy on the source tree before committing. Both must pass clean
-before a commit is made.
+Run flake8 and mypy over `src/`, `scripts/` and `tests/` before committing. Both must
+pass clean before a commit is made. Policy: `docs/policies/code-quality.md`.
 
 **Usage:** `/lint`
 
@@ -13,24 +13,25 @@ errors, fix them before proceeding.
 ## What to run
 
 ```bash
-flake8 src/ --max-line-length=100
-mypy src/ --ignore-missing-imports --no-error-summary
+python -m flake8 src/ scripts/ tests/
+python -m mypy src/ scripts/ tests/ --ignore-missing-imports --explicit-package-bases --no-error-summary
 ```
 
 Config is in `setup.cfg`:
-- `max-line-length = 100`
-- `exercise_pdf.py` is excluded from E501/E221/E127/E128 (embedded Hebrew data strings)
-- `__init__.py` is excluded from F401 (intentional re-exports)
-- mypy: `ignore_missing_imports = True`, `check_untyped_defs = True`
+- `max-line-length = 120`
+- `per-file-ignores` lists the accepted exceptions with reasons (data-heavy modules under
+  `src/berean_site/exercise_pdf/` and the stem modules for E221/E501; `tests/*` for E402)
+- mypy: `disallow_untyped_defs = True`, `check_untyped_defs = True`, `warn_unused_ignores = True`,
+  `ignore_missing_imports = True`; `--explicit-package-bases` because `scripts/ot` and `scripts/nt`
+  share module names
 
 ---
 
 ## Pass criteria
 
 - **flake8**: exit code 0, zero errors
-- **mypy**: zero errors (excluding `exercise_pdf.py` which uses reportlab,
-  a third-party library with no type stubs — filter with
-  `grep -v "exercise_pdf.py"`)
+- **mypy**: zero errors across all three trees (reportlab has no stubs; `ignore_missing_imports`
+  covers it, so no filtering is needed)
 
 ---
 
@@ -55,7 +56,7 @@ Config is in `setup.cfg`:
 ## Type annotation guidelines
 
 - Use `from __future__ import annotations` at top of every file
-- Annotate all public function signatures: parameters and return type
+- Annotate every function signature, public or private, parameters and return type (`-> None` included)
 - Use `from typing import Any` for heterogeneous dicts/lists
 - Use `dict[str, Any]` for mixed-type metadata dicts (e.g. `sections`)
 - Use `list[str] | None` not `Optional[List[str]]`
