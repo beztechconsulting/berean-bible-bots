@@ -15,7 +15,7 @@ before working in that area.
 
 1. All changes go on a feature branch and reach `main` through a pull request. Never push to `main`.
 2. Before every commit run `python -m flake8 src/ scripts/ tests/` and `python -m mypy src/ scripts/ tests/ --ignore-missing-imports --explicit-package-bases` and fix every error. Every function is fully type-annotated.
-3. After non-trivial changes, commit and push without asking. Ask before creating, AI-reviewing or merging a PR (Phase 1).
+3. After non-trivial changes, commit and push without asking. When an issue's branch is complete and green, open the PR and run the AI review without asking. Ask before merging (Phase 1).
 4. A new analysis capability is done only when all seven artifacts in the Capability Development checklist exist, including a behavioral test and a notebook section, and it has a record in `capabilities.yml` (checked by `scripts/validate_capabilities.py`).
 5. No transliterations of Hebrew, Aramaic or Greek in any output.
 6. Create GitHub issues with `--assignee dnovick`.
