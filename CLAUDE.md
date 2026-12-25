@@ -19,7 +19,7 @@ before working in that area.
 4. A new analysis capability is done only when all seven artifacts in the Capability Development checklist exist, including a behavioral test and a notebook section, and it has a record in `capabilities.yml` (checked by `scripts/toolkit/validate_capabilities.py`).
 5. No transliterations of Hebrew, Aramaic or Greek in any output.
 6. Create GitHub issues with `--assignee dnovick`.
-7. Use `scripts/site/new_session.py` to scaffold sessions; run `scripts/site/validate_courses.py` before committing course content.
+7. Use `scripts/site/new_session.py` to scaffold sessions (`--kind syntax` for the syntax course) and `scripts/site/build_reading_page.py` to generate reading pages from the corpus; run `scripts/site/validate_courses.py` before committing course content.
 8. Before a substantial PR, run `python scripts/toolkit/check_coverage.py --full` locally.
 
 ## Policies (how the project is built and operated)

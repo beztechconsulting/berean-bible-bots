@@ -2,7 +2,8 @@
 """Validate course and lesson content structure.
 
 Checks:
-  - instance.yml has required fields (id, name, textbook)
+  - instance.yml has required fields (id, name, and textbook unless group: is set)
+  - session.yml topics: entries have name:; tools: entries have name: and url:
   - course.yml (group-level), if present, has required field: name
   - Every session.yml has date: and focus: (non-empty)
   - date: is a valid YYYY-MM-DD string
@@ -122,9 +123,13 @@ def _check_instance_yml(
         _err(errors, instance_yml, f"YAML parse error: {exc}")
         return {}
 
-    for field in ("id", "name", "textbook"):
+    for field in ("id", "name"):
         if not data.get(field):
             _err(errors, instance_yml, f"missing required field: {field!r}")
+    # A course without a textbook (e.g. the syntax course) must say which URL
+    # group it belongs to; see instance_group() in build_courses.py.
+    if not data.get("textbook") and not data.get("group"):
+        _err(errors, instance_yml, "missing required field: 'textbook' (or 'group' for a course without one)")
 
     instance_dir = instance_yml.parent
     for res in data.get("resources") or []:
@@ -183,7 +188,9 @@ def _check_session_yml(
     chapter = data.get("chapter")
     if chapter is not None:
         max_ch = _CHAPTER_MAX.get(textbook)
-        if max_ch is None:
+        if not textbook:
+            _err(errors, session_yml, "chapter: given but the course instance has no textbook")
+        elif max_ch is None:
             _warn(warnings, session_yml, f"unknown textbook {textbook!r}; cannot validate chapter range")
         elif not isinstance(chapter, int) or not (1 <= chapter <= max_ch):
             _err(errors, session_yml, f"chapter {chapter!r} out of range 1–{max_ch} for {textbook!r}")
@@ -215,6 +222,18 @@ def _check_session_yml(
             _err(errors, session_yml, "reading entry missing required field: 'file'")
         elif not _resolve_file(ref, scope, session_dir, instance_dir).exists():
             _err(errors, session_yml, f"reading file not found: {ref!r} (scope: {scope!r})")
+
+    # Syntax-course keys (standards/lessons.md, "Syntax course sessions")
+    for topic in data.get("topics") or []:
+        if not isinstance(topic, dict) or not topic.get("name"):
+            _err(errors, session_yml, "topics entry missing required field: 'name'")
+    for tool in data.get("tools") or []:
+        if not isinstance(tool, dict):
+            _err(errors, session_yml, "tools entry must be a mapping with 'name' and 'url'")
+            continue
+        for field in ("name", "url"):
+            if not tool.get(field):
+                _err(errors, session_yml, f"tools entry missing required field: {field!r}")
 
     # File references in sections — warn (file may be planned but not yet written)
     for section in data.get("sections") or []:

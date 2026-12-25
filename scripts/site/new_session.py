@@ -4,7 +4,7 @@
 Usage:
     python scripts/site/new_session.py <course-id> \\
         --date YYYY-MM-DD --focus "Session topic" \\
-        [--session N] [--chapter N] [--instructor "Name"]
+        [--session N] [--chapter N] [--instructor "Name"] [--kind syntax]
 
 Arguments:
     course-id    Course identifier, e.g. bbh-2026.1 or bbh-2024.1.
@@ -17,6 +17,9 @@ Options:
     --chapter    Textbook chapter number for this session (omit for
                  intro/review sessions with no primary chapter).
     --instructor Lead teacher name (omit to leave blank).
+    --kind       Session kind. "lesson" (default) is the BBH/BBG/BBA pattern;
+                 "syntax" pre-fills the reading/translation, topics:, tools: and
+                 homework: blocks used by the syntax course (bhs-*).
 
 The script creates:
     data/courses/<group>/<course-id>/session-NN/session.yml
@@ -97,6 +100,16 @@ _SESSION_YML_TEMPLATE = """\
 #   Add "Exercises" to agenda: (no url needed) — it auto-links to exercises.md.
 #   Do NOT list individual exercises under files: — use exercises: instead.
 #
+# topics:   syntax topics covered this session (syntax course; rendered as ## Syntax Topics)
+#   - name:        topic label (required)
+#     description: one line on what is covered (optional)
+#     url:         optional link to a reference page (features.md section, lesson, notebook)
+#
+# tools:    analysis tools used in class (syntax course; rendered as ## Analysis Tools)
+#   - name:        tool label, e.g. "/verbal-syntax chains" or "Verbal Syntax notebook" (required)
+#     url:         site path or URL to the notebook, command doc or feature section (required)
+#     description: what the tool is used for in this session (optional)
+#
 # homework: optional list of assignments rendered as ## Homework (bulleted list below the Agenda).
 #           Each item is free text and may include Markdown links, e.g.:
 #             - "Read BBH Chapter 1"
@@ -116,11 +129,41 @@ _SESSION_YML_TEMPLATE = """\
 
 date: "{date}"
 focus: "{focus}"{chapter_line}{instructor_line}
+{body}
+notes: ""
+"""
 
+_LESSON_BODY = """
 agenda:
 sections:
+"""
 
-notes: ""
+_SYNTAX_BODY = """
+agenda:
+  - title: "Follow-up Q&A"
+    duration: "10 min"
+
+# Generate the reading page with:
+#   python scripts/site/build_reading_page.py <course-id> <session N> "<Book C:V-V>"
+reading:
+  - name: ""
+    description: "Read aloud, parse each verb, identify the clauses, then translate."
+    passage: ""
+    file: ""
+    duration: "40 min"
+
+topics:
+  - name: ""
+    description: ""
+
+tools:
+  - name: ""
+    url: ""
+    description: ""
+
+sections:
+
+homework:
 """
 
 
@@ -174,6 +217,26 @@ def _next_session_number(course_dir: Path) -> int:
     return max(nums, default=0) + 1
 
 
+def render_session_yml(
+    date: str,
+    focus: str,
+    chapter: int | None = None,
+    instructor: str | None = None,
+    kind: str = "lesson",
+) -> str:
+    """Return the session.yml text for a new session of the given kind."""
+    chapter_line = f"\nchapter: {chapter}" if chapter is not None else ""
+    instructor_line = f"\ninstructor: \"{instructor}\"" if instructor else ""
+    body = _SYNTAX_BODY if kind == "syntax" else _LESSON_BODY
+    return _SESSION_YML_TEMPLATE.format(
+        date=date,
+        focus=focus,
+        chapter_line=chapter_line,
+        instructor_line=instructor_line,
+        body=body,
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Scaffold a new session.yml in the given course.",
@@ -192,6 +255,8 @@ def main() -> int:
                         help="Textbook chapter number (omit for review/intro sessions)")
     parser.add_argument("--instructor", default=None,
                         help="Lead teacher name")
+    parser.add_argument("--kind", choices=("lesson", "syntax"), default="lesson",
+                        help="Session kind: lesson (default) or syntax")
     args = parser.parse_args()
 
     # Validate date format
@@ -212,14 +277,12 @@ def main() -> int:
               f"Use --session N to specify a different number.", file=sys.stderr)
         return 1
 
-    chapter_line = f"\nchapter: {args.chapter}" if args.chapter is not None else ""
-    instructor_line = f"\ninstructor: \"{args.instructor}\"" if args.instructor else ""
-
-    content = _SESSION_YML_TEMPLATE.format(
+    content = render_session_yml(
         date=args.date,
         focus=args.focus,
-        chapter_line=chapter_line,
-        instructor_line=instructor_line,
+        chapter=args.chapter,
+        instructor=args.instructor,
+        kind=args.kind,
     )
 
     session_dir.mkdir(parents=True)

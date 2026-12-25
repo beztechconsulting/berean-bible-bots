@@ -1,0 +1,25 @@
+id: bhs-2027.1
+name: "Biblical Hebrew Syntax"
+# No single textbook has been chosen yet (under review, Dec 2026). group: tells the
+# site builder which course group this instance belongs to in place of a textbook.
+group: bhs
+instructors:
+  - "David Novick"
+schedule: "Mondays at 7:00 pm, from January 11, 2027"
+description: >
+  Second-year Biblical Hebrew. The first two sessions review Year 1 through
+  reading, translation and exercises; from session 3 the course turns to
+  syntax, reading Ruth continuously while taking up one syntactic topic per
+  session.
+
+# session_groups divides the sessions table into labeled sub-sections.
+session_groups:
+  - heading: "Review"
+    from: 1
+    to: 2
+  - heading: "Clause Syntax"
+    from: 3
+    to: 5
+
+# Sessions live in session-NN/ subdirectories, each with a session.yml
+# (scaffolded with scripts/site/new_session.py --kind syntax).

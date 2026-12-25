@@ -736,6 +736,18 @@ nav:
         - 'Session 45 — Review — BBH Ch30–35': courses/bbh/bbh-2026.1/sessions/session-45.md
         - 'Session 46 — Introduction to the Hebrew Bible': courses/bbh/bbh-2026.1/sessions/session-46.md
         - 'Session 47 — Final Review and Capstone': courses/bbh/bbh-2026.1/sessions/session-47.md
+  - Biblical Hebrew - Year 2 (Syntax):
+    - Overview: courses/bhs/index.md
+    - Student Resources: courses/bhs/common/student-resources.md
+    - bhs-2027.1:
+      - Overview: courses/bhs/bhs-2027.1/index.md
+      - Sessions:
+        - Overview: courses/bhs/bhs-2027.1/sessions/index.md
+        - 'Session 1 — Review I — Torah Narrative (Genesis 22)': courses/bhs/bhs-2027.1/sessions/session-01.md
+        - 'Session 2 — Review II — Poetry (Psalm 1, Proverbs 3)': courses/bhs/bhs-2027.1/sessions/session-02.md
+        - 'Session 3 — Clauses: Verbal and Verbless': courses/bhs/bhs-2027.1/sessions/session-03.md
+        - 'Session 4 — Narrative Sequence: Wayyiqtol Chains and Their Interruptions': courses/bhs/bhs-2027.1/sessions/session-04.md
+        - 'Session 5 — Word Order and Information Structure': courses/bhs/bhs-2027.1/sessions/session-05.md
 # </COURSES>
 # <STUDIES>
 - Studies:

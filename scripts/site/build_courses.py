@@ -100,6 +100,7 @@ _TEXTBOOK_META: dict[str, dict[str, Any]] = {
 # Maps textbook short name (lowercase) → human-readable group label
 _GROUP_LABELS: dict[str, str] = {
     "bbh": "Biblical Hebrew - Year 1",
+    "bhs": "Biblical Hebrew - Year 2 (Syntax)",
     "bbg": "Biblical Greek",
     "bba": "Biblical Aramaic",
 }
@@ -169,7 +170,22 @@ def load_all_instances() -> list[dict[str, Any]]:
 # ── Slug / anchor helpers ────────────────────────────────────────────────────
 
 def instance_group(course: dict[str, Any]) -> str:
-    """Return the URL group prefix for a course (e.g. 'bbh', 'bbg', 'bba')."""
+    """Return the URL group prefix for a course (e.g. 'bbh', 'bhs', 'bbg').
+
+    Resolution order:
+      1. an explicit ``group:`` key in instance.yml (courses without a textbook,
+         such as the syntax course, must set it);
+      2. the name of the group directory the instance lives in
+         (data/courses/<group>/<id>/);
+      3. the textbook's short code (legacy ungrouped instances);
+      4. ``"other"``.
+    """
+    explicit = str(course.get("group") or "").strip().lower()
+    if explicit:
+        return explicit
+    inst_dir = course.get("_instance_dir")
+    if isinstance(inst_dir, Path) and inst_dir.parent != _COURSES_DATA_DIR:
+        return inst_dir.parent.name.lower()
     tb = course.get("textbook", "")
     short = _TEXTBOOK_META.get(tb, {}).get("short", "")
     return short.lower() if short else "other"
@@ -252,8 +268,16 @@ def session_title(session: dict[str, Any]) -> str:
 
 # ── Page renderers ────────────────────────────────────────────────────────────
 
-def render_courses_index(courses: list[dict[str, Any]]) -> str:
-    """Render mkdocs_src/courses/index.md — one entry per language group."""
+def render_courses_index(
+    courses: list[dict[str, Any]],
+    group_data_map: dict[str, dict[str, Any]] | None = None,
+) -> str:
+    """Render mkdocs_src/courses/index.md — one entry per language group.
+
+    The label comes from the group's course.yml ``name`` when available,
+    else from _GROUP_LABELS, else the upper-cased group code.
+    """
+    group_data_map = group_data_map or {}
     lines = [
         "# Courses",
         "",
@@ -268,7 +292,8 @@ def render_courses_index(courses: list[dict[str, Any]]) -> str:
             seen_groups.append(group)
 
     for group in seen_groups:
-        label = _GROUP_LABELS.get(group, group.upper())
+        gname = (group_data_map.get(group) or {}).get("name")
+        label = gname or _GROUP_LABELS.get(group, group.upper())
         lines.append(f"- [{label}]({group}/index.md)")
 
     lines.append("")
@@ -382,13 +407,18 @@ def render_instance_page(course: dict[str, Any]) -> str:
 
     lines = [f"# {name} — {cid}", ""]
 
-    tb_display = textbook
-    if edition:
-        tb_display += f", {edition} ed."
-    lines.append(f"**Textbook:** {tb_display}  ")
+    if textbook:
+        tb_display = textbook
+        if edition:
+            tb_display += f", {edition} ed."
+        lines.append(f"**Textbook:** {tb_display}  ")
 
     if instructors:
         lines.append(f"**Instructor(s):** {', '.join(instructors)}  ")
+
+    schedule = (course.get("schedule") or "").strip()
+    if schedule:
+        lines.append(f"**Meets:** {schedule}  ")
 
     meet_url = course.get("meet_url", "")
     if meet_url:
@@ -593,6 +623,8 @@ def render_session_page(
     files = session.get("files") or []
     homework = session.get("homework") or []
     lesson = session.get("lesson") or {}
+    topics = session.get("topics") or []
+    tools = session.get("tools") or []
     readings_raw = session.get("reading") or []
     # Normalize: accept a single dict or a list
     readings: list[dict] = (
@@ -685,6 +717,30 @@ def render_session_page(
             if duration:
                 entry += f" ({duration})"
             lines.append(f"1. {entry}")
+        lines.append("")
+
+    # Syntax-course sessions: the syntax topics covered and the analysis tools
+    # used (see "Syntax course sessions" in mkdocs_src/standards/lessons.md).
+    if topics:
+        lines += ["## Syntax Topics", ""]
+        for topic in topics:
+            tname = str(topic.get("name", "")).strip()
+            turl = str(topic.get("url", "") or "").strip()
+            tdesc = str(topic.get("description", "") or "").strip()
+            entry = f"[{tname}]({turl})" if turl else f"**{tname}**"
+            if tdesc:
+                entry += f" — {tdesc}"
+            lines.append(f"- {entry}")
+        lines.append("")
+
+    if tools:
+        lines += ["## Analysis Tools", "", "| Tool | Used for |", "|---|---|"]
+        for tool in tools:
+            tname = str(tool.get("name", "")).strip()
+            turl = str(tool.get("url", "") or "").strip()
+            tdesc = str(tool.get("description", "") or "").strip()
+            entry = f"[{tname}]({turl})" if turl else tname
+            lines.append(f"| {entry} | {tdesc} |")
         lines.append("")
 
     # Sections with no matching agenda title are orphaned — surface them in a
@@ -914,13 +970,6 @@ def main() -> None:
         shutil.rmtree(_COURSES_SITE_DIR)
     _COURSES_SITE_DIR.mkdir(parents=True)
 
-    idx = _COURSES_SITE_DIR / "index.md"
-    idx.write_text(render_courses_index(courses))
-    print(f"  Wrote {idx.relative_to(_REPO_ROOT)}")
-
-    # Copy global common resources (data/courses/common/ → mkdocs_src/courses/common/).
-    _copy_global_resources(_COURSES_SITE_DIR / "common")
-
     # Group courses and generate group landing + common resource pages.
     by_group: dict[str, list[dict[str, Any]]] = {}
     for course in courses:
@@ -930,6 +979,13 @@ def main() -> None:
     group_data_map: dict[str, dict[str, Any]] = {}
     for group in by_group:
         group_data_map[group] = load_course_data(_COURSES_DATA_DIR / group)
+
+    idx = _COURSES_SITE_DIR / "index.md"
+    idx.write_text(render_courses_index(courses, group_data_map))
+    print(f"  Wrote {idx.relative_to(_REPO_ROOT)}")
+
+    # Copy global common resources (data/courses/common/ → mkdocs_src/courses/common/).
+    _copy_global_resources(_COURSES_SITE_DIR / "common")
 
     for group, group_instances in by_group.items():
         group_out = _COURSES_SITE_DIR / group

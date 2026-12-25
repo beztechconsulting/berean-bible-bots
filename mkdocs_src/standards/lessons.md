@@ -108,6 +108,31 @@ The script auto-numbers sessions from existing directories when `--session` is o
 
 Use `duration: "X min"` as a separate YAML field on each agenda item. Never embed the duration inside the title string.
 
+### Syntax course sessions (`--kind syntax`)
+
+The syntax course (group `bhs`, instances `bhs-YYYY.N`) uses the same `session.yml` as the
+BBH courses plus three things, so that every session records what was read, which syntax
+was taught and which analysis tools were used:
+
+```bash
+python scripts/site/new_session.py bhs-2027.1 --date 2027-01-25 \
+    --focus "Clauses: Verbal and Verbless" --instructor "David Novick" --kind syntax
+python scripts/site/build_reading_page.py bhs-2027.1 3 "Ruth 1:1-5"
+```
+
+| Key | Level | Purpose |
+|---|---|---|
+| `group: bhs` | instance.yml | Names the course group when there is no `textbook:` (one of the two is required). |
+| `schedule:` | instance.yml | Free text shown as **Meets:** on the course page, e.g. "Mondays at 7:00 pm". |
+| `reading:` | session.yml | The standing reading-and-translation item. The HTML file comes from `build_reading_page.py`, which renders the pointed text verse by verse from `data/processed/words.parquet` with a parsing layer and translation boxes. Never hand-write a reading page for a passage the corpus has. |
+| `topics:` | session.yml | Syntax topics covered: `name` (required), `description`, `url` (a `/reference/features/#…` anchor, lesson or notebook). Rendered as **## Syntax Topics**. |
+| `tools:` | session.yml | Analysis tools used in class: `name` and `url` (required), `description`. Rendered as **## Analysis Tools**. Link notebooks as `/notebooks/ot/syntax/<name>/` and feature docs as `/reference/features/#<anchor>`. |
+
+`chapter:` is a BBH/BBG/BBA key; `validate_courses.py` rejects it on an instance that has no
+textbook. Everything else (`agenda`, `sections`, `homework`, `files`, `exercises`) works as
+for the BBH courses, and BBH exercises are linked from review sessions by their lesson URL,
+e.g. `/lessons/hebrew/ch17/exercises/ch17-parsing-drill/`.
+
 ### Content validation
 
 Run before committing any course content changes:
@@ -117,6 +142,6 @@ python scripts/site/validate_courses.py          # errors fail; warnings do not
 python scripts/site/validate_courses.py --strict # warnings also fail
 ```
 
-**ERRORs** (break CI): missing `date`/`focus`, bad date format, chapter out of range, missing download files referenced in `files:`.
+**ERRORs** (break CI): missing `date`/`focus`, bad date format, chapter out of range (or `chapter:` on a course without a textbook), `topics:` entries without `name`, `tools:` entries without `name` and `url`, missing download files referenced in `files:`.
 
 **WARNs** (do not break CI): section content files not yet written, exercise directory missing a standalone `.md`.
