@@ -1,6 +1,6 @@
 """Behavioral tests for bible_grammar.lexical.trajectory (/trajectory),
 requiring real corpus data plus the word-level Hebrew<->LXX alignment
-(data/processed/word_alignment.parquet, built via scripts/build_word_alignment.py).
+(data/processed/word_alignment.parquet, built via scripts/toolkit/build_word_alignment.py).
 """
 
 import sys

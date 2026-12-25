@@ -1,4 +1,4 @@
-"""Tests for scripts/build_lessons.py's pure helpers and file-reading
+"""Tests for scripts/site/build_lessons.py's pure helpers and file-reading
 functions (against tmp fixtures, not real repo content). Per
 docs/policies/test-coverage.md's priority plan (issue #676, Phase 2).
 """
@@ -7,7 +7,7 @@ import pytest
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "site"))
 
 import build_lessons as bl  # noqa: E402
 

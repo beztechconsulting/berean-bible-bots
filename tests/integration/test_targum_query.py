@@ -1,6 +1,6 @@
 """Behavioral tests for bible_grammar.core.targum_query. The FileNotFoundError
 path needs no data and always runs; the happy-path filtering tests need
-data/processed/targum.parquet (built by scripts/fetch_targum_data.py, a live
+data/processed/targum.parquet (built by scripts/toolkit/fetch_targum_data.py, a live
 Sefaria API fetch — not run automatically, so these skip if absent).
 """
 

@@ -1,4 +1,4 @@
-"""Tests for scripts/index_research_library.py's pure/tmp-fixture helpers.
+"""Tests for scripts/toolkit/index_research_library.py's pure/tmp-fixture helpers.
 Per docs/policies/test-coverage.md's priority plan (issue #676, Phase 2).
 The chromadb/openai client code (_get_collection) needs real API
 credentials and isn't tested here — only the manifest and chunking logic.
@@ -8,7 +8,7 @@ import pytest
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "toolkit"))
 
 import index_research_library as irl  # noqa: E402
 

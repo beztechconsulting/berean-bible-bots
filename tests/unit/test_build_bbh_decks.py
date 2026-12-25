@@ -1,4 +1,4 @@
-"""Tests for scripts/build_bbh_decks.py's pure card-flattening and
+"""Tests for scripts/site/build_bbh_decks.py's pure card-flattening and
 rendering functions. Per docs/policies/test-coverage.md's priority plan
 (issue #676, Phase 2).
 """
@@ -6,7 +6,7 @@ rendering functions. Per docs/policies/test-coverage.md's priority plan
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "site"))
 
 import build_bbh_decks as bbd  # noqa: E402
 

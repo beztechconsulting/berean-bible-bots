@@ -24,7 +24,7 @@ branch) labels are shown in gray; accent names appear in italics below each word
 ## Build
 
 ```bash
-python scripts/build_cantillation_diagram.py Gen 1
+python scripts/toolkit/build_cantillation_diagram.py Gen 1
 ```
 
 See `index.csv` for a full inventory of generated files.

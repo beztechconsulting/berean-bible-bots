@@ -1,4 +1,4 @@
-"""Tests for scripts/build_mkdocs.py's pure helpers and build_reports().
+"""Tests for scripts/site/build_mkdocs.py's pure helpers and build_reports().
 Per docs/policies/test-coverage.md's priority plan (issue #676, Phase 2).
 
 build_reports() (not build_mkdocs.py's main()) is the safe, narrow entry
@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "site"))
 
 import build_mkdocs as bm  # noqa: E402
 

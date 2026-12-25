@@ -54,5 +54,5 @@ transliteration, gloss, definition, and POS code for every Strong's number.
   Access via ``peshitta_query.query_peshitta()``.
 - **Targumim:** Verse-level Aramaic for Onkelos (Torah), Targum Jonathan (Former &
   Latter Prophets), and Targum to Psalms. Downloaded from Sefaria — run
-  ``python scripts/fetch_targum_data.py`` to populate ``data/processed/targum.parquet``.
+  ``python scripts/toolkit/fetch_targum_data.py`` to populate ``data/processed/targum.parquet``.
   Access via ``targum_query.load_targum()``.

@@ -41,7 +41,7 @@ def load(parquet_path: Path = PARQUET_PATH) -> pd.DataFrame:
         else:
             raise FileNotFoundError(
                 f"No processed data found at {parquet_path} or {DB_PATH}.\n"
-                "Run: python scripts/build_db.py"
+                "Run: python scripts/toolkit/build_db.py"
             )
     return _words_cache
 
@@ -58,7 +58,7 @@ def load_lxx(parquet_path: Path = LXX_PARQUET) -> pd.DataFrame:
                 _lxx_cache = pd.read_sql("SELECT * FROM lxx", con)
         else:
             raise FileNotFoundError(
-                "No LXX data found. Run: python scripts/build_db.py"
+                "No LXX data found. Run: python scripts/toolkit/build_db.py"
             )
     return _lxx_cache
 
@@ -75,7 +75,7 @@ def load_translations(parquet_path: Path = TRANSLATIONS_PARQUET) -> pd.DataFrame
                 _tr_cache = pd.read_sql("SELECT * FROM translations", con)
         else:
             raise FileNotFoundError(
-                "No translations data found. Run: python scripts/build_db.py"
+                "No translations data found. Run: python scripts/toolkit/build_db.py"
             )
     return _tr_cache
 

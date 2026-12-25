@@ -1,7 +1,7 @@
 """Behavioral tests for bible_grammar.intertextuality.lxx_consistency
 (/lxx-consistency), requiring real corpus data — the word-level Hebrew<->LXX
 alignment (data/processed/word_alignment.parquet, built via
-scripts/build_word_alignment.py).
+scripts/toolkit/build_word_alignment.py).
 """
 
 import sys

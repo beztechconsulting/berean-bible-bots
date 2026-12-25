@@ -80,7 +80,7 @@ Cover vocabulary words assigned for the chapter. Each card front shows the word;
 
 Every deck lives in `flashcards/<slug>/` (e.g. `flashcards/morphology/`, `flashcards/vocab/`), and **every slug present on disk must also appear in `chapter.yml`'s `flashcards:` list.** `build_lessons.py` only builds declared slugs — a `flashcards:` list with one entry (e.g. just `vocab`) silently skips any other deck directory that exists on disk, even a fully-authored one, and it never appears on the built site. This exact bug shipped to production for ch34 and ch35: both had a complete, correct morphology deck sitting unbuilt for over a week because only `vocab` was declared.
 
-`scripts/validate_lessons.py` warns when a `flashcards/<slug>/` directory has real deck content but isn't listed in `flashcards:` — treat that warning as a real bug, not noise. After adding or renaming a deck directory, always run `python scripts/validate_lessons.py` and confirm the deck actually appears under the built `mkdocs_src/lessons/<course>/ch<N>/flashcards/` before considering the work done.
+`scripts/site/validate_lessons.py` warns when a `flashcards/<slug>/` directory has real deck content but isn't listed in `flashcards:` — treat that warning as a real bug, not noise. After adding or renaming a deck directory, always run `python scripts/site/validate_lessons.py` and confirm the deck actually appears under the built `mkdocs_src/lessons/<course>/ch<N>/flashcards/` before considering the work done.
 
 ---
 
@@ -94,10 +94,10 @@ See [`docs/standards/exercises.md`](exercises.md) for the full exercise specific
 
 ### Creating a new session
 
-Always use `scripts/new_session.py` — never create `session.yml` files by hand:
+Always use `scripts/site/new_session.py` — never create `session.yml` files by hand:
 
 ```bash
-python scripts/new_session.py <course-id> \
+python scripts/site/new_session.py <course-id> \
     --date YYYY-MM-DD --focus "Session topic" \
     [--session N] [--chapter N] [--instructor "Name"]
 ```
@@ -113,8 +113,8 @@ Use `duration: "X min"` as a separate YAML field on each agenda item. Never embe
 Run before committing any course content changes:
 
 ```bash
-python scripts/validate_courses.py          # errors fail; warnings do not
-python scripts/validate_courses.py --strict # warnings also fail
+python scripts/site/validate_courses.py          # errors fail; warnings do not
+python scripts/site/validate_courses.py --strict # warnings also fail
 ```
 
 **ERRORs** (break CI): missing `date`/`focus`, bad date format, chapter out of range, missing download files referenced in `files:`.

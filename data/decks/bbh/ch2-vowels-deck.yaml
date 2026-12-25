@@ -1,7 +1,7 @@
 # BBH Chapter 2 — Vowels Flashcard Deck
 #
 # Edit this file to change card content, then run:
-#   python scripts/build_bbh_decks.py
+#   python scripts/site/build_bbh_decks.py
 # to regenerate all output formats (.md, .txt, -fd.txt).
 #
 # Card format:

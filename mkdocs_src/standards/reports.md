@@ -135,7 +135,7 @@ Rules:
 3. **Do not** bold the first-column cell of regular data rows solely to trigger summary-row pinning — use the "total" convention instead.
 4. Regular data rows may use bold in the first column for emphasis (e.g. bolded term names in glossary tables). They sort normally.
 
-The CI check `bold-summary-row` (`scripts/validate_tables.py`) warns when a table row has every cell bold but the first-cell text does not match "total" — which suggests the author intended a summary row but used the wrong convention.
+The CI check `bold-summary-row` (`scripts/site/validate_tables.py`) warns when a table row has every cell bold but the first-cell text does not match "total" — which suggests the author intended a summary row but used the wrong convention.
 
 ---
 

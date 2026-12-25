@@ -1,6 +1,6 @@
 """Behavioral tests for bible_grammar.lexical.termmap (/term-map), requiring
 the word-level Hebrew<->LXX alignment (data/processed/word_alignment.parquet,
-built via scripts/build_word_alignment.py).
+built via scripts/toolkit/build_word_alignment.py).
 """
 
 import sys

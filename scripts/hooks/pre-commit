@@ -29,32 +29,32 @@ fi
 if git diff --cached --name-only | grep -qE '^data/research/.*\.pdf$'; then
     echo "[pre-commit] Rebuilding research library search index ..."
     if [ -n "${OPENAI_API_KEY:-}" ]; then
-        .venv/bin/python3 scripts/index_research_library.py
+        .venv/bin/python3 scripts/toolkit/index_research_library.py
         echo "[pre-commit] Done (research index)."
     else
         echo "[pre-commit] Warning: OPENAI_API_KEY not set — PDFs staged but index not rebuilt."
-        echo "[pre-commit] Run: python scripts/index_research_library.py  (requires API key)"
+        echo "[pre-commit] Run: python scripts/toolkit/index_research_library.py  (requires API key)"
     fi
 fi
 
-if git diff --cached --name-only | grep -qE '^(data/courses/|scripts/build_courses\.py)'; then
+if git diff --cached --name-only | grep -qE '^(data/courses/|scripts/site/build_courses\.py)'; then
     echo "[pre-commit] Rebuilding mkdocs_src/courses/ ..."
-    .venv/bin/python3 scripts/build_courses.py
+    .venv/bin/python3 scripts/site/build_courses.py
     git add mkdocs_src/courses/ mkdocs_nav.yml
     echo "[pre-commit] Done (courses)."
 fi
 
-if git diff --cached --name-only | grep -qE '^(data/lessons/|scripts/build_lessons\.py)'; then
+if git diff --cached --name-only | grep -qE '^(data/lessons/|scripts/site/build_lessons\.py)'; then
     echo "[pre-commit] Rebuilding mkdocs_src/lessons/ ..."
-    .venv/bin/python3 scripts/build_lessons.py
+    .venv/bin/python3 scripts/site/build_lessons.py
     # mkdocs_src/lessons/ is gitignored (generated); only stage the nav update
     git add mkdocs_nav.yml
     echo "[pre-commit] Done (lessons)."
 fi
 
-if git diff --cached --name-only | grep -qE '^(data/studies/|scripts/build_studies\.py)'; then
+if git diff --cached --name-only | grep -qE '^(data/studies/|scripts/site/build_studies\.py)'; then
     echo "[pre-commit] Rebuilding mkdocs_src/studies/ ..."
-    .venv/bin/python3 scripts/build_studies.py
+    .venv/bin/python3 scripts/site/build_studies.py
     git add mkdocs_src/studies/ mkdocs_nav.yml
     echo "[pre-commit] Done (studies)."
 fi

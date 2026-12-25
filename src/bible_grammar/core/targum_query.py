@@ -1,5 +1,5 @@
 """
-Load cached Targum verse texts downloaded by scripts/fetch_targum_data.py.
+Load cached Targum verse texts downloaded by scripts/toolkit/fetch_targum_data.py.
 
 Coverage:
   Targum Onkelos    — Gen, Exo, Lev, Num, Deu
@@ -34,12 +34,12 @@ def load_targum(targum: str | None = None, book_id: str | None = None) -> pd.Dat
     Raises
     ------
     FileNotFoundError
-        If the parquet cache is missing — run ``scripts/fetch_targum_data.py`` first.
+        If the parquet cache is missing — run ``scripts/toolkit/fetch_targum_data.py`` first.
     """
     if not _PARQUET.exists():
         raise FileNotFoundError(
             f"Targum data not found at {_PARQUET}.\n"
-            "Run: python scripts/fetch_targum_data.py"
+            "Run: python scripts/toolkit/fetch_targum_data.py"
         )
     df = pd.read_parquet(_PARQUET)
     # Caches built before the Nahum code was standardized to 'Nam' (USFM) use 'Nah'

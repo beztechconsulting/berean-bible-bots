@@ -1,4 +1,4 @@
-"""Tests for scripts/add_paper.py's bibliography helpers and the
+"""Tests for scripts/toolkit/add_paper.py's bibliography helpers and the
 metadata-inference API call. Per docs/policies/test-coverage.md's
 priority plan (issue #676, Phase 2). Anthropic API calls are mocked —
 no real network calls (same pattern as tests/unit/test_ai_review.py).
@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "toolkit"))
 
 import add_paper as ap  # noqa: E402
 

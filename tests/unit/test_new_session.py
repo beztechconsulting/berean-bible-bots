@@ -1,4 +1,4 @@
-"""Tests for scripts/new_session.py's course-lookup and session-numbering
+"""Tests for scripts/site/new_session.py's course-lookup and session-numbering
 helpers. Per docs/policies/test-coverage.md's priority plan (issue #676,
 Phase 2). Mostly tmp fixtures (via monkeypatching _COURSES_DIR); one
 cross-check against the real data/courses/ tree.
@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "site"))
 
 import new_session as ns  # noqa: E402
 

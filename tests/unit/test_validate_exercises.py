@@ -1,4 +1,4 @@
-"""Tests for scripts/validate_exercises.py — exercise content-quality checks.
+"""Tests for scripts/site/validate_exercises.py — exercise content-quality checks.
 Known-good/known-bad, per docs/policies/test-coverage.md's priority plan
 (issue #662).
 """
@@ -7,7 +7,7 @@ import pytest
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "site"))
 
 import validate_exercises  # noqa: E402
 

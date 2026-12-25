@@ -53,7 +53,7 @@ def _load_manifest() -> dict:
 def _not_indexed_msg() -> str:
     return (
         "The research library has not been indexed yet. "
-        "Run: python scripts/index_research_library.py"
+        "Run: python scripts/toolkit/index_research_library.py"
     )
 
 

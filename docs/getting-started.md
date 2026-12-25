@@ -19,10 +19,10 @@ bash setup.sh          # Mac / Linux
 
 # 3. Build the processed data cache (one-time, ~5–30 seconds)
 source .venv/bin/activate     # Mac / Linux  (.venv\Scripts\activate on Windows)
-python scripts/build_db.py
+python scripts/toolkit/build_db.py
 
 # 4. (Optional) Build the IBM Model 1 word alignment (~30 seconds)
-python scripts/build_word_alignment.py
+python scripts/toolkit/build_word_alignment.py
 ```
 
 If you cloned without `--recurse-submodules`:

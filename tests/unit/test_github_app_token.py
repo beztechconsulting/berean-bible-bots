@@ -1,4 +1,4 @@
-"""Tests for scripts/github_app_token.py's pure logic — PEM normalization
+"""Tests for scripts/toolkit/github_app_token.py's pure logic — PEM normalization
 and the bot git-author string format. Per docs/policies/test-coverage.md's
 priority plan (issue #676, Phase 2). No network/credentials needed.
 """
@@ -8,7 +8,7 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "toolkit"))
 
 import github_app_token  # noqa: E402
 

@@ -63,10 +63,10 @@ bash setup.sh          # Mac / Linux
 # 3. Build the processed database (one-time, ~5 seconds)
 source .venv/bin/activate          # Mac / Linux
 # .venv\Scripts\activate           # Windows
-python scripts/build_db.py
+python scripts/toolkit/build_db.py
 
 # 4. Download Targum data from Sefaria (one-time, ~14,000 verses)
-python scripts/fetch_targum_data.py
+python scripts/toolkit/fetch_targum_data.py
 
 # 5. Open any notebook in notebooks/ — or run on Google Colab (no install needed)
 ```
@@ -88,7 +88,7 @@ as a semantic search tool usable directly inside Claude.
 
 ```bash
 # 1. Index the research library (one-time, requires OpenAI API key)
-python scripts/index_research_library.py
+python scripts/toolkit/index_research_library.py
 
 # 2. Add the server to your Claude Code config (.mcp.json)
 #    See .mcp.json in the repo root for the configuration template
@@ -198,7 +198,7 @@ For full API documentation and code examples, see [docs/features.md](docs/featur
 
 Data is included as git submodules: `stepbible-data/`, `macula-hebrew/`, `macula-greek/`,
 `scrollmapper-data/`, `syrnt/`. The processed database (`data/processed/`) is generated locally
-by `scripts/build_db.py` and is not committed to the repo.
+by `scripts/toolkit/build_db.py` and is not committed to the repo.
 
 ---
 

@@ -136,7 +136,7 @@ Verse-level Aramaic text for the major Targumim, downloaded from Sefaria.
 | Jonathan | Jos, Jdg, Isa, Jer, Ezk, Hos, Amo, Mic, Nah, Hab, Zec |
 | Psalms | Psa |
 
-**Setup:** `python scripts/fetch_targum_data.py` (one-time download, ~14,000 verses)
+**Setup:** `python scripts/toolkit/fetch_targum_data.py` (one-time download, ~14,000 verses)
 
 ```python
 from bible_grammar.targum_query import load_targum
