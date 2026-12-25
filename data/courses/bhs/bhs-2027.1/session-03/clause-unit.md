@@ -33,7 +33,8 @@ Ruth 1:1–5 has all three within five verses, which is why we start there.
 
 ## Subject and predicate in a verbless clause
 
-When a verbless clause has two noun phrases, which is the subject? The usual rule:
+When a verbless clause has two noun phrases, which is the subject? The usual rule of
+thumb, with exceptions you will meet soon enough:
 the **more definite** phrase is the subject (a proper name or a phrase with the article
 or a suffix), the less definite is the predicate. וְשֵׁם הָאִישׁ (definite, through the
 construct with a definite noun) is the subject; אֱלִימֶלֶךְ is the predicate, what is

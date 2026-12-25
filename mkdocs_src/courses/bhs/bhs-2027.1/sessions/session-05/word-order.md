@@ -19,9 +19,10 @@ The two main reasons:
   question. אֶל־אֲשֶׁר תֵּלְכִי אֵלֵךְ (Ruth 1:16): *wherever you go*, there and nowhere else,
   I will go.
 
-A fronted element also forces a change of verb form: the wayyiqtol gives way to qatal
-(past) or yiqtol (future, habitual), which is why the disjunctive clauses of Session 4
-are really word-order phenomena.
+A fronted element also means a different verb form, because nothing can stand in front
+of a wayyiqtol: the clause takes qatal (past), yiqtol (future, habitual) or a participle
+instead. That is why the disjunctive clauses of Session 4 are really word-order
+phenomena.
 
 ## Reading Ruth 1:15–22 for word order
 

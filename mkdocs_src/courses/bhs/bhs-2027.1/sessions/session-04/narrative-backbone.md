@@ -25,7 +25,7 @@ something:
 
 ## Qatal inside narrative
 
-After a wayyiqtol, a qatal is never simply "another past tense." Read it as one of:
+After a wayyiqtol, a qatal is never simply "another past tense." Most often it is one of:
 
 - **anterior** (pluperfect): an event that happened before the main line reached this
   point, as in Ruth 1:6, כִּי פָקַד יְהוָה אֶת־עַמּוֹ, "that the LORD *had visited* his people";
