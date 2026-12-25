@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading: The Binding of Isaac — Session 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#ffffff; --fg:#1f2430; --muted:#6b7280; --accent:#1a2744; --gold:#c9a94a;
+        --panel:#f7f6f1; --border:#d9d6cc; --box:#fffdf7; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg:#15181f; --fg:#e8e6df; --muted:#9aa0ab; --accent:#9fb3e8;
+        --gold:#d8b85c; --panel:#1d222c; --border:#333a47; --box:#1a1f29; }
+}
+:root[data-theme="dark"] { --bg:#15181f; --fg:#e8e6df; --muted:#9aa0ab; --accent:#9fb3e8;
+        --gold:#d8b85c; --panel:#1d222c; --border:#333a47; --box:#1a1f29; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font-family: Georgia, 'Times New Roman', serif;
+       line-height:1.5; }
+main { max-width: 960px; margin: 0 auto; padding: 1.5rem max(16px, 5vw) 3rem; }
+header { border-bottom: 3px solid var(--gold); padding-bottom: .75rem; margin-bottom: 1.25rem; }
+header h1 { margin:0 0 .25rem; font-size: 1.45rem; color: var(--accent); }
+header p { margin:0; color: var(--muted); font-size: .92rem; }
+.instr { background: var(--panel); border-left: 4px solid var(--gold); padding: .75rem 1rem;
+         margin: 1rem 0 1.5rem; font-size: .95rem; }
+.controls { display:flex; flex-wrap:wrap; gap: .75rem 1.5rem; margin-bottom: 1.5rem; font-size:.92rem; }
+.controls label { cursor:pointer; user-select:none; }
+.verse { margin: 0 0 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+.vnum { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .85rem; letter-spacing:.05em; }
+.heb { direction: rtl; unicode-bidi: isolate; text-align: right;
+       font-family: 'Noto Serif Hebrew', 'SBL Hebrew', 'Ezra SIL', serif;
+       font-size: 1.9rem; line-height: 2.1; margin: .25rem 0 .75rem; }
+.w { white-space: nowrap; }
+.parse { display:none; margin: .5rem 0 1rem; border-collapse: collapse; width:100%; font-size:.9rem; }
+.show-parse .parse { display: table; }
+.parse th, .parse td { text-align: left; padding: .25rem .5rem; border-bottom: 1px solid var(--border);
+                       vertical-align: top; }
+.parse th { color: var(--muted); font-weight: normal; font-size: .8rem; text-transform: uppercase;
+            letter-spacing: .06em; }
+.parse td.h { direction: rtl; text-align: right; font-family: 'Noto Serif Hebrew', serif;
+              font-size: 1.25rem; white-space: nowrap; }
+.tr { width: 100%; min-height: 4.5rem; background: var(--box); color: var(--fg); border: 1px solid var(--border);
+      border-radius: .3rem; padding: .5rem .65rem; font: inherit; font-size: .98rem; resize: vertical; }
+.tr::placeholder { color: var(--muted); }
+footer { color: var(--muted); font-size: .8rem; margin-top: 2rem; }
+@media print {
+  .controls { display:none; }
+  .tr { min-height: 6rem; background: #fff; border: 1px solid #999; }
+  .parse { display: none !important; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Reading: The Binding of Isaac</h1>
+<p>bhs-2027.1 &nbsp;·&nbsp; Session 1 &nbsp;·&nbsp; Genesis 22:1–14</p>
+</header>
+<div class="instr"><strong>Instructions:</strong> Read the verse aloud. Parse every verb (stem, conjugation, person-gender-number) and identify each clause and its type before you look at the parsing layer. Then write your translation in the box; we will compare translations in class.</div>
+<div class="controls">
+<label><input type="checkbox" id="toggle-cant" checked> Show accents (cantillation)</label>
+<label><input type="checkbox" id="toggle-parse"> Show parsing and glosses</label>
+</div>
+<section class="verse">
+<div class="vnum">Genesis 22:1</div>
+<p class="heb"><span class="w" data-full="וַיְהִ֗י" data-plain="וַיְהִי" title="conjunction + Qal wayyiqtol 3ms">וַיְהִ֗י</span> <span class="w" data-full="אַחַר֙" data-plain="אַחַר" title="cardinal number ms cstr">אַחַר֙</span> <span class="w" data-full="הַדְּבָרִ֣ים" data-plain="הַדְּבָרִים" title="definite article + noun mp abs">הַדְּבָרִ֣ים</span> <span class="w" data-full="הָאֵ֔לֶּה" data-plain="הָאֵלֶּה" title="definite article + demonstrative">הָאֵ֔לֶּה</span> <span class="w" data-full="וְהָ֣אֱלֹהִ֔ים" data-plain="וְהָאֱלֹהִים" title="conjunction + definite article + noun mp abs">וְהָ֣אֱלֹהִ֔ים</span> <span class="w" data-full="נִסָּ֖ה" data-plain="נִסָּה" title="Piel qatal (perfect) 3ms">נִסָּ֖ה</span> <span class="w" data-full="אֶת־" data-plain="אֶת־" title="object marker">אֶת־</span><span class="w" data-full="אַבְרָהָ֑ם" data-plain="אַבְרָהָם" title="proper noun">אַבְרָהָ֑ם</span> <span class="w" data-full="וַיֹּ֣אמֶר" data-plain="וַיֹּאמֶר" title="conjunction + Qal wayyiqtol 3ms">וַיֹּ֣אמֶר</span> <span class="w" data-full="אֵלָ֔יו" data-plain="אֵלָיו" title="preposition + pronominal suffix 3ms">אֵלָ֔יו</span> <span class="w" data-full="אַבְרָהָ֖ם" data-plain="אַבְרָהָם" title="proper noun">אַבְרָהָ֖ם</span> <span class="w" data-full="וַיֹּ֥אמֶר" data-plain="וַיֹּאמֶר" title="conjunction + Qal wayyiqtol 3ms">וַיֹּ֥אמֶר</span> <span class="w" data-full="הִנֵּֽנִי׃" data-plain="הִנֵּנִי׃" title="interjection + pronominal suffix 1cs">הִנֵּֽנִי׃</span></p>
+<table class="parse"><thead><tr><th>Word</th><th>Parsing</th><th>Gloss</th></tr></thead><tbody>
+<tr><td class="h" data-full="וַיְהִ֗י" data-plain="וַיְהִי">וַיְהִ֗י</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and it was</td></tr>
+<tr><td class="h" data-full="אַחַר֙" data-plain="אַחַר">אַחַר֙</td><td>cardinal number ms cstr</td><td>after</td></tr>
+<tr><td class="h" data-full="הַדְּבָרִ֣ים" data-plain="הַדְּבָרִים">הַדְּבָרִ֣ים</td><td>definite article + noun mp abs</td><td>the things</td></tr>
+<tr><td class="h" data-full="הָאֵ֔לֶּה" data-plain="הָאֵלֶּה">הָאֵ֔לֶּה</td><td>definite article + demonstrative</td><td>&lt;the&gt; these</td></tr>
+<tr><td class="h" data-full="וְהָ֣אֱלֹהִ֔ים" data-plain="וְהָאֱלֹהִים">וְהָ֣אֱלֹהִ֔ים</td><td>conjunction + definite article + noun mp abs</td><td>and &lt;the&gt; God</td></tr>
+<tr><td class="h" data-full="נִסָּ֖ה" data-plain="נִסָּה">נִסָּ֖ה</td><td>Piel qatal (perfect) 3ms</td><td>he put to [the] test</td></tr>
+<tr><td class="h" data-full="אֶת־" data-plain="אֶת־">אֶת־</td><td>object marker</td><td>&lt;obj.&gt;</td></tr>
+<tr><td class="h" data-full="אַבְרָהָ֑ם" data-plain="אַבְרָהָם">אַבְרָהָ֑ם</td><td>proper noun</td><td>Abraham</td></tr>
+<tr><td class="h" data-full="וַיֹּ֣אמֶר" data-plain="וַיֹּאמֶר">וַיֹּ֣אמֶר</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he said</td></tr>
+<tr><td class="h" data-full="אֵלָ֔יו" data-plain="אֵלָיו">אֵלָ֔יו</td><td>preposition + pronominal suffix 3ms</td><td>to him</td></tr>
+<tr><td class="h" data-full="אַבְרָהָ֖ם" data-plain="אַבְרָהָם">אַבְרָהָ֖ם</td><td>proper noun</td><td>O Abraham</td></tr>
+<tr><td class="h" data-full="וַיֹּ֥אמֶר" data-plain="וַיֹּאמֶר">וַיֹּ֥אמֶר</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he said</td></tr>
+<tr><td class="h" data-full="הִנֵּֽנִי׃" data-plain="הִנֵּנִי׃">הִנֵּֽנִי׃</td><td>interjection + pronominal suffix 1cs</td><td>here [am] I</td></tr>
+</tbody></table>
+<textarea class="tr" aria-label="Translation of verse 1" placeholder="Your translation of verse 1"></textarea>
+</section>
+<section class="verse">
+<div class="vnum">Genesis 22:2</div>
+<p class="heb"><span class="w" data-full="וַיֹּ֡אמֶר" data-plain="וַיֹּאמֶר" title="conjunction + Qal wayyiqtol 3ms">וַיֹּ֡אמֶר</span> <span class="w" data-full="קַח־" data-plain="קַח־" title="Qal imperative 2ms">קַח־</span><span class="w" data-full="נָ֠א" data-plain="נָא" title="interjection">נָ֠א</span> <span class="w" data-full="אֶת־" data-plain="אֶת־" title="object marker">אֶת־</span><span class="w" data-full="בִּנְךָ֨" data-plain="בִּנְךָ" title="noun ms cstr + pronominal suffix 2ms">בִּנְךָ֨</span> <span class="w" data-full="אֶת־" data-plain="אֶת־" title="object marker">אֶת־</span><span class="w" data-full="יְחִֽידְךָ֤" data-plain="יְחִידְךָ" title="adjective ms cstr + pronominal suffix 2ms">יְחִֽידְךָ֤</span> <span class="w" data-full="אֲשֶׁר־" data-plain="אֲשֶׁר־" title="relative particle">אֲשֶׁר־</span><span class="w" data-full="אָהַ֙בְתָּ֙" data-plain="אָהַבְתָּ" title="Qal qatal (perfect) 2ms">אָהַ֙בְתָּ֙</span> <span class="w" data-full="אֶת־" data-plain="אֶת־" title="object marker">אֶת־</span><span class="w" data-full="יִצְחָ֔ק" data-plain="יִצְחָק" title="proper noun">יִצְחָ֔ק</span> <span class="w" data-full="וְלֶךְ־" data-plain="וְלֶךְ־" title="conjunction + Qal imperative 2ms">וְלֶךְ־</span><span class="w" data-full="לְךָ֔" data-plain="לְךָ" title="preposition + pronominal suffix 2ms">לְךָ֔</span> <span class="w" data-full="אֶל־" data-plain="אֶל־" title="preposition">אֶל־</span><span class="w" data-full="אֶ֖רֶץ" data-plain="אֶרֶץ" title="noun fs cstr">אֶ֖רֶץ</span> <span class="w" data-full="הַמֹּרִיָּ֑ה" data-plain="הַמֹּרִיָּה" title="definite article + proper noun">הַמֹּרִיָּ֑ה</span> <span class="w" data-full="וְהַעֲלֵ֤הוּ" data-plain="וְהַעֲלֵהוּ" title="conjunction + Hiphil imperative 2ms + pronominal suffix 3ms">וְהַעֲלֵ֤הוּ</span> <span class="w" data-full="שָׁם֙" data-plain="שָׁם" title="adverb">שָׁם֙</span> <span class="w" data-full="לְעֹלָ֔ה" data-plain="לְעֹלָה" title="preposition + noun fs abs">לְעֹלָ֔ה</span> <span class="w" data-full="עַ֚ל" data-plain="עַל" title="preposition">עַ֚ל</span> <span class="w" data-full="אַחַ֣ד" data-plain="אַחַד" title="cardinal number fs cstr">אַחַ֣ד</span> <span class="w" data-full="הֶֽהָרִ֔ים" data-plain="הֶהָרִים" title="definite article + noun mp abs">הֶֽהָרִ֔ים</span> <span class="w" data-full="אֲשֶׁ֖ר" data-plain="אֲשֶׁר" title="relative particle">אֲשֶׁ֖ר</span> <span class="w" data-full="אֹמַ֥ר" data-plain="אֹמַר" title="Qal yiqtol (imperfect) 1cs">אֹמַ֥ר</span> <span class="w" data-full="אֵלֶֽיךָ׃" data-plain="אֵלֶיךָ׃" title="preposition + pronominal suffix 2ms">אֵלֶֽיךָ׃</span></p>
+<table class="parse"><thead><tr><th>Word</th><th>Parsing</th><th>Gloss</th></tr></thead><tbody>
+<tr><td class="h" data-full="וַיֹּ֡אמֶר" data-plain="וַיֹּאמֶר">וַיֹּ֡אמֶר</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he said</td></tr>
+<tr><td class="h" data-full="קַח־" data-plain="קַח־">קַח־</td><td>Qal imperative 2ms</td><td>take</td></tr>
+<tr><td class="h" data-full="נָ֠א" data-plain="נָא">נָ֠א</td><td>interjection</td><td>please</td></tr>
+<tr><td class="h" data-full="אֶת־" data-plain="אֶת־">אֶת־</td><td>object marker</td><td>&lt;obj.&gt;</td></tr>
+<tr><td class="h" data-full="בִּנְךָ֨" data-plain="בִּנְךָ">בִּנְךָ֨</td><td>noun ms cstr + pronominal suffix 2ms</td><td>son your</td></tr>
+<tr><td class="h" data-full="אֶת־" data-plain="אֶת־">אֶת־</td><td>object marker</td><td>&lt;obj.&gt;</td></tr>
+<tr><td class="h" data-full="יְחִֽידְךָ֤" data-plain="יְחִידְךָ">יְחִֽידְךָ֤</td><td>adjective ms cstr + pronominal suffix 2ms</td><td>only [son] your</td></tr>
+<tr><td class="h" data-full="אֲשֶׁר־" data-plain="אֲשֶׁר־">אֲשֶׁר־</td><td>relative particle</td><td>whom</td></tr>
+<tr><td class="h" data-full="אָהַ֙בְתָּ֙" data-plain="אָהַבְתָּ">אָהַ֙בְתָּ֙</td><td>Qal qatal (perfect) 2ms</td><td>you love</td></tr>
+<tr><td class="h" data-full="אֶת־" data-plain="אֶת־">אֶת־</td><td>object marker</td><td>&lt;obj.&gt;</td></tr>
+<tr><td class="h" data-full="יִצְחָ֔ק" data-plain="יִצְחָק">יִצְחָ֔ק</td><td>proper noun</td><td>Isaac</td></tr>
+<tr><td class="h" data-full="וְלֶךְ־" data-plain="וְלֶךְ־">וְלֶךְ־</td><td>conjunction + Qal imperative 2ms</td><td>and go</td></tr>
+<tr><td class="h" data-full="לְךָ֔" data-plain="לְךָ">לְךָ֔</td><td>preposition + pronominal suffix 2ms</td><td>for &lt;the&gt; yourself</td></tr>
+<tr><td class="h" data-full="אֶל־" data-plain="אֶל־">אֶל־</td><td>preposition</td><td>to</td></tr>
+<tr><td class="h" data-full="אֶ֖רֶץ" data-plain="אֶרֶץ">אֶ֖רֶץ</td><td>noun fs cstr</td><td>[the] land of</td></tr>
+<tr><td class="h" data-full="הַמֹּרִיָּ֑ה" data-plain="הַמֹּרִיָּה">הַמֹּרִיָּ֑ה</td><td>definite article + proper noun</td><td>&lt;the&gt; Moriah</td></tr>
+<tr><td class="h" data-full="וְהַעֲלֵ֤הוּ" data-plain="וְהַעֲלֵהוּ">וְהַעֲלֵ֤הוּ</td><td>conjunction + Hiphil imperative 2ms + pronominal suffix 3ms</td><td>and offer up him</td></tr>
+<tr><td class="h" data-full="שָׁם֙" data-plain="שָׁם">שָׁם֙</td><td>adverb</td><td>there</td></tr>
+<tr><td class="h" data-full="לְעֹלָ֔ה" data-plain="לְעֹלָה">לְעֹלָ֔ה</td><td>preposition + noun fs abs</td><td>to a burnt offering</td></tr>
+<tr><td class="h" data-full="עַ֚ל" data-plain="עַל">עַ֚ל</td><td>preposition</td><td>on</td></tr>
+<tr><td class="h" data-full="אַחַ֣ד" data-plain="אַחַד">אַחַ֣ד</td><td>cardinal number fs cstr</td><td>one of</td></tr>
+<tr><td class="h" data-full="הֶֽהָרִ֔ים" data-plain="הֶהָרִים">הֶֽהָרִ֔ים</td><td>definite article + noun mp abs</td><td>the mountains</td></tr>
+<tr><td class="h" data-full="אֲשֶׁ֖ר" data-plain="אֲשֶׁר">אֲשֶׁ֖ר</td><td>relative particle</td><td>which</td></tr>
+<tr><td class="h" data-full="אֹמַ֥ר" data-plain="אֹמַר">אֹמַ֥ר</td><td>Qal yiqtol (imperfect) 1cs</td><td>I will tell</td></tr>
+<tr><td class="h" data-full="אֵלֶֽיךָ׃" data-plain="אֵלֶיךָ׃">אֵלֶֽיךָ׃</td><td>preposition + pronominal suffix 2ms</td><td>to you</td></tr>
+</tbody></table>
+<textarea class="tr" aria-label="Translation of verse 2" placeholder="Your translation of verse 2"></textarea>
+</section>
+<section class="verse">
+<div class="vnum">Genesis 22:3</div>
+<p class="heb"><span class="w" data-full="וַיַּשְׁכֵּ֨ם" data-plain="וַיַּשְׁכֵּם" title="conjunction + Hiphil wayyiqtol 3ms">וַיַּשְׁכֵּ֨ם</span> <span class="w" data-full="אַבְרָהָ֜ם" data-plain="אַבְרָהָם" title="proper noun">אַבְרָהָ֜ם</span> <span class="w" data-full="בַּבֹּ֗קֶר" data-plain="בַּבֹּקֶר" title="preposition + article + noun ms abs">בַּבֹּ֗קֶר</span> <span class="w" data-full="וַֽיַּחֲבֹשׁ֙" data-plain="וַיַּחֲבֹשׁ" title="conjunction + Qal wayyiqtol 3ms">וַֽיַּחֲבֹשׁ֙</span> <span class="w" data-full="אֶת־" data-plain="אֶת־" title="object marker">אֶת־</span><span class="w" data-full="חֲמֹר֔וֹ" data-plain="חֲמֹרוֹ" title="noun cs cstr + pronominal suffix 3ms">חֲמֹר֔וֹ</span> <span class="w" data-full="וַיִּקַּ֞ח" data-plain="וַיִּקַּח" title="conjunction + Qal wayyiqtol 3ms">וַיִּקַּ֞ח</span> <span class="w" data-full="אֶת־" data-plain="אֶת־" title="object marker">אֶת־</span><span class="w" data-full="שְׁנֵ֤י" data-plain="שְׁנֵי" title="cardinal number cdu cstr">שְׁנֵ֤י</span> <span class="w" data-full="נְעָרָיו֙" data-plain="נְעָרָיו" title="noun mp cstr + pronominal suffix 3ms">נְעָרָיו֙</span> <span class="w" data-full="אִתּ֔וֹ" data-plain="אִתּוֹ" title="preposition + pronominal suffix 3ms">אִתּ֔וֹ</span> <span class="w" data-full="וְאֵ֖ת" data-plain="וְאֵת" title="conjunction + object marker">וְאֵ֖ת</span> <span class="w" data-full="יִצְחָ֣ק" data-plain="יִצְחָק" title="proper noun">יִצְחָ֣ק</span> <span class="w" data-full="בְּנ֑וֹ" data-plain="בְּנוֹ" title="noun ms cstr + pronominal suffix 3ms">בְּנ֑וֹ</span> <span class="w" data-full="וַיְבַקַּע֙" data-plain="וַיְבַקַּע" title="conjunction + Piel wayyiqtol 3ms">וַיְבַקַּע֙</span> <span class="w" data-full="עֲצֵ֣י" data-plain="עֲצֵי" title="noun mp cstr">עֲצֵ֣י</span> <span class="w" data-full="עֹלָ֔ה" data-plain="עֹלָה" title="noun fs abs">עֹלָ֔ה</span> <span class="w" data-full="וַיָּ֣קָם" data-plain="וַיָּקָם" title="conjunction + Qal wayyiqtol 3ms">וַיָּ֣קָם</span> <span class="w" data-full="וַיֵּ֔לֶךְ" data-plain="וַיֵּלֶךְ" title="conjunction + Qal wayyiqtol 3ms">וַיֵּ֔לֶךְ</span> <span class="w" data-full="אֶל־" data-plain="אֶל־" title="preposition">אֶל־</span><span class="w" data-full="הַמָּק֖וֹם" data-plain="הַמָּקוֹם" title="definite article + noun ms abs">הַמָּק֖וֹם</span> <span class="w" data-full="אֲשֶׁר־" data-plain="אֲשֶׁר־" title="relative particle">אֲשֶׁר־</span><span class="w" data-full="אָֽמַר־" data-plain="אָמַר־" title="Qal qatal (perfect) 3ms">אָֽמַר־</span><span class="w" data-full="ל֥וֹ" data-plain="לוֹ" title="preposition + pronominal suffix 3ms">ל֥וֹ</span> <span class="w" data-full="הָאֱלֹהִֽים׃" data-plain="הָאֱלֹהִים׃" title="definite article + noun mp abs">הָאֱלֹהִֽים׃</span></p>
+<table class="parse"><thead><tr><th>Word</th><th>Parsing</th><th>Gloss</th></tr></thead><tbody>
+<tr><td class="h" data-full="וַיַּשְׁכֵּ֨ם" data-plain="וַיַּשְׁכֵּם">וַיַּשְׁכֵּ֨ם</td><td>conjunction + Hiphil wayyiqtol 3ms</td><td>and he rose early</td></tr>
+<tr><td class="h" data-full="אַבְרָהָ֜ם" data-plain="אַבְרָהָם">אַבְרָהָ֜ם</td><td>proper noun</td><td>Abraham</td></tr>
+<tr><td class="h" data-full="בַּבֹּ֗קֶר" data-plain="בַּבֹּקֶר">בַּבֹּ֗קֶר</td><td>preposition + article + noun ms abs</td><td>in the morning</td></tr>
+<tr><td class="h" data-full="וַֽיַּחֲבֹשׁ֙" data-plain="וַיַּחֲבֹשׁ">וַֽיַּחֲבֹשׁ֙</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he saddled</td></tr>
+<tr><td class="h" data-full="אֶת־" data-plain="אֶת־">אֶת־</td><td>object marker</td><td>&lt;obj.&gt;</td></tr>
+<tr><td class="h" data-full="חֲמֹר֔וֹ" data-plain="חֲמֹרוֹ">חֲמֹר֔וֹ</td><td>noun cs cstr + pronominal suffix 3ms</td><td>donkey his</td></tr>
+<tr><td class="h" data-full="וַיִּקַּ֞ח" data-plain="וַיִּקַּח">וַיִּקַּ֞ח</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he took</td></tr>
+<tr><td class="h" data-full="אֶת־" data-plain="אֶת־">אֶת־</td><td>object marker</td><td>&lt;obj.&gt;</td></tr>
+<tr><td class="h" data-full="שְׁנֵ֤י" data-plain="שְׁנֵי">שְׁנֵ֤י</td><td>cardinal number cdu cstr</td><td>two of</td></tr>
+<tr><td class="h" data-full="נְעָרָיו֙" data-plain="נְעָרָיו">נְעָרָיו֙</td><td>noun mp cstr + pronominal suffix 3ms</td><td>servants his</td></tr>
+<tr><td class="h" data-full="אִתּ֔וֹ" data-plain="אִתּוֹ">אִתּ֔וֹ</td><td>preposition + pronominal suffix 3ms</td><td>with him</td></tr>
+<tr><td class="h" data-full="וְאֵ֖ת" data-plain="וְאֵת">וְאֵ֖ת</td><td>conjunction + object marker</td><td>and &lt;obj.&gt;</td></tr>
+<tr><td class="h" data-full="יִצְחָ֣ק" data-plain="יִצְחָק">יִצְחָ֣ק</td><td>proper noun</td><td>Isaac</td></tr>
+<tr><td class="h" data-full="בְּנ֑וֹ" data-plain="בְּנוֹ">בְּנ֑וֹ</td><td>noun ms cstr + pronominal suffix 3ms</td><td>son his</td></tr>
+<tr><td class="h" data-full="וַיְבַקַּע֙" data-plain="וַיְבַקַּע">וַיְבַקַּע֙</td><td>conjunction + Piel wayyiqtol 3ms</td><td>and he cut</td></tr>
+<tr><td class="h" data-full="עֲצֵ֣י" data-plain="עֲצֵי">עֲצֵ֣י</td><td>noun mp cstr</td><td>wood&lt;s&gt; of</td></tr>
+<tr><td class="h" data-full="עֹלָ֔ה" data-plain="עֹלָה">עֹלָ֔ה</td><td>noun fs abs</td><td>burnt offering</td></tr>
+<tr><td class="h" data-full="וַיָּ֣קָם" data-plain="וַיָּקָם">וַיָּ֣קָם</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he arose</td></tr>
+<tr><td class="h" data-full="וַיֵּ֔לֶךְ" data-plain="וַיֵּלֶךְ">וַיֵּ֔לֶךְ</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he went</td></tr>
+<tr><td class="h" data-full="אֶל־" data-plain="אֶל־">אֶל־</td><td>preposition</td><td>to</td></tr>
+<tr><td class="h" data-full="הַמָּק֖וֹם" data-plain="הַמָּקוֹם">הַמָּק֖וֹם</td><td>definite article + noun ms abs</td><td>the place</td></tr>
+<tr><td class="h" data-full="אֲשֶׁר־" data-plain="אֲשֶׁר־">אֲשֶׁר־</td><td>relative particle</td><td>which</td></tr>
+<tr><td class="h" data-full="אָֽמַר־" data-plain="אָמַר־">אָֽמַר־</td><td>Qal qatal (perfect) 3ms</td><td>he had said</td></tr>
+<tr><td class="h" data-full="ל֥וֹ" data-plain="לוֹ">ל֥וֹ</td><td>preposition + pronominal suffix 3ms</td><td>to &lt;the&gt; him</td></tr>
+<tr><td class="h" data-full="הָאֱלֹהִֽים׃" data-plain="הָאֱלֹהִים׃">הָאֱלֹהִֽים׃</td><td>definite article + noun mp abs</td><td>&lt;the&gt; God</td></tr>
+</tbody></table>
+<textarea class="tr" aria-label="Translation of verse 3" placeholder="Your translation of verse 3"></textarea>
+</section>
+<section class="verse">
+<div class="vnum">Genesis 22:4</div>
+<p class="heb"><span class="w" data-full="בַּיּ֣וֹם" data-plain="בַּיּוֹם" title="preposition + article + noun ms abs">בַּיּ֣וֹם</span> <span class="w" data-full="הַשְּׁלִישִׁ֗י" data-plain="הַשְּׁלִישִׁי" title="definite article + ordinal number ms abs">הַשְּׁלִישִׁ֗י</span> <span class="w" data-full="וַיִּשָּׂ֨א" data-plain="וַיִּשָּׂא" title="conjunction + Qal wayyiqtol 3ms">וַיִּשָּׂ֨א</span> <span class="w" data-full="אַבְרָהָ֧ם" data-plain="אַבְרָהָם" title="proper noun">אַבְרָהָ֧ם</span> <span class="w" data-full="אֶת־" data-plain="אֶת־" title="object marker">אֶת־</span><span class="w" data-full="עֵינָ֛יו" data-plain="עֵינָיו" title="noun fdu cstr + pronominal suffix 3ms">עֵינָ֛יו</span> <span class="w" data-full="וַיַּ֥רְא" data-plain="וַיַּרְא" title="conjunction + Qal wayyiqtol 3ms">וַיַּ֥רְא</span> <span class="w" data-full="אֶת־" data-plain="אֶת־" title="object marker">אֶת־</span><span class="w" data-full="הַמָּק֖וֹם" data-plain="הַמָּקוֹם" title="definite article + noun ms abs">הַמָּק֖וֹם</span> <span class="w" data-full="מֵרָחֹֽק׃" data-plain="מֵרָחֹק׃" title="preposition + adjective ms abs">מֵרָחֹֽק׃</span></p>
+<table class="parse"><thead><tr><th>Word</th><th>Parsing</th><th>Gloss</th></tr></thead><tbody>
+<tr><td class="h" data-full="בַּיּ֣וֹם" data-plain="בַּיּוֹם">בַּיּ֣וֹם</td><td>preposition + article + noun ms abs</td><td>on the day</td></tr>
+<tr><td class="h" data-full="הַשְּׁלִישִׁ֗י" data-plain="הַשְּׁלִישִׁי">הַשְּׁלִישִׁ֗י</td><td>definite article + ordinal number ms abs</td><td>&lt;the&gt; third</td></tr>
+<tr><td class="h" data-full="וַיִּשָּׂ֨א" data-plain="וַיִּשָּׂא">וַיִּשָּׂ֨א</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he lifted up</td></tr>
+<tr><td class="h" data-full="אַבְרָהָ֧ם" data-plain="אַבְרָהָם">אַבְרָהָ֧ם</td><td>proper noun</td><td>Abraham</td></tr>
+<tr><td class="h" data-full="אֶת־" data-plain="אֶת־">אֶת־</td><td>object marker</td><td>&lt;obj.&gt;</td></tr>
+<tr><td class="h" data-full="עֵינָ֛יו" data-plain="עֵינָיו">עֵינָ֛יו</td><td>noun fdu cstr + pronominal suffix 3ms</td><td>eyes his</td></tr>
+<tr><td class="h" data-full="וַיַּ֥רְא" data-plain="וַיַּרְא">וַיַּ֥רְא</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he saw</td></tr>
+<tr><td class="h" data-full="אֶת־" data-plain="אֶת־">אֶת־</td><td>object marker</td><td>&lt;obj.&gt;</td></tr>
+<tr><td class="h" data-full="הַמָּק֖וֹם" data-plain="הַמָּקוֹם">הַמָּק֖וֹם</td><td>definite article + noun ms abs</td><td>the place</td></tr>
+<tr><td class="h" data-full="מֵרָחֹֽק׃" data-plain="מֵרָחֹק׃">מֵרָחֹֽק׃</td><td>preposition + adjective ms abs</td><td>from a distance</td></tr>
+</tbody></table>
+<textarea class="tr" aria-label="Translation of verse 4" placeholder="Your translation of verse 4"></textarea>
+</section>
+<section class="verse">
+<div class="vnum">Genesis 22:5</div>
+<p class="heb"><span class="w" data-full="וַיֹּ֨אמֶר" data-plain="וַיֹּאמֶר" title="conjunction + Qal wayyiqtol 3ms">וַיֹּ֨אמֶר</span> <span class="w" data-full="אַבְרָהָ֜ם" data-plain="אַבְרָהָם" title="proper noun">אַבְרָהָ֜ם</span> <span class="w" data-full="אֶל־" data-plain="אֶל־" title="preposition">אֶל־</span><span class="w" data-full="נְעָרָ֗יו" data-plain="נְעָרָיו" title="noun mp cstr + pronominal suffix 3ms">נְעָרָ֗יו</span> <span class="w" data-full="שְׁבוּ־" data-plain="שְׁבוּ־" title="Qal imperative 2mp">שְׁבוּ־</span><span class="w" data-full="לָכֶ֥ם" data-plain="לָכֶם" title="preposition + pronominal suffix 2mp">לָכֶ֥ם</span> <span class="w" data-full="פֹּה֙" data-plain="פֹּה" title="adverb">פֹּה֙</span> <span class="w" data-full="עִֽם־" data-plain="עִם־" title="preposition">עִֽם־</span><span class="w" data-full="הַחֲמ֔וֹר" data-plain="הַחֲמוֹר" title="definite article + noun cs abs">הַחֲמ֔וֹר</span> <span class="w" data-full="וַאֲנִ֣י" data-plain="וַאֲנִי" title="conjunction + personal pronoun 1cs">וַאֲנִ֣י</span> <span class="w" data-full="וְהַנַּ֔עַר" data-plain="וְהַנַּעַר" title="conjunction + definite article + noun ms abs">וְהַנַּ֔עַר</span> <span class="w" data-full="נֵלְכָ֖ה" data-plain="נֵלְכָה" title="Qal infinitive construct 1cp">נֵלְכָ֖ה</span> <span class="w" data-full="עַד־" data-plain="עַד־" title="preposition">עַד־</span><span class="w" data-full="כֹּ֑ה" data-plain="כֹּה" title="adverb">כֹּ֑ה</span> <span class="w" data-full="וְנִֽשְׁתַּחֲוֶ֖ה" data-plain="וְנִשְׁתַּחֲוֶה" title="conjunction + Hishtaphel u 1cp">וְנִֽשְׁתַּחֲוֶ֖ה</span> <span class="w" data-full="וְנָשׁ֥וּבָה" data-plain="וְנָשׁוּבָה" title="conjunction + Qal infinitive construct 1cp">וְנָשׁ֥וּבָה</span> <span class="w" data-full="אֲלֵיכֶֽם׃" data-plain="אֲלֵיכֶם׃" title="preposition + pronominal suffix 2mp">אֲלֵיכֶֽם׃</span></p>
+<table class="parse"><thead><tr><th>Word</th><th>Parsing</th><th>Gloss</th></tr></thead><tbody>
+<tr><td class="h" data-full="וַיֹּ֨אמֶר" data-plain="וַיֹּאמֶר">וַיֹּ֨אמֶר</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he said</td></tr>
+<tr><td class="h" data-full="אַבְרָהָ֜ם" data-plain="אַבְרָהָם">אַבְרָהָ֜ם</td><td>proper noun</td><td>Abraham</td></tr>
+<tr><td class="h" data-full="אֶל־" data-plain="אֶל־">אֶל־</td><td>preposition</td><td>to</td></tr>
+<tr><td class="h" data-full="נְעָרָ֗יו" data-plain="נְעָרָיו">נְעָרָ֗יו</td><td>noun mp cstr + pronominal suffix 3ms</td><td>servants his</td></tr>
+<tr><td class="h" data-full="שְׁבוּ־" data-plain="שְׁבוּ־">שְׁבוּ־</td><td>Qal imperative 2mp</td><td>remain</td></tr>
+<tr><td class="h" data-full="לָכֶ֥ם" data-plain="לָכֶם">לָכֶ֥ם</td><td>preposition + pronominal suffix 2mp</td><td>for &lt;the&gt; yourselves</td></tr>
+<tr><td class="h" data-full="פֹּה֙" data-plain="פֹּה">פֹּה֙</td><td>adverb</td><td>here</td></tr>
+<tr><td class="h" data-full="עִֽם־" data-plain="עִם־">עִֽם־</td><td>preposition</td><td>with</td></tr>
+<tr><td class="h" data-full="הַחֲמ֔וֹר" data-plain="הַחֲמוֹר">הַחֲמ֔וֹר</td><td>definite article + noun cs abs</td><td>the donkey</td></tr>
+<tr><td class="h" data-full="וַאֲנִ֣י" data-plain="וַאֲנִי">וַאֲנִ֣י</td><td>conjunction + personal pronoun 1cs</td><td>and I</td></tr>
+<tr><td class="h" data-full="וְהַנַּ֔עַר" data-plain="וְהַנַּעַר">וְהַנַּ֔עַר</td><td>conjunction + definite article + noun ms abs</td><td>and the lad</td></tr>
+<tr><td class="h" data-full="נֵלְכָ֖ה" data-plain="נֵלְכָה">נֵלְכָ֖ה</td><td>Qal infinitive construct 1cp</td><td>we will go</td></tr>
+<tr><td class="h" data-full="עַד־" data-plain="עַד־">עַד־</td><td>preposition</td><td>to</td></tr>
+<tr><td class="h" data-full="כֹּ֑ה" data-plain="כֹּה">כֹּ֑ה</td><td>adverb</td><td>there</td></tr>
+<tr><td class="h" data-full="וְנִֽשְׁתַּחֲוֶ֖ה" data-plain="וְנִשְׁתַּחֲוֶה">וְנִֽשְׁתַּחֲוֶ֖ה</td><td>conjunction + Hishtaphel u 1cp</td><td>so we may bow down</td></tr>
+<tr><td class="h" data-full="וְנָשׁ֥וּבָה" data-plain="וְנָשׁוּבָה">וְנָשׁ֥וּבָה</td><td>conjunction + Qal infinitive construct 1cp</td><td>and we will return</td></tr>
+<tr><td class="h" data-full="אֲלֵיכֶֽם׃" data-plain="אֲלֵיכֶם׃">אֲלֵיכֶֽם׃</td><td>preposition + pronominal suffix 2mp</td><td>to you</td></tr>
+</tbody></table>
+<textarea class="tr" aria-label="Translation of verse 5" placeholder="Your translation of verse 5"></textarea>
+</section>
+<section class="verse">
+<div class="vnum">Genesis 22:6</div>
+<p class="heb"><span class="w" data-full="וַיִּקַּ֨ח" data-plain="וַיִּקַּח" title="conjunction + Qal wayyiqtol 3ms">וַיִּקַּ֨ח</span> <span class="w" data-full="אַבְרָהָ֜ם" data-plain="אַבְרָהָם" title="proper noun">אַבְרָהָ֜ם</span> <span class="w" data-full="אֶת־" data-plain="אֶת־" title="object marker">אֶת־</span><span class="w" data-full="עֲצֵ֣י" data-plain="עֲצֵי" title="noun mp cstr">עֲצֵ֣י</span> <span class="w" data-full="הָעֹלָ֗ה" data-plain="הָעֹלָה" title="definite article + noun fs abs">הָעֹלָ֗ה</span> <span class="w" data-full="וַיָּ֙שֶׂם֙" data-plain="וַיָּשֶׂם" title="conjunction + Qal wayyiqtol 3ms">וַיָּ֙שֶׂם֙</span> <span class="w" data-full="עַל־" data-plain="עַל־" title="preposition">עַל־</span><span class="w" data-full="יִצְחָ֣ק" data-plain="יִצְחָק" title="proper noun">יִצְחָ֣ק</span> <span class="w" data-full="בְּנ֔וֹ" data-plain="בְּנוֹ" title="noun ms cstr + pronominal suffix 3ms">בְּנ֔וֹ</span> <span class="w" data-full="וַיִּקַּ֣ח" data-plain="וַיִּקַּח" title="conjunction + Qal wayyiqtol 3ms">וַיִּקַּ֣ח</span> <span class="w" data-full="בְּיָד֔וֹ" data-plain="בְּיָדוֹ" title="preposition + noun cs cstr + pronominal suffix 3ms">בְּיָד֔וֹ</span> <span class="w" data-full="אֶת־" data-plain="אֶת־" title="object marker">אֶת־</span><span class="w" data-full="הָאֵ֖שׁ" data-plain="הָאֵשׁ" title="definite article + noun cs abs">הָאֵ֖שׁ</span> <span class="w" data-full="וְאֶת־" data-plain="וְאֶת־" title="conjunction + object marker">וְאֶת־</span><span class="w" data-full="הַֽמַּאֲכֶ֑לֶת" data-plain="הַמַּאֲכֶלֶת" title="definite article + noun fs abs">הַֽמַּאֲכֶ֑לֶת</span> <span class="w" data-full="וַיֵּלְכ֥וּ" data-plain="וַיֵּלְכוּ" title="conjunction + Qal wayyiqtol 3mp">וַיֵּלְכ֥וּ</span> <span class="w" data-full="שְׁנֵיהֶ֖ם" data-plain="שְׁנֵיהֶם" title="cardinal number cdu cstr + pronominal suffix 3mp">שְׁנֵיהֶ֖ם</span> <span class="w" data-full="יַחְדָּֽו׃" data-plain="יַחְדָּו׃" title="adverb">יַחְדָּֽו׃</span></p>
+<table class="parse"><thead><tr><th>Word</th><th>Parsing</th><th>Gloss</th></tr></thead><tbody>
+<tr><td class="h" data-full="וַיִּקַּ֨ח" data-plain="וַיִּקַּח">וַיִּקַּ֨ח</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he took</td></tr>
+<tr><td class="h" data-full="אַבְרָהָ֜ם" data-plain="אַבְרָהָם">אַבְרָהָ֜ם</td><td>proper noun</td><td>Abraham</td></tr>
+<tr><td class="h" data-full="אֶת־" data-plain="אֶת־">אֶת־</td><td>object marker</td><td>&lt;obj.&gt;</td></tr>
+<tr><td class="h" data-full="עֲצֵ֣י" data-plain="עֲצֵי">עֲצֵ֣י</td><td>noun mp cstr</td><td>[the] wood&lt;s&gt; of</td></tr>
+<tr><td class="h" data-full="הָעֹלָ֗ה" data-plain="הָעֹלָה">הָעֹלָ֗ה</td><td>definite article + noun fs abs</td><td>the burnt offering</td></tr>
+<tr><td class="h" data-full="וַיָּ֙שֶׂם֙" data-plain="וַיָּשֶׂם">וַיָּ֙שֶׂם֙</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he put [it]</td></tr>
+<tr><td class="h" data-full="עַל־" data-plain="עַל־">עַל־</td><td>preposition</td><td>on</td></tr>
+<tr><td class="h" data-full="יִצְחָ֣ק" data-plain="יִצְחָק">יִצְחָ֣ק</td><td>proper noun</td><td>Isaac</td></tr>
+<tr><td class="h" data-full="בְּנ֔וֹ" data-plain="בְּנוֹ">בְּנ֔וֹ</td><td>noun ms cstr + pronominal suffix 3ms</td><td>son his</td></tr>
+<tr><td class="h" data-full="וַיִּקַּ֣ח" data-plain="וַיִּקַּח">וַיִּקַּ֣ח</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he took</td></tr>
+<tr><td class="h" data-full="בְּיָד֔וֹ" data-plain="בְּיָדוֹ">בְּיָד֔וֹ</td><td>preposition + noun cs cstr + pronominal suffix 3ms</td><td>in hand his</td></tr>
+<tr><td class="h" data-full="אֶת־" data-plain="אֶת־">אֶת־</td><td>object marker</td><td>&lt;obj.&gt;</td></tr>
+<tr><td class="h" data-full="הָאֵ֖שׁ" data-plain="הָאֵשׁ">הָאֵ֖שׁ</td><td>definite article + noun cs abs</td><td>the fire</td></tr>
+<tr><td class="h" data-full="וְאֶת־" data-plain="וְאֶת־">וְאֶת־</td><td>conjunction + object marker</td><td>and &lt;obj.&gt;</td></tr>
+<tr><td class="h" data-full="הַֽמַּאֲכֶ֑לֶת" data-plain="הַמַּאֲכֶלֶת">הַֽמַּאֲכֶ֑לֶת</td><td>definite article + noun fs abs</td><td>the knife</td></tr>
+<tr><td class="h" data-full="וַיֵּלְכ֥וּ" data-plain="וַיֵּלְכוּ">וַיֵּלְכ֥וּ</td><td>conjunction + Qal wayyiqtol 3mp</td><td>and they went</td></tr>
+<tr><td class="h" data-full="שְׁנֵיהֶ֖ם" data-plain="שְׁנֵיהֶם">שְׁנֵיהֶ֖ם</td><td>cardinal number cdu cstr + pronominal suffix 3mp</td><td>[the] two of them</td></tr>
+<tr><td class="h" data-full="יַחְדָּֽו׃" data-plain="יַחְדָּו׃">יַחְדָּֽו׃</td><td>adverb</td><td>together</td></tr>
+</tbody></table>
+<textarea class="tr" aria-label="Translation of verse 6" placeholder="Your translation of verse 6"></textarea>
+</section>
+<section class="verse">
+<div class="vnum">Genesis 22:7</div>
+<p class="heb"><span class="w" data-full="וַיֹּ֨אמֶר" data-plain="וַיֹּאמֶר" title="conjunction + Qal wayyiqtol 3ms">וַיֹּ֨אמֶר</span> <span class="w" data-full="יִצְחָ֜ק" data-plain="יִצְחָק" title="proper noun">יִצְחָ֜ק</span> <span class="w" data-full="אֶל־" data-plain="אֶל־" title="preposition">אֶל־</span><span class="w" data-full="אַבְרָהָ֤ם" data-plain="אַבְרָהָם" title="proper noun">אַבְרָהָ֤ם</span> <span class="w" data-full="אָבִיו֙" data-plain="אָבִיו" title="noun ms cstr + pronominal suffix 3ms">אָבִיו֙</span> <span class="w" data-full="וַיֹּ֣אמֶר" data-plain="וַיֹּאמֶר" title="conjunction + Qal wayyiqtol 3ms">וַיֹּ֣אמֶר</span> <span class="w" data-full="אָבִ֔י" data-plain="אָבִי" title="noun ms cstr + pronominal suffix 1cs">אָבִ֔י</span> <span class="w" data-full="וַיֹּ֖אמֶר" data-plain="וַיֹּאמֶר" title="conjunction + Qal wayyiqtol 3ms">וַיֹּ֖אמֶר</span> <span class="w" data-full="הִנֶּ֣נִּֽי" data-plain="הִנֶּנִּי" title="interjection + pronominal suffix 1cs">הִנֶּ֣נִּֽי</span> <span class="w" data-full="בְנִ֑י" data-plain="בְנִי" title="noun ms cstr + pronominal suffix 1cs">בְנִ֑י</span> <span class="w" data-full="וַיֹּ֗אמֶר" data-plain="וַיֹּאמֶר" title="conjunction + Qal wayyiqtol 3ms">וַיֹּ֗אמֶר</span> <span class="w" data-full="הִנֵּ֤ה" data-plain="הִנֵּה" title="interjection">הִנֵּ֤ה</span> <span class="w" data-full="הָאֵשׁ֙" data-plain="הָאֵשׁ" title="definite article + noun cs abs">הָאֵשׁ֙</span> <span class="w" data-full="וְהָ֣עֵצִ֔ים" data-plain="וְהָעֵצִים" title="conjunction + definite article + noun mp abs">וְהָ֣עֵצִ֔ים</span> <span class="w" data-full="וְאַיֵּ֥ה" data-plain="וְאַיֵּה" title="conjunction + interrogative particle">וְאַיֵּ֥ה</span> <span class="w" data-full="הַשֶּׂ֖ה" data-plain="הַשֶּׂה" title="definite article + noun cs abs">הַשֶּׂ֖ה</span> <span class="w" data-full="לְעֹלָֽה׃" data-plain="לְעֹלָה׃" title="preposition + noun fs abs">לְעֹלָֽה׃</span></p>
+<table class="parse"><thead><tr><th>Word</th><th>Parsing</th><th>Gloss</th></tr></thead><tbody>
+<tr><td class="h" data-full="וַיֹּ֨אמֶר" data-plain="וַיֹּאמֶר">וַיֹּ֨אמֶר</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he said</td></tr>
+<tr><td class="h" data-full="יִצְחָ֜ק" data-plain="יִצְחָק">יִצְחָ֜ק</td><td>proper noun</td><td>Isaac</td></tr>
+<tr><td class="h" data-full="אֶל־" data-plain="אֶל־">אֶל־</td><td>preposition</td><td>to</td></tr>
+<tr><td class="h" data-full="אַבְרָהָ֤ם" data-plain="אַבְרָהָם">אַבְרָהָ֤ם</td><td>proper noun</td><td>Abraham</td></tr>
+<tr><td class="h" data-full="אָבִיו֙" data-plain="אָבִיו">אָבִיו֙</td><td>noun ms cstr + pronominal suffix 3ms</td><td>father his</td></tr>
+<tr><td class="h" data-full="וַיֹּ֣אמֶר" data-plain="וַיֹּאמֶר">וַיֹּ֣אמֶר</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he said</td></tr>
+<tr><td class="h" data-full="אָבִ֔י" data-plain="אָבִי">אָבִ֔י</td><td>noun ms cstr + pronominal suffix 1cs</td><td>O father my</td></tr>
+<tr><td class="h" data-full="וַיֹּ֖אמֶר" data-plain="וַיֹּאמֶר">וַיֹּ֖אמֶר</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he said</td></tr>
+<tr><td class="h" data-full="הִנֶּ֣נִּֽי" data-plain="הִנֶּנִּי">הִנֶּ֣נִּֽי</td><td>interjection + pronominal suffix 1cs</td><td>here [am] I</td></tr>
+<tr><td class="h" data-full="בְנִ֑י" data-plain="בְנִי">בְנִ֑י</td><td>noun ms cstr + pronominal suffix 1cs</td><td>O son my</td></tr>
+<tr><td class="h" data-full="וַיֹּ֗אמֶר" data-plain="וַיֹּאמֶר">וַיֹּ֗אמֶר</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he said</td></tr>
+<tr><td class="h" data-full="הִנֵּ֤ה" data-plain="הִנֵּה">הִנֵּ֤ה</td><td>interjection</td><td>here!</td></tr>
+<tr><td class="h" data-full="הָאֵשׁ֙" data-plain="הָאֵשׁ">הָאֵשׁ֙</td><td>definite article + noun cs abs</td><td>the fire</td></tr>
+<tr><td class="h" data-full="וְהָ֣עֵצִ֔ים" data-plain="וְהָעֵצִים">וְהָ֣עֵצִ֔ים</td><td>conjunction + definite article + noun mp abs</td><td>and the wood&lt;s&gt;</td></tr>
+<tr><td class="h" data-full="וְאַיֵּ֥ה" data-plain="וְאַיֵּה">וְאַיֵּ֥ה</td><td>conjunction + interrogative particle</td><td>and where?</td></tr>
+<tr><td class="h" data-full="הַשֶּׂ֖ה" data-plain="הַשֶּׂה">הַשֶּׂ֖ה</td><td>definite article + noun cs abs</td><td>[is] the sheep</td></tr>
+<tr><td class="h" data-full="לְעֹלָֽה׃" data-plain="לְעֹלָה׃">לְעֹלָֽה׃</td><td>preposition + noun fs abs</td><td>for a burnt offering</td></tr>
+</tbody></table>
+<textarea class="tr" aria-label="Translation of verse 7" placeholder="Your translation of verse 7"></textarea>
+</section>
+<section class="verse">
+<div class="vnum">Genesis 22:8</div>
+<p class="heb"><span class="w" data-full="וַיֹּ֙אמֶר֙" data-plain="וַיֹּאמֶר" title="conjunction + Qal wayyiqtol 3ms">וַיֹּ֙אמֶר֙</span> <span class="w" data-full="אַבְרָהָ֔ם" data-plain="אַבְרָהָם" title="proper noun">אַבְרָהָ֔ם</span> <span class="w" data-full="אֱלֹהִ֞ים" data-plain="אֱלֹהִים" title="noun mp abs">אֱלֹהִ֞ים</span> <span class="w" data-full="יִרְאֶה־" data-plain="יִרְאֶה־" title="Qal yiqtol (imperfect) 3ms">יִרְאֶה־</span><span class="w" data-full="לּ֥וֹ" data-plain="לּוֹ" title="preposition + pronominal suffix 3ms">לּ֥וֹ</span> <span class="w" data-full="הַשֶּׂ֛ה" data-plain="הַשֶּׂה" title="definite article + noun cs abs">הַשֶּׂ֛ה</span> <span class="w" data-full="לְעֹלָ֖ה" data-plain="לְעֹלָה" title="preposition + noun fs abs">לְעֹלָ֖ה</span> <span class="w" data-full="בְּנִ֑י" data-plain="בְּנִי" title="noun ms cstr + pronominal suffix 1cs">בְּנִ֑י</span> <span class="w" data-full="וַיֵּלְכ֥וּ" data-plain="וַיֵּלְכוּ" title="conjunction + Qal wayyiqtol 3mp">וַיֵּלְכ֥וּ</span> <span class="w" data-full="שְׁנֵיהֶ֖ם" data-plain="שְׁנֵיהֶם" title="cardinal number cdu cstr + pronominal suffix 3mp">שְׁנֵיהֶ֖ם</span> <span class="w" data-full="יַחְדָּֽו׃" data-plain="יַחְדָּו׃" title="adverb">יַחְדָּֽו׃</span></p>
+<table class="parse"><thead><tr><th>Word</th><th>Parsing</th><th>Gloss</th></tr></thead><tbody>
+<tr><td class="h" data-full="וַיֹּ֙אמֶר֙" data-plain="וַיֹּאמֶר">וַיֹּ֙אמֶר֙</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he said</td></tr>
+<tr><td class="h" data-full="אַבְרָהָ֔ם" data-plain="אַבְרָהָם">אַבְרָהָ֔ם</td><td>proper noun</td><td>Abraham</td></tr>
+<tr><td class="h" data-full="אֱלֹהִ֞ים" data-plain="אֱלֹהִים">אֱלֹהִ֞ים</td><td>noun mp abs</td><td>God</td></tr>
+<tr><td class="h" data-full="יִרְאֶה־" data-plain="יִרְאֶה־">יִרְאֶה־</td><td>Qal yiqtol (imperfect) 3ms</td><td>he will see</td></tr>
+<tr><td class="h" data-full="לּ֥וֹ" data-plain="לּוֹ">לּ֥וֹ</td><td>preposition + pronominal suffix 3ms</td><td>for &lt;the&gt; himself</td></tr>
+<tr><td class="h" data-full="הַשֶּׂ֛ה" data-plain="הַשֶּׂה">הַשֶּׂ֛ה</td><td>definite article + noun cs abs</td><td>the sheep</td></tr>
+<tr><td class="h" data-full="לְעֹלָ֖ה" data-plain="לְעֹלָה">לְעֹלָ֖ה</td><td>preposition + noun fs abs</td><td>for a burnt offering</td></tr>
+<tr><td class="h" data-full="בְּנִ֑י" data-plain="בְּנִי">בְּנִ֑י</td><td>noun ms cstr + pronominal suffix 1cs</td><td>O son my</td></tr>
+<tr><td class="h" data-full="וַיֵּלְכ֥וּ" data-plain="וַיֵּלְכוּ">וַיֵּלְכ֥וּ</td><td>conjunction + Qal wayyiqtol 3mp</td><td>and they went</td></tr>
+<tr><td class="h" data-full="שְׁנֵיהֶ֖ם" data-plain="שְׁנֵיהֶם">שְׁנֵיהֶ֖ם</td><td>cardinal number cdu cstr + pronominal suffix 3mp</td><td>[the] two of them</td></tr>
+<tr><td class="h" data-full="יַחְדָּֽו׃" data-plain="יַחְדָּו׃">יַחְדָּֽו׃</td><td>adverb</td><td>together</td></tr>
+</tbody></table>
+<textarea class="tr" aria-label="Translation of verse 8" placeholder="Your translation of verse 8"></textarea>
+</section>
+<section class="verse">
+<div class="vnum">Genesis 22:9</div>
+<p class="heb"><span class="w" data-full="וַיָּבֹ֗אוּ" data-plain="וַיָּבֹאוּ" title="conjunction + Qal wayyiqtol 3mp">וַיָּבֹ֗אוּ</span> <span class="w" data-full="אֶֽל־" data-plain="אֶל־" title="preposition">אֶֽל־</span><span class="w" data-full="הַמָּקוֹם֮" data-plain="הַמָּקוֹם" title="definite article + noun ms abs">הַמָּקוֹם֮</span> <span class="w" data-full="אֲשֶׁ֣ר" data-plain="אֲשֶׁר" title="relative particle">אֲשֶׁ֣ר</span> <span class="w" data-full="אָֽמַר־" data-plain="אָמַר־" title="Qal qatal (perfect) 3ms">אָֽמַר־</span><span class="w" data-full="ל֣וֹ" data-plain="לוֹ" title="preposition + pronominal suffix 3ms">ל֣וֹ</span> <span class="w" data-full="הָאֱלֹהִים֒" data-plain="הָאֱלֹהִים" title="definite article + noun mp abs">הָאֱלֹהִים֒</span> <span class="w" data-full="וַיִּ֨בֶן" data-plain="וַיִּבֶן" title="conjunction + Qal wayyiqtol 3ms">וַיִּ֨בֶן</span> <span class="w" data-full="שָׁ֤ם" data-plain="שָׁם" title="adverb">שָׁ֤ם</span> <span class="w" data-full="אַבְרָהָם֙" data-plain="אַבְרָהָם" title="proper noun">אַבְרָהָם֙</span> <span class="w" data-full="אֶת־" data-plain="אֶת־" title="object marker">אֶת־</span><span class="w" data-full="הַמִּזְבֵּ֔חַ" data-plain="הַמִּזְבֵּחַ" title="definite article + noun ms abs">הַמִּזְבֵּ֔חַ</span> <span class="w" data-full="וַֽיַּעֲרֹ֖ךְ" data-plain="וַיַּעֲרֹךְ" title="conjunction + Qal wayyiqtol 3ms">וַֽיַּעֲרֹ֖ךְ</span> <span class="w" data-full="אֶת־" data-plain="אֶת־" title="object marker">אֶת־</span><span class="w" data-full="הָעֵצִ֑ים" data-plain="הָעֵצִים" title="definite article + noun mp abs">הָעֵצִ֑ים</span> <span class="w" data-full="וַֽיַּעֲקֹד֙" data-plain="וַיַּעֲקֹד" title="conjunction + Qal wayyiqtol 3ms">וַֽיַּעֲקֹד֙</span> <span class="w" data-full="אֶת־" data-plain="אֶת־" title="object marker">אֶת־</span><span class="w" data-full="יִצְחָ֣ק" data-plain="יִצְחָק" title="proper noun">יִצְחָ֣ק</span> <span class="w" data-full="בְּנ֔וֹ" data-plain="בְּנוֹ" title="noun ms cstr + pronominal suffix 3ms">בְּנ֔וֹ</span> <span class="w" data-full="וַיָּ֤שֶׂם" data-plain="וַיָּשֶׂם" title="conjunction + Qal wayyiqtol 3ms">וַיָּ֤שֶׂם</span> <span class="w" data-full="אֹתוֹ֙" data-plain="אֹתוֹ" title="object marker + pronominal suffix 3ms">אֹתוֹ֙</span> <span class="w" data-full="עַל־" data-plain="עַל־" title="preposition">עַל־</span><span class="w" data-full="הַמִּזְבֵּ֔חַ" data-plain="הַמִּזְבֵּחַ" title="definite article + noun ms abs">הַמִּזְבֵּ֔חַ</span> <span class="w" data-full="מִמַּ֖עַל" data-plain="מִמַּעַל" title="preposition + cardinal number cs abs">מִמַּ֖עַל</span> <span class="w" data-full="לָעֵצִֽים׃" data-plain="לָעֵצִים׃" title="preposition + article + noun mp abs">לָעֵצִֽים׃</span></p>
+<table class="parse"><thead><tr><th>Word</th><th>Parsing</th><th>Gloss</th></tr></thead><tbody>
+<tr><td class="h" data-full="וַיָּבֹ֗אוּ" data-plain="וַיָּבֹאוּ">וַיָּבֹ֗אוּ</td><td>conjunction + Qal wayyiqtol 3mp</td><td>and they came</td></tr>
+<tr><td class="h" data-full="אֶֽל־" data-plain="אֶל־">אֶֽל־</td><td>preposition</td><td>to</td></tr>
+<tr><td class="h" data-full="הַמָּקוֹם֮" data-plain="הַמָּקוֹם">הַמָּקוֹם֮</td><td>definite article + noun ms abs</td><td>the place</td></tr>
+<tr><td class="h" data-full="אֲשֶׁ֣ר" data-plain="אֲשֶׁר">אֲשֶׁ֣ר</td><td>relative particle</td><td>which</td></tr>
+<tr><td class="h" data-full="אָֽמַר־" data-plain="אָמַר־">אָֽמַר־</td><td>Qal qatal (perfect) 3ms</td><td>he had said</td></tr>
+<tr><td class="h" data-full="ל֣וֹ" data-plain="לוֹ">ל֣וֹ</td><td>preposition + pronominal suffix 3ms</td><td>to &lt;the&gt; him</td></tr>
+<tr><td class="h" data-full="הָאֱלֹהִים֒" data-plain="הָאֱלֹהִים">הָאֱלֹהִים֒</td><td>definite article + noun mp abs</td><td>&lt;the&gt; God</td></tr>
+<tr><td class="h" data-full="וַיִּ֨בֶן" data-plain="וַיִּבֶן">וַיִּ֨בֶן</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he built</td></tr>
+<tr><td class="h" data-full="שָׁ֤ם" data-plain="שָׁם">שָׁ֤ם</td><td>adverb</td><td>there</td></tr>
+<tr><td class="h" data-full="אַבְרָהָם֙" data-plain="אַבְרָהָם">אַבְרָהָם֙</td><td>proper noun</td><td>Abraham</td></tr>
+<tr><td class="h" data-full="אֶת־" data-plain="אֶת־">אֶת־</td><td>object marker</td><td>&lt;obj.&gt;</td></tr>
+<tr><td class="h" data-full="הַמִּזְבֵּ֔חַ" data-plain="הַמִּזְבֵּחַ">הַמִּזְבֵּ֔חַ</td><td>definite article + noun ms abs</td><td>the altar</td></tr>
+<tr><td class="h" data-full="וַֽיַּעֲרֹ֖ךְ" data-plain="וַיַּעֲרֹךְ">וַֽיַּעֲרֹ֖ךְ</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he arranged</td></tr>
+<tr><td class="h" data-full="אֶת־" data-plain="אֶת־">אֶת־</td><td>object marker</td><td>&lt;obj.&gt;</td></tr>
+<tr><td class="h" data-full="הָעֵצִ֑ים" data-plain="הָעֵצִים">הָעֵצִ֑ים</td><td>definite article + noun mp abs</td><td>the wood&lt;s&gt;</td></tr>
+<tr><td class="h" data-full="וַֽיַּעֲקֹד֙" data-plain="וַיַּעֲקֹד">וַֽיַּעֲקֹד֙</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he bound</td></tr>
+<tr><td class="h" data-full="אֶת־" data-plain="אֶת־">אֶת־</td><td>object marker</td><td>&lt;obj.&gt;</td></tr>
+<tr><td class="h" data-full="יִצְחָ֣ק" data-plain="יִצְחָק">יִצְחָ֣ק</td><td>proper noun</td><td>Isaac</td></tr>
+<tr><td class="h" data-full="בְּנ֔וֹ" data-plain="בְּנוֹ">בְּנ֔וֹ</td><td>noun ms cstr + pronominal suffix 3ms</td><td>son his</td></tr>
+<tr><td class="h" data-full="וַיָּ֤שֶׂם" data-plain="וַיָּשֶׂם">וַיָּ֤שֶׂם</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he put</td></tr>
+<tr><td class="h" data-full="אֹתוֹ֙" data-plain="אֹתוֹ">אֹתוֹ֙</td><td>object marker + pronominal suffix 3ms</td><td>&lt;obj.&gt; him</td></tr>
+<tr><td class="h" data-full="עַל־" data-plain="עַל־">עַל־</td><td>preposition</td><td>on</td></tr>
+<tr><td class="h" data-full="הַמִּזְבֵּ֔חַ" data-plain="הַמִּזְבֵּחַ">הַמִּזְבֵּ֔חַ</td><td>definite article + noun ms abs</td><td>the altar</td></tr>
+<tr><td class="h" data-full="מִמַּ֖עַל" data-plain="מִמַּעַל">מִמַּ֖עַל</td><td>preposition + cardinal number cs abs</td><td>from above</td></tr>
+<tr><td class="h" data-full="לָעֵצִֽים׃" data-plain="לָעֵצִים׃">לָעֵצִֽים׃</td><td>preposition + article + noun mp abs</td><td>&lt;to&gt; the wood&lt;s&gt;</td></tr>
+</tbody></table>
+<textarea class="tr" aria-label="Translation of verse 9" placeholder="Your translation of verse 9"></textarea>
+</section>
+<section class="verse">
+<div class="vnum">Genesis 22:10</div>
+<p class="heb"><span class="w" data-full="וַיִּשְׁלַ֤ח" data-plain="וַיִּשְׁלַח" title="conjunction + Qal wayyiqtol 3ms">וַיִּשְׁלַ֤ח</span> <span class="w" data-full="אַבְרָהָם֙" data-plain="אַבְרָהָם" title="proper noun">אַבְרָהָם֙</span> <span class="w" data-full="אֶת־" data-plain="אֶת־" title="object marker">אֶת־</span><span class="w" data-full="יָד֔וֹ" data-plain="יָדוֹ" title="noun cs cstr + pronominal suffix 3ms">יָד֔וֹ</span> <span class="w" data-full="וַיִּקַּ֖ח" data-plain="וַיִּקַּח" title="conjunction + Qal wayyiqtol 3ms">וַיִּקַּ֖ח</span> <span class="w" data-full="אֶת־" data-plain="אֶת־" title="object marker">אֶת־</span><span class="w" data-full="הַֽמַּאֲכֶ֑לֶת" data-plain="הַמַּאֲכֶלֶת" title="definite article + noun fs abs">הַֽמַּאֲכֶ֑לֶת</span> <span class="w" data-full="לִשְׁחֹ֖ט" data-plain="לִשְׁחֹט" title="preposition + Qal infinitive construct c">לִשְׁחֹ֖ט</span> <span class="w" data-full="אֶת־" data-plain="אֶת־" title="object marker">אֶת־</span><span class="w" data-full="בְּנֽוֹ׃" data-plain="בְּנוֹ׃" title="noun ms cstr + pronominal suffix 3ms">בְּנֽוֹ׃</span></p>
+<table class="parse"><thead><tr><th>Word</th><th>Parsing</th><th>Gloss</th></tr></thead><tbody>
+<tr><td class="h" data-full="וַיִּשְׁלַ֤ח" data-plain="וַיִּשְׁלַח">וַיִּשְׁלַ֤ח</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he stretched out</td></tr>
+<tr><td class="h" data-full="אַבְרָהָם֙" data-plain="אַבְרָהָם">אַבְרָהָם֙</td><td>proper noun</td><td>Abraham</td></tr>
+<tr><td class="h" data-full="אֶת־" data-plain="אֶת־">אֶת־</td><td>object marker</td><td>&lt;obj.&gt;</td></tr>
+<tr><td class="h" data-full="יָד֔וֹ" data-plain="יָדוֹ">יָד֔וֹ</td><td>noun cs cstr + pronominal suffix 3ms</td><td>hand his</td></tr>
+<tr><td class="h" data-full="וַיִּקַּ֖ח" data-plain="וַיִּקַּח">וַיִּקַּ֖ח</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he took</td></tr>
+<tr><td class="h" data-full="אֶת־" data-plain="אֶת־">אֶת־</td><td>object marker</td><td>&lt;obj.&gt;</td></tr>
+<tr><td class="h" data-full="הַֽמַּאֲכֶ֑לֶת" data-plain="הַמַּאֲכֶלֶת">הַֽמַּאֲכֶ֑לֶת</td><td>definite article + noun fs abs</td><td>the knife</td></tr>
+<tr><td class="h" data-full="לִשְׁחֹ֖ט" data-plain="לִשְׁחֹט">לִשְׁחֹ֖ט</td><td>preposition + Qal infinitive construct c</td><td>to slaughter</td></tr>
+<tr><td class="h" data-full="אֶת־" data-plain="אֶת־">אֶת־</td><td>object marker</td><td>&lt;obj.&gt;</td></tr>
+<tr><td class="h" data-full="בְּנֽוֹ׃" data-plain="בְּנוֹ׃">בְּנֽוֹ׃</td><td>noun ms cstr + pronominal suffix 3ms</td><td>son his</td></tr>
+</tbody></table>
+<textarea class="tr" aria-label="Translation of verse 10" placeholder="Your translation of verse 10"></textarea>
+</section>
+<section class="verse">
+<div class="vnum">Genesis 22:11</div>
+<p class="heb"><span class="w" data-full="וַיִּקְרָ֨א" data-plain="וַיִּקְרָא" title="conjunction + Qal wayyiqtol 3ms">וַיִּקְרָ֨א</span> <span class="w" data-full="אֵלָ֜יו" data-plain="אֵלָיו" title="preposition + pronominal suffix 3ms">אֵלָ֜יו</span> <span class="w" data-full="מַלְאַ֤ךְ" data-plain="מַלְאַךְ" title="noun ms cstr">מַלְאַ֤ךְ</span> <span class="w" data-full="יְהוָה֙" data-plain="יְהוָה" title="proper noun">יְהוָה֙</span> <span class="w" data-full="מִן־" data-plain="מִן־" title="preposition">מִן־</span><span class="w" data-full="הַשָּׁמַ֔יִם" data-plain="הַשָּׁמַיִם" title="definite article + noun mp abs">הַשָּׁמַ֔יִם</span> <span class="w" data-full="וַיֹּ֖אמֶר" data-plain="וַיֹּאמֶר" title="conjunction + Qal wayyiqtol 3ms">וַיֹּ֖אמֶר</span> <span class="w" data-full="אַבְרָהָ֣ם׀" data-plain="אַבְרָהָם׀" title="proper noun">אַבְרָהָ֣ם׀</span> <span class="w" data-full="אַבְרָהָ֑ם" data-plain="אַבְרָהָם" title="proper noun">אַבְרָהָ֑ם</span> <span class="w" data-full="וַיֹּ֖אמֶר" data-plain="וַיֹּאמֶר" title="conjunction + Qal wayyiqtol 3ms">וַיֹּ֖אמֶר</span> <span class="w" data-full="הִנֵּֽנִי׃" data-plain="הִנֵּנִי׃" title="interjection + pronominal suffix 1cs">הִנֵּֽנִי׃</span></p>
+<table class="parse"><thead><tr><th>Word</th><th>Parsing</th><th>Gloss</th></tr></thead><tbody>
+<tr><td class="h" data-full="וַיִּקְרָ֨א" data-plain="וַיִּקְרָא">וַיִּקְרָ֨א</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he called</td></tr>
+<tr><td class="h" data-full="אֵלָ֜יו" data-plain="אֵלָיו">אֵלָ֜יו</td><td>preposition + pronominal suffix 3ms</td><td>to him</td></tr>
+<tr><td class="h" data-full="מַלְאַ֤ךְ" data-plain="מַלְאַךְ">מַלְאַ֤ךְ</td><td>noun ms cstr</td><td>[the] angel of</td></tr>
+<tr><td class="h" data-full="יְהוָה֙" data-plain="יְהוָה">יְהוָה֙</td><td>proper noun</td><td>Yahweh</td></tr>
+<tr><td class="h" data-full="מִן־" data-plain="מִן־">מִן־</td><td>preposition</td><td>from</td></tr>
+<tr><td class="h" data-full="הַשָּׁמַ֔יִם" data-plain="הַשָּׁמַיִם">הַשָּׁמַ֔יִם</td><td>definite article + noun mp abs</td><td>the heavens</td></tr>
+<tr><td class="h" data-full="וַיֹּ֖אמֶר" data-plain="וַיֹּאמֶר">וַיֹּ֖אמֶר</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he said</td></tr>
+<tr><td class="h" data-full="אַבְרָהָ֣ם׀" data-plain="אַבְרָהָם׀">אַבְרָהָ֣ם׀</td><td>proper noun</td><td>O Abraham</td></tr>
+<tr><td class="h" data-full="אַבְרָהָ֑ם" data-plain="אַבְרָהָם">אַבְרָהָ֑ם</td><td>proper noun</td><td>Abraham</td></tr>
+<tr><td class="h" data-full="וַיֹּ֖אמֶר" data-plain="וַיֹּאמֶר">וַיֹּ֖אמֶר</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he said</td></tr>
+<tr><td class="h" data-full="הִנֵּֽנִי׃" data-plain="הִנֵּנִי׃">הִנֵּֽנִי׃</td><td>interjection + pronominal suffix 1cs</td><td>here [am] I</td></tr>
+</tbody></table>
+<textarea class="tr" aria-label="Translation of verse 11" placeholder="Your translation of verse 11"></textarea>
+</section>
+<section class="verse">
+<div class="vnum">Genesis 22:12</div>
+<p class="heb"><span class="w" data-full="וַיֹּ֗אמֶר" data-plain="וַיֹּאמֶר" title="conjunction + Qal wayyiqtol 3ms">וַיֹּ֗אמֶר</span> <span class="w" data-full="אַל־" data-plain="אַל־" title="negative particle">אַל־</span><span class="w" data-full="תִּשְׁלַ֤ח" data-plain="תִּשְׁלַח" title="Qal jussive 2ms">תִּשְׁלַ֤ח</span> <span class="w" data-full="יָֽדְךָ֙" data-plain="יָדְךָ" title="noun cs cstr + pronominal suffix 2ms">יָֽדְךָ֙</span> <span class="w" data-full="אֶל־" data-plain="אֶל־" title="preposition">אֶל־</span><span class="w" data-full="הַנַּ֔עַר" data-plain="הַנַּעַר" title="definite article + noun ms abs">הַנַּ֔עַר</span> <span class="w" data-full="וְאַל־" data-plain="וְאַל־" title="conjunction + negative particle">וְאַל־</span><span class="w" data-full="תַּ֥עַשׂ" data-plain="תַּעַשׂ" title="Qal jussive 2ms">תַּ֥עַשׂ</span> <span class="w" data-full="ל֖וֹ" data-plain="לוֹ" title="preposition + pronominal suffix 3ms">ל֖וֹ</span> <span class="w" data-full="מְא֑וּמָּה" data-plain="מְאוּמָּה" title="noun fs abs">מְא֑וּמָּה</span> <span class="w" data-full="כִּ֣י׀" data-plain="כִּי׀" title="conjunction">כִּ֣י׀</span> <span class="w" data-full="עַתָּ֣ה" data-plain="עַתָּה" title="adverb">עַתָּ֣ה</span> <span class="w" data-full="יָדַ֗עְתִּי" data-plain="יָדַעְתִּי" title="Qal qatal (perfect) 1cs">יָדַ֗עְתִּי</span> <span class="w" data-full="כִּֽי־" data-plain="כִּי־" title="conjunction">כִּֽי־</span><span class="w" data-full="יְרֵ֤א" data-plain="יְרֵא" title="adjective ms cstr">יְרֵ֤א</span> <span class="w" data-full="אֱלֹהִים֙" data-plain="אֱלֹהִים" title="noun mp abs">אֱלֹהִים֙</span> <span class="w" data-full="אַ֔תָּה" data-plain="אַתָּה" title="personal pronoun 2ms">אַ֔תָּה</span> <span class="w" data-full="וְלֹ֥א" data-plain="וְלֹא" title="conjunction + negative particle">וְלֹ֥א</span> <span class="w" data-full="חָשַׂ֛כְתָּ" data-plain="חָשַׂכְתָּ" title="Qal qatal (perfect) 2ms">חָשַׂ֛כְתָּ</span> <span class="w" data-full="אֶת־" data-plain="אֶת־" title="object marker">אֶת־</span><span class="w" data-full="בִּנְךָ֥" data-plain="בִּנְךָ" title="noun ms cstr + pronominal suffix 2ms">בִּנְךָ֥</span> <span class="w" data-full="אֶת־" data-plain="אֶת־" title="object marker">אֶת־</span><span class="w" data-full="יְחִידְךָ֖" data-plain="יְחִידְךָ" title="adjective ms cstr + pronominal suffix 2ms">יְחִידְךָ֖</span> <span class="w" data-full="מִמֶּֽנִּי׃" data-plain="מִמֶּנִּי׃" title="preposition + pronominal suffix 1cs">מִמֶּֽנִּי׃</span></p>
+<table class="parse"><thead><tr><th>Word</th><th>Parsing</th><th>Gloss</th></tr></thead><tbody>
+<tr><td class="h" data-full="וַיֹּ֗אמֶר" data-plain="וַיֹּאמֶר">וַיֹּ֗אמֶר</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he said</td></tr>
+<tr><td class="h" data-full="אַל־" data-plain="אַל־">אַל־</td><td>negative particle</td><td>may not</td></tr>
+<tr><td class="h" data-full="תִּשְׁלַ֤ח" data-plain="תִּשְׁלַח">תִּשְׁלַ֤ח</td><td>Qal jussive 2ms</td><td>you stretch out</td></tr>
+<tr><td class="h" data-full="יָֽדְךָ֙" data-plain="יָדְךָ">יָֽדְךָ֙</td><td>noun cs cstr + pronominal suffix 2ms</td><td>hand your</td></tr>
+<tr><td class="h" data-full="אֶל־" data-plain="אֶל־">אֶל־</td><td>preposition</td><td>against</td></tr>
+<tr><td class="h" data-full="הַנַּ֔עַר" data-plain="הַנַּעַר">הַנַּ֔עַר</td><td>definite article + noun ms abs</td><td>the lad</td></tr>
+<tr><td class="h" data-full="וְאַל־" data-plain="וְאַל־">וְאַל־</td><td>conjunction + negative particle</td><td>and may not</td></tr>
+<tr><td class="h" data-full="תַּ֥עַשׂ" data-plain="תַּעַשׂ">תַּ֥עַשׂ</td><td>Qal jussive 2ms</td><td>you do</td></tr>
+<tr><td class="h" data-full="ל֖וֹ" data-plain="לוֹ">ל֖וֹ</td><td>preposition + pronominal suffix 3ms</td><td>to &lt;the&gt; him</td></tr>
+<tr><td class="h" data-full="מְא֑וּמָּה" data-plain="מְאוּמָּה">מְא֑וּמָּה</td><td>noun fs abs</td><td>anything</td></tr>
+<tr><td class="h" data-full="כִּ֣י׀" data-plain="כִּי׀">כִּ֣י׀</td><td>conjunction</td><td>for</td></tr>
+<tr><td class="h" data-full="עַתָּ֣ה" data-plain="עַתָּה">עַתָּ֣ה</td><td>adverb</td><td>now</td></tr>
+<tr><td class="h" data-full="יָדַ֗עְתִּי" data-plain="יָדַעְתִּי">יָדַ֗עְתִּי</td><td>Qal qatal (perfect) 1cs</td><td>I know</td></tr>
+<tr><td class="h" data-full="כִּֽי־" data-plain="כִּי־">כִּֽי־</td><td>conjunction</td><td>that</td></tr>
+<tr><td class="h" data-full="יְרֵ֤א" data-plain="יְרֵא">יְרֵ֤א</td><td>adjective ms cstr</td><td>[are one] fearing</td></tr>
+<tr><td class="h" data-full="אֱלֹהִים֙" data-plain="אֱלֹהִים">אֱלֹהִים֙</td><td>noun mp abs</td><td>&lt;of&gt; God</td></tr>
+<tr><td class="h" data-full="אַ֔תָּה" data-plain="אַתָּה">אַ֔תָּה</td><td>personal pronoun 2ms</td><td>you</td></tr>
+<tr><td class="h" data-full="וְלֹ֥א" data-plain="וְלֹא">וְלֹ֥א</td><td>conjunction + negative particle</td><td>and not</td></tr>
+<tr><td class="h" data-full="חָשַׂ֛כְתָּ" data-plain="חָשַׂכְתָּ">חָשַׂ֛כְתָּ</td><td>Qal qatal (perfect) 2ms</td><td>you have withheld</td></tr>
+<tr><td class="h" data-full="אֶת־" data-plain="אֶת־">אֶת־</td><td>object marker</td><td>&lt;obj.&gt;</td></tr>
+<tr><td class="h" data-full="בִּנְךָ֥" data-plain="בִּנְךָ">בִּנְךָ֥</td><td>noun ms cstr + pronominal suffix 2ms</td><td>son your</td></tr>
+<tr><td class="h" data-full="אֶת־" data-plain="אֶת־">אֶת־</td><td>object marker</td><td>&lt;obj.&gt;</td></tr>
+<tr><td class="h" data-full="יְחִידְךָ֖" data-plain="יְחִידְךָ">יְחִידְךָ֖</td><td>adjective ms cstr + pronominal suffix 2ms</td><td>only [son] your</td></tr>
+<tr><td class="h" data-full="מִמֶּֽנִּי׃" data-plain="מִמֶּנִּי׃">מִמֶּֽנִּי׃</td><td>preposition + pronominal suffix 1cs</td><td>from me</td></tr>
+</tbody></table>
+<textarea class="tr" aria-label="Translation of verse 12" placeholder="Your translation of verse 12"></textarea>
+</section>
+<section class="verse">
+<div class="vnum">Genesis 22:13</div>
+<p class="heb"><span class="w" data-full="וַיִּשָּׂ֨א" data-plain="וַיִּשָּׂא" title="conjunction + Qal wayyiqtol 3ms">וַיִּשָּׂ֨א</span> <span class="w" data-full="אַבְרָהָ֜ם" data-plain="אַבְרָהָם" title="proper noun">אַבְרָהָ֜ם</span> <span class="w" data-full="אֶת־" data-plain="אֶת־" title="object marker">אֶת־</span><span class="w" data-full="עֵינָ֗יו" data-plain="עֵינָיו" title="noun fdu cstr + pronominal suffix 3ms">עֵינָ֗יו</span> <span class="w" data-full="וַיַּרְא֙" data-plain="וַיַּרְא" title="conjunction + Qal wayyiqtol 3ms">וַיַּרְא֙</span> <span class="w" data-full="וְהִנֵּה־" data-plain="וְהִנֵּה־" title="conjunction + interjection">וְהִנֵּה־</span><span class="w" data-full="אַ֔יִל" data-plain="אַיִל" title="noun ms abs">אַ֔יִל</span> <span class="w" data-full="אַחַ֕ר" data-plain="אַחַר" title="cardinal number ms abs">אַחַ֕ר</span> <span class="w" data-full="נֶאֱחַ֥ז" data-plain="נֶאֱחַז" title="Niphal qatal (perfect) 3ms">נֶאֱחַ֥ז</span> <span class="w" data-full="בַּסְּבַ֖ךְ" data-plain="בַּסְּבַךְ" title="preposition + article + noun ms abs">בַּסְּבַ֖ךְ</span> <span class="w" data-full="בְּקַרְנָ֑יו" data-plain="בְּקַרְנָיו" title="preposition + noun fdu cstr + pronominal suffix 3ms">בְּקַרְנָ֑יו</span> <span class="w" data-full="וַיֵּ֤לֶךְ" data-plain="וַיֵּלֶךְ" title="conjunction + Qal wayyiqtol 3ms">וַיֵּ֤לֶךְ</span> <span class="w" data-full="אַבְרָהָם֙" data-plain="אַבְרָהָם" title="proper noun">אַבְרָהָם֙</span> <span class="w" data-full="וַיִּקַּ֣ח" data-plain="וַיִּקַּח" title="conjunction + Qal wayyiqtol 3ms">וַיִּקַּ֣ח</span> <span class="w" data-full="אֶת־" data-plain="אֶת־" title="object marker">אֶת־</span><span class="w" data-full="הָאַ֔יִל" data-plain="הָאַיִל" title="definite article + noun ms abs">הָאַ֔יִל</span> <span class="w" data-full="וַיַּעֲלֵ֥הוּ" data-plain="וַיַּעֲלֵהוּ" title="conjunction + Hiphil wayyiqtol 3ms + pronominal suffix 3ms">וַיַּעֲלֵ֥הוּ</span> <span class="w" data-full="לְעֹלָ֖ה" data-plain="לְעֹלָה" title="preposition + noun fs abs">לְעֹלָ֖ה</span> <span class="w" data-full="תַּ֥חַת" data-plain="תַּחַת" title="noun ms cstr">תַּ֥חַת</span> <span class="w" data-full="בְּנֽוֹ׃" data-plain="בְּנוֹ׃" title="noun ms cstr + pronominal suffix 3ms">בְּנֽוֹ׃</span></p>
+<table class="parse"><thead><tr><th>Word</th><th>Parsing</th><th>Gloss</th></tr></thead><tbody>
+<tr><td class="h" data-full="וַיִּשָּׂ֨א" data-plain="וַיִּשָּׂא">וַיִּשָּׂ֨א</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he lifted up</td></tr>
+<tr><td class="h" data-full="אַבְרָהָ֜ם" data-plain="אַבְרָהָם">אַבְרָהָ֜ם</td><td>proper noun</td><td>Abraham</td></tr>
+<tr><td class="h" data-full="אֶת־" data-plain="אֶת־">אֶת־</td><td>object marker</td><td>&lt;obj.&gt;</td></tr>
+<tr><td class="h" data-full="עֵינָ֗יו" data-plain="עֵינָיו">עֵינָ֗יו</td><td>noun fdu cstr + pronominal suffix 3ms</td><td>eyes his</td></tr>
+<tr><td class="h" data-full="וַיַּרְא֙" data-plain="וַיַּרְא">וַיַּרְא֙</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he saw</td></tr>
+<tr><td class="h" data-full="וְהִנֵּה־" data-plain="וְהִנֵּה־">וְהִנֵּה־</td><td>conjunction + interjection</td><td>and there!</td></tr>
+<tr><td class="h" data-full="אַ֔יִל" data-plain="אַיִל">אַ֔יִל</td><td>noun ms abs</td><td>a ram</td></tr>
+<tr><td class="h" data-full="אַחַ֕ר" data-plain="אַחַר">אַחַ֕ר</td><td>cardinal number ms abs</td><td>behind</td></tr>
+<tr><td class="h" data-full="נֶאֱחַ֥ז" data-plain="נֶאֱחַז">נֶאֱחַ֥ז</td><td>Niphal qatal (perfect) 3ms</td><td>it was caught</td></tr>
+<tr><td class="h" data-full="בַּסְּבַ֖ךְ" data-plain="בַּסְּבַךְ">בַּסְּבַ֖ךְ</td><td>preposition + article + noun ms abs</td><td>in the thicket</td></tr>
+<tr><td class="h" data-full="בְּקַרְנָ֑יו" data-plain="בְּקַרְנָיו">בְּקַרְנָ֑יו</td><td>preposition + noun fdu cstr + pronominal suffix 3ms</td><td>by horns its</td></tr>
+<tr><td class="h" data-full="וַיֵּ֤לֶךְ" data-plain="וַיֵּלֶךְ">וַיֵּ֤לֶךְ</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he went</td></tr>
+<tr><td class="h" data-full="אַבְרָהָם֙" data-plain="אַבְרָהָם">אַבְרָהָם֙</td><td>proper noun</td><td>Abraham</td></tr>
+<tr><td class="h" data-full="וַיִּקַּ֣ח" data-plain="וַיִּקַּח">וַיִּקַּ֣ח</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he took</td></tr>
+<tr><td class="h" data-full="אֶת־" data-plain="אֶת־">אֶת־</td><td>object marker</td><td>&lt;obj.&gt;</td></tr>
+<tr><td class="h" data-full="הָאַ֔יִל" data-plain="הָאַיִל">הָאַ֔יִל</td><td>definite article + noun ms abs</td><td>the ram</td></tr>
+<tr><td class="h" data-full="וַיַּעֲלֵ֥הוּ" data-plain="וַיַּעֲלֵהוּ">וַיַּעֲלֵ֥הוּ</td><td>conjunction + Hiphil wayyiqtol 3ms + pronominal suffix 3ms</td><td>and he offered up it</td></tr>
+<tr><td class="h" data-full="לְעֹלָ֖ה" data-plain="לְעֹלָה">לְעֹלָ֖ה</td><td>preposition + noun fs abs</td><td>to a burnt offering</td></tr>
+<tr><td class="h" data-full="תַּ֥חַת" data-plain="תַּחַת">תַּ֥חַת</td><td>noun ms cstr</td><td>in place of</td></tr>
+<tr><td class="h" data-full="בְּנֽוֹ׃" data-plain="בְּנוֹ׃">בְּנֽוֹ׃</td><td>noun ms cstr + pronominal suffix 3ms</td><td>son his</td></tr>
+</tbody></table>
+<textarea class="tr" aria-label="Translation of verse 13" placeholder="Your translation of verse 13"></textarea>
+</section>
+<section class="verse">
+<div class="vnum">Genesis 22:14</div>
+<p class="heb"><span class="w" data-full="וַיִּקְרָ֧א" data-plain="וַיִּקְרָא" title="conjunction + Qal wayyiqtol 3ms">וַיִּקְרָ֧א</span> <span class="w" data-full="אַבְרָהָ֛ם" data-plain="אַבְרָהָם" title="proper noun">אַבְרָהָ֛ם</span> <span class="w" data-full="שֵֽׁם־" data-plain="שֵׁם־" title="noun ms cstr">שֵֽׁם־</span><span class="w" data-full="הַמָּק֥וֹם" data-plain="הַמָּקוֹם" title="definite article + noun ms abs">הַמָּק֥וֹם</span> <span class="w" data-full="הַה֖וּא" data-plain="הַהוּא" title="definite article + personal pronoun 3ms">הַה֖וּא</span> <span class="w" data-full="יְהוָ֣ה׀" data-plain="יְהוָה׀" title="proper noun">יְהוָ֣ה׀</span> <span class="w" data-full="יִרְאֶ֑ה" data-plain="יִרְאֶה" title="Qal yiqtol (imperfect) 3ms">יִרְאֶ֑ה</span> <span class="w" data-full="אֲשֶׁר֙" data-plain="אֲשֶׁר" title="relative particle">אֲשֶׁר֙</span> <span class="w" data-full="יֵאָמֵ֣ר" data-plain="יֵאָמֵר" title="Niphal yiqtol (imperfect) 3ms">יֵאָמֵ֣ר</span> <span class="w" data-full="הַיּ֔וֹם" data-plain="הַיּוֹם" title="definite article + noun ms abs">הַיּ֔וֹם</span> <span class="w" data-full="בְּהַ֥ר" data-plain="בְּהַר" title="preposition + noun ms cstr">בְּהַ֥ר</span> <span class="w" data-full="יְהוָ֖ה" data-plain="יְהוָה" title="proper noun">יְהוָ֖ה</span> <span class="w" data-full="יֵרָאֶֽה׃" data-plain="יֵרָאֶה׃" title="Niphal yiqtol (imperfect) 3ms">יֵרָאֶֽה׃</span></p>
+<table class="parse"><thead><tr><th>Word</th><th>Parsing</th><th>Gloss</th></tr></thead><tbody>
+<tr><td class="h" data-full="וַיִּקְרָ֧א" data-plain="וַיִּקְרָא">וַיִּקְרָ֧א</td><td>conjunction + Qal wayyiqtol 3ms</td><td>and he called</td></tr>
+<tr><td class="h" data-full="אַבְרָהָ֛ם" data-plain="אַבְרָהָם">אַבְרָהָ֛ם</td><td>proper noun</td><td>Abraham</td></tr>
+<tr><td class="h" data-full="שֵֽׁם־" data-plain="שֵׁם־">שֵֽׁם־</td><td>noun ms cstr</td><td>[the] name of</td></tr>
+<tr><td class="h" data-full="הַמָּק֥וֹם" data-plain="הַמָּקוֹם">הַמָּק֥וֹם</td><td>definite article + noun ms abs</td><td>the place</td></tr>
+<tr><td class="h" data-full="הַה֖וּא" data-plain="הַהוּא">הַה֖וּא</td><td>definite article + personal pronoun 3ms</td><td>&lt;the&gt; that</td></tr>
+<tr><td class="h" data-full="יְהוָ֣ה׀" data-plain="יְהוָה׀">יְהוָ֣ה׀</td><td>proper noun</td><td>Yahweh</td></tr>
+<tr><td class="h" data-full="יִרְאֶ֑ה" data-plain="יִרְאֶה">יִרְאֶ֑ה</td><td>Qal yiqtol (imperfect) 3ms</td><td>he will see</td></tr>
+<tr><td class="h" data-full="אֲשֶׁר֙" data-plain="אֲשֶׁר">אֲשֶׁר֙</td><td>relative particle</td><td>that</td></tr>
+<tr><td class="h" data-full="יֵאָמֵ֣ר" data-plain="יֵאָמֵר">יֵאָמֵ֣ר</td><td>Niphal yiqtol (imperfect) 3ms</td><td>it is said</td></tr>
+<tr><td class="h" data-full="הַיּ֔וֹם" data-plain="הַיּוֹם">הַיּ֔וֹם</td><td>definite article + noun ms abs</td><td>this day</td></tr>
+<tr><td class="h" data-full="בְּהַ֥ר" data-plain="בְּהַר">בְּהַ֥ר</td><td>preposition + noun ms cstr</td><td>on [the] mountain of</td></tr>
+<tr><td class="h" data-full="יְהוָ֖ה" data-plain="יְהוָה">יְהוָ֖ה</td><td>proper noun</td><td>Yahweh</td></tr>
+<tr><td class="h" data-full="יֵרָאֶֽה׃" data-plain="יֵרָאֶה׃">יֵרָאֶֽה׃</td><td>Niphal yiqtol (imperfect) 3ms</td><td>it will be seen</td></tr>
+</tbody></table>
+<textarea class="tr" aria-label="Translation of verse 14" placeholder="Your translation of verse 14"></textarea>
+</section>
+<footer>Text: Tyndale House Amalgamated Hebrew OT (TAHOT), CC BY 4.0. Parsing decoded from the TAHOT morphology codes.</footer>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  var cant = document.getElementById('toggle-cant');
+  var parse = document.getElementById('toggle-parse');
+  function applyCant() {
+    var show = cant.checked;
+    document.querySelectorAll('.w, .parse td.h').forEach(function (el) {
+      el.textContent = show ? el.getAttribute('data-full') : el.getAttribute('data-plain');
+    });
+  }
+  cant.addEventListener('change', applyCant);
+  parse.addEventListener('change', function () {
+    root.classList.toggle('show-parse', parse.checked);
+  });
+  applyCant();
+})();
+</script>
+</body>
+</html>

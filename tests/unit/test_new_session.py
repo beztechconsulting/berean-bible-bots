@@ -110,3 +110,23 @@ class TestNextSessionNumber:
         (tmp_path / "session-03").mkdir()
         (tmp_path / "common").mkdir()
         assert ns._next_session_number(tmp_path) == 4
+
+
+class TestRenderSessionYml:
+    def test_lesson_kind_has_empty_agenda_and_sections(self) -> None:
+        text = ns.render_session_yml("2027-01-11", "Intro", chapter=4, instructor="David Novick")
+        assert 'date: "2027-01-11"' in text
+        assert "\nchapter: 4\n" in text
+        assert 'instructor: "David Novick"' in text
+        assert "\nagenda:\nsections:\n" in text
+        assert "topics:\n  - name:" not in text
+
+    def test_syntax_kind_prefills_reading_topics_tools_homework(self) -> None:
+        text = ns.render_session_yml("2027-01-25", "Clauses", kind="syntax")
+        assert "\nchapter:" not in text.split('date: "')[1]
+        for key in ("reading:", "topics:", "tools:", "homework:", "build_reading_page.py"):
+            assert key in text
+
+    def test_template_documents_topics_and_tools(self) -> None:
+        text = ns.render_session_yml("2027-01-25", "Clauses")
+        assert "# topics:" in text and "# tools:" in text

@@ -1,0 +1,142 @@
+# Session schema
+#
+# date:     YYYY-MM-DD
+# focus:    short description shown in the course session table
+# chapter:  BBH chapter number (integer) — renders as a "Textbook Chapter" link
+#           on the session page and is used in the course session table.
+#           Omit for review/intro sessions with no primary chapter.
+#
+# agenda:   ordered list of session agenda items
+#   - title:    item label (required)
+#     url:      optional link (internal path or external URL)
+#     duration: optional time allotment rendered as a parenthetical, e.g. "15 min"
+#               If present, "(15 min)" is appended to the agenda line.
+#               If absent, nothing is added — not even the parentheses.
+#
+# lesson:   optional lesson linked in the agenda (auto-appended after explicit agenda items,
+#           before reading items)
+#   name:     display label for the agenda link (required if lesson is set)
+#   url:      path or URL to the lesson page (required if lesson is set)
+#   duration: optional time allotment, e.g. "45 min" — rendered as "(45 min)" on the agenda line
+#
+# sections: freeform content blocks, each rendered as ## Heading + markdown body
+#   - heading: section title
+#     content: inline markdown text (use | for multi-line)
+#     file:    .md filename in this session directory (e.g. "background.md")
+#
+# instructor: name of the lead teacher for this session (optional, omit if blank)
+# recording:  URL to the session recording (optional, omit or leave blank if unavailable)
+# notes:      plain-text instructor notes (not rendered on the page when blank)
+#
+# reading:  progressive reading exercise(s) for this session (rendered as ## Reading)
+#   Each entry:
+#   - name:        short label shown as the subsection heading and in the agenda (required)
+#     description: goals or instructions for this reading activity (required)
+#     passage:     Scripture reference displayed on the session page (required)
+#     file:        HTML filename in this session directory (required)
+#     duration:    optional time allotment, e.g. "15 min" — rendered as "(15 min)" on the agenda line
+#   NOTE: the agenda entry "Reading: <name>" auto-links to the reading file via section_urls.
+#   Write it explicitly in agenda: to control its position; omit it to have it
+#   auto-appended at the end of the agenda.
+#
+# exercises: session exercises (generates exercises.md listing + per-exercise index pages,
+#            identical to the lesson exercise pattern at /lessons/hebrew/chN/exercises/).
+#   Each entry:
+#   - name: display title for the exercise (required)
+#     slug: subdirectory name under exercises/ in this session directory (required)
+#     desc: one-sentence description shown in the exercises listing table (required)
+#   Exercise files (.html, .pdf, .md) are copied from exercises/<slug>/ automatically.
+#   Add "Exercises" to agenda: (no url needed) — it auto-links to exercises.md.
+#   Do NOT list individual exercises under files: — use exercises: instead.
+#
+# topics:   syntax topics covered this session (syntax course; rendered as ## Syntax Topics)
+#   - name:        topic label (required)
+#     description: one line on what is covered (optional)
+#     url:         optional link to a reference page (features.md section, lesson, notebook)
+#
+# tools:    analysis tools used in class (syntax course; rendered as ## Analysis Tools)
+#   - name:        tool label, e.g. "/verbal-syntax chains" or "Verbal Syntax notebook" (required)
+#     url:         site path or URL to the notebook, command doc or feature section (required)
+#     description: what the tool is used for in this session (optional)
+#
+# homework: optional list of assignments rendered as ## Homework (bulleted list below the Agenda).
+#           Each item is free text and may include Markdown links, e.g.:
+#             - "Read BBH Chapter 1"
+#             - "Review vocabulary at [Quizlet](https://quizlet.com/...)"
+#           Omit the key entirely if there is no homework for this session.
+#
+# files:    non-exercise downloadable resources (rendered as ## Downloads)
+#   - name: display label for the link (required)
+#     file: filename in this session directory (e.g. "handout.pdf")
+#
+# NOTE: session_groups is a COURSE-level key defined in course.yml, not in
+# session.yml. It divides the session table on the course overview page into
+# labeled sub-sections. Each entry has:
+#   - heading: section title
+#     from:    first session number (inclusive)
+#     to:      last session number (inclusive)
+
+date: "2027-02-01"
+focus: "Narrative Sequence: Wayyiqtol Chains and Their Interruptions"
+instructor: "David Novick"
+
+agenda:
+  - title: "Follow-up Q&A"
+    duration: "10 min"
+  - title: "The Narrative Backbone"
+    duration: "25 min"
+  - title: "Reading: Ruth 1:6–14"
+    duration: "35 min"
+  - title: "Tools: Chains in Ruth 1"
+    duration: "15 min"
+  - title: "Q&A"
+    duration: "5 min"
+
+reading:
+  - name: "Ruth 1:6–14"
+    description: >
+      Naomi sets out and twice tells her daughters-in-law to turn back. Trace the
+      wayyiqtol chain, and note where it is interrupted: by direct speech, by the כִּי
+      clause with qatal and infinitive in verse 6 (כִּי־פָקַד ... לָתֵת), and by the
+      qatal verbs inside Naomi's speeches.
+    passage: "Ruth 1:6–14"
+    file: "reading-ruth-1-6-14.html"
+    duration: "35 min"
+
+topics:
+  - name: "Wayyiqtol as the narrative backbone"
+    description: "Sequential, foregrounded events; what the chain presupposes and how it is launched (וַיְהִי)."
+    url: "/reference/features/#wayyiqtol-chain-analysis"
+  - name: "What breaks a chain"
+    description: "Direct speech, x-qatal (fronted subject + qatal) for background or contrast, participles for simultaneous action, verbless clauses for description."
+    url: "/reference/features/#disjunctive-clause-analysis"
+  - name: "Qatal in narrative"
+    description: "Anterior (pluperfect) and summary uses; why a qatal after a wayyiqtol is never just 'another past tense'."
+  - name: "Reading the chain aloud"
+    description: "Using the accents to hear where a chain pauses and where it resumes."
+
+tools:
+  - name: "/verbal-syntax chains Ruth 1"
+    url: "/reference/features/#hebrew-verbal-syntax-analysis"
+    description: "Every wayyiqtol chain in Ruth 1 with the form that breaks it."
+  - name: "/verbal-syntax disjchains Ruth 1"
+    url: "/reference/features/#hebrew-verbal-syntax-analysis"
+    description: "The same chains annotated with the disjunctive (noun-first) clauses that interrupt them."
+  - name: "Discourse Structure notebook"
+    url: "/notebooks/ot/syntax/discourse_structure/"
+    description: "Foreground and background marking across a whole chapter."
+
+sections:
+  - heading: "The Narrative Backbone"
+    file: "narrative-backbone.md"
+  - heading: "Tools: Chains in Ruth 1"
+    content: |
+      The instructor runs the chain analysis for Ruth 1 and the class checks it against
+      the clause boundaries marked for homework. Where the tool and your reading
+      disagree, work out who is right and why.
+
+homework:
+  - "Translate Ruth 1:6–14 in writing; for each verb say whether it continues the chain or breaks it."
+  - "Run the chain analysis for Genesis 22 (demonstrated in class) and compare it with what you found in Session 1."
+
+notes: ""

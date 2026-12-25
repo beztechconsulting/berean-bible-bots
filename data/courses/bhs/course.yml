@@ -1,0 +1,20 @@
+# Group-level course YAML for Biblical Hebrew Syntax (Year 2).
+#
+# name:        Display name for the course group (page heading and site nav).
+# description: Intro paragraph shown at the top of the course group page.
+# resources:   Files in data/courses/bhs/common/ listed in the Resources section.
+
+name: "Biblical Hebrew - Year 2 (Syntax)"
+
+description: >
+  The second-year course for students who have completed *Basics of Biblical
+  Hebrew* (or the equivalent). Where Year 1 taught the forms, Year 2 teaches
+  how the forms work together: clause types, the narrative verb sequence,
+  word order, the noun phrase, verbs and their complements, and discourse.
+  Every session includes reading and translating a passage, and students use
+  the Berean Bible Bots analysis tools on the texts they read.
+
+resources:
+  - name: "Student Resources"
+    file: "student-resources.md"
+    description: "Prerequisites, reference grammars, Bible software and the analysis tools"

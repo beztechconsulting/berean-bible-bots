@@ -93,3 +93,72 @@ class TestLoadAllInstancesBehavioral:
         assert "bbh-2026.1" in by_id
         assert len(by_id["bbh-2024.1"]["sessions"]) >= 35
         assert len(by_id["bbh-2026.1"]["sessions"]) >= 44
+
+
+class TestInstanceGroupResolution:
+    def test_explicit_group_key_wins(self, tmp_path: Path) -> None:
+        course = {"group": "bhs", "textbook": "Basics of Biblical Hebrew", "_instance_dir": tmp_path / "x" / "y"}
+        assert bc.instance_group(course) == "bhs"
+
+    def test_group_directory_name_when_no_textbook(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr(bc, "_COURSES_DATA_DIR", tmp_path)
+        inst = tmp_path / "bhs" / "bhs-2027.1"
+        inst.mkdir(parents=True)
+        assert bc.instance_group({"_instance_dir": inst}) == "bhs"
+
+    def test_ungrouped_instance_falls_back_to_textbook(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr(bc, "_COURSES_DATA_DIR", tmp_path)
+        inst = tmp_path / "bbh-2024.1"
+        inst.mkdir()
+        assert bc.instance_group({"_instance_dir": inst, "textbook": "Basics of Biblical Hebrew"}) == "bbh"
+
+
+class TestSyntaxCourseRendering:
+    _COURSE = {"id": "bhs-2027.1", "name": "Biblical Hebrew Syntax", "group": "bhs",
+               "instructors": ["David Novick"], "schedule": "Mondays at 7:00 pm", "sessions": []}
+
+    def test_instance_page_omits_textbook_and_shows_schedule(self) -> None:
+        page = bc.render_instance_page(self._COURSE)
+        assert "**Textbook:**" not in page
+        assert "**Meets:** Mondays at 7:00 pm" in page
+        assert "**Instructor(s):** David Novick" in page
+
+    def test_instance_page_keeps_textbook_when_present(self) -> None:
+        course = dict(self._COURSE, textbook="Basics of Biblical Hebrew", edition="3rd")
+        assert "**Textbook:** Basics of Biblical Hebrew, 3rd ed." in bc.render_instance_page(course)
+
+    def test_courses_index_prefers_group_course_yml_name(self) -> None:
+        courses = [dict(self._COURSE)]
+        page = bc.render_courses_index(courses, {"bhs": {"name": "Biblical Hebrew - Year 2 (Syntax)"}})
+        assert "- [Biblical Hebrew - Year 2 (Syntax)](bhs/index.md)" in page
+        # without group data the built-in label is used
+        assert "- [Biblical Hebrew - Year 2 (Syntax)](bhs/index.md)" in bc.render_courses_index(courses)
+
+    def test_session_page_renders_topics_and_tools(self, tmp_path: Path) -> None:
+        session = {
+            "number": 3, "focus": "Clauses", "date": "2027-01-25",
+            "agenda": [{"title": "Q&A", "duration": "5 min"}],
+            "topics": [
+                {"name": "Verbless clauses", "description": "Predication by juxtaposition.",
+                 "url": "/reference/features/#clause-type-profile"},
+                {"name": "Clause boundaries"},
+            ],
+            "tools": [
+                {"name": "/verbal-syntax clauses Ruth", "url": "/reference/features/#x",
+                 "description": "Clause type profile."},
+            ],
+        }
+        page, subpages = bc.render_session_page(self._COURSE, session, tmp_path)
+        assert "## Syntax Topics" in page
+        assert "- [Verbless clauses](/reference/features/#clause-type-profile) — Predication by juxtaposition." in page
+        assert "- **Clause boundaries**" in page
+        assert "## Analysis Tools" in page
+        assert "| [/verbal-syntax clauses Ruth](/reference/features/#x) | Clause type profile. |" in page
+        # order: agenda first, then topics, then tools
+        assert page.index("## Agenda") < page.index("## Syntax Topics") < page.index("## Analysis Tools")
+        assert subpages == {}
+
+    def test_session_page_without_topics_or_tools_has_no_headings(self, tmp_path: Path) -> None:
+        session = {"number": 1, "focus": "Review", "date": "2027-01-11", "agenda": [{"title": "Q&A"}]}
+        page, _ = bc.render_session_page(self._COURSE, session, tmp_path)
+        assert "## Syntax Topics" not in page and "## Analysis Tools" not in page
