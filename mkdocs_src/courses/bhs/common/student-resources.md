@@ -15,42 +15,85 @@ answers, for example the
 [Qal imperfect parsing drill](/lessons/hebrew/ch15/exercises/ch15-parsing-drill/) and the
 [stem identification drill](/lessons/hebrew/ch26/exercises/ch26-stem-id-drill/).
 
-## Textbook (required)
+## Required
+
+### Textbook
 
 H. H. Hardy II and Matthew McAffee, *Going Deeper with Biblical Hebrew: An Intermediate
 Study of the Grammar and Syntax of the Old Testament* (B&H Academic, 2024). Hardcover,
 ISBN 978-1-4627-7673-3.
 
 - [Amazon](https://www.amazon.com/dp/1462776736)
-- [Logos Bible Software edition](https://www.logos.com/product/253161/going-deeper-with-biblical-hebrew-an-intermediate-study-of-the-grammar-and-syntax-of-the-old-testament),
-  if you already work in Logos; the Logos edition links its examples to the text.
+- [Logos edition](https://www.logos.com/product/253161/going-deeper-with-biblical-hebrew-an-intermediate-study-of-the-grammar-and-syntax-of-the-old-testament)
 
 You need it from Session 3. The first two review sessions do not use it. We follow the
 publisher's two-semester plan, roughly half a chapter a week, with the word lists and the
 chapter exercises assigned as homework; each session page says which sections, word lists
 and exercises it covers.
 
-## Reference grammars (optional)
+### Hebrew Bible: BHS
 
-The standard works the textbook draws on, listed for those who want one on the shelf. None
-is required.
+*Biblia Hebraica Stuttgartensia* (BHS), the standard critical edition of the Hebrew Bible.
+Sessions 4–8 read its Masoretic notes and critical apparatus, and the text-criticism
+assignment is done from it, so you need the full edition with the apparatus, not a
+reader's edition.
 
-| Grammar | Level | Notes |
-|---|---|---|
-| Arnold & Choi, *A Guide to Biblical Hebrew Syntax*, 2nd ed. (Cambridge, 2018) | Intermediate | Short, organized by part of speech and clause type; the usual second-year companion. |
-| van der Merwe, Naudé & Kroeze, *A Biblical Hebrew Reference Grammar*, 2nd ed. (T&T Clark, 2017) | Intermediate | Full reference grammar with a modern, discourse-aware treatment of syntax. |
-| Waltke & O'Connor, *An Introduction to Biblical Hebrew Syntax* (Eisenbrauns, 1990) | Advanced | The comprehensive English syntax; consult it, do not read it cover to cover. |
-| Joüon & Muraoka, *A Grammar of Biblical Hebrew*, 2nd ed. (Gregorian & Biblical Press, 2006) | Advanced | Reference grammar covering phonology, morphology and syntax. |
+| Edition | Notes |
+|---|---|
+| [BHS, Hendrickson edition (Amazon)](https://www.amazon.com/dp/1598561626) | The affordable print edition; same text and apparatus as the German Bible Society printing. |
+| [BHS, German Bible Society (Amazon)](https://www.amazon.com/dp/3438052180) | The publisher's own hardcover. |
+| [BHS with Apparatus, Logos](https://www.logos.com/product/17645/biblia-hebraica-stuttgartensia-bhs-with-apparatus) | The Logos edition; make sure it is the one *with apparatus*. |
 
-## Hebrew Bible
+Whether you read in print or in software, you also need Bible software with morphological
+tagging, lemma search and morphology search for homework; the
+[Year 1 Bible software guide](/courses/bbh/common/student-resources/) covers the options.
+The class recommendation is Logos, and a class package is available (below).
 
-Bring a pointed Hebrew Bible to every session, in print or in software. The
-[Year 1 Bible software guide](/courses/bbh/common/student-resources/) still applies:
-you need morphological tagging, lemma search and morphology search.
+### Recommended Class Package (Logos)
 
-For the text and text-criticism sessions (Sessions 4–8) we read the apparatus of
-*Biblia Hebraica Stuttgartensia*, so have a printed BHS or its software edition for those
-weeks.
+A package put together for this class at a reduced price through our Logos contact. It
+pairs a Logos Max subscription, which already carries BDB and the van der Merwe grammar,
+with the books Max does not include:
+
+| Item | Details |
+|------|---------|
+| Logos Max subscription | 1 year |
+| *Going Deeper with Biblical Hebrew* | Hardy & McAffee (the course textbook) |
+| *Biblia Hebraica Stuttgartensia* with Apparatus | The critical apparatus is not in the Max library |
+| *Basics of Biblical Hebrew* | Text + workbook (Pratico & Van Pelt), for reference |
+| Lexham Hebrew Bible (LHB) | Hebrew OT with morphological tagging |
+| HALOT, Waltke & O'Connor, Joüon & Muraoka | The recommended lexicon and grammars below that Max does not include |
+| **Total price** | **To be confirmed** |
+
+To order, contact our Logos representative directly:
+
+**John Groce** — Senior Sales Representative  
+Phone: (360) 398-5116  
+Email: john.groce@logos.com
+
+## Recommended
+
+None of these is required, and we will not assign reading from them. They are the standard
+works the textbook draws on, and the ones to reach for when a question goes beyond it.
+
+### Reference grammars
+
+| Grammar | Notes |
+|---|---|
+| van der Merwe, Naudé & Kroeze, *A Biblical Hebrew Reference Grammar*, 2nd ed. (T&T Clark, 2017) — [Amazon](https://www.amazon.com/dp/0567663337), [Logos](https://www.logos.com/product/153868/a-biblical-hebrew-reference-grammar-2nd-ed) | The most readable of the four, with a modern, discourse-aware treatment of syntax. The first to consult. |
+| Waltke & O'Connor, *An Introduction to Biblical Hebrew Syntax* (Eisenbrauns, 1990) — [Amazon](https://www.amazon.com/dp/0931464315), [Logos](https://www.logos.com/product/4227/an-introduction-to-biblical-hebrew-syntax) | The comprehensive English syntax, organized by part of speech and construction. Consult it; do not read it cover to cover. |
+| Joüon & Muraoka, *A Grammar of Biblical Hebrew*, 2nd ed. (Gregorian & Biblical Press, 2006) — [Amazon](https://www.amazon.com/dp/8876536299), [Logos](https://www.logos.com/product/4226/a-grammar-of-biblical-hebrew) | Full reference grammar covering phonology, morphology and syntax, with the most careful treatment of the verb. |
+| Gesenius, *Hebrew Grammar*, ed. Kautzsch, trans. Cowley, 2nd English ed. (Oxford, 1910) — [Amazon](https://www.amazon.com/dp/0198154062), [Logos](https://www.logos.com/product/6559/gesenius-hebrew-bundle) | The classic reference ("GKC"); still the grammar other grammars cite by section number. Out of copyright, so free scans exist. |
+
+### Lexicons
+
+| Lexicon | Notes |
+|---|---|
+| Brown, Driver & Briggs, *A Hebrew and English Lexicon of the Old Testament* (BDB) — [Amazon](https://www.amazon.com/dp/1565632060), [Logos](https://www.logos.com/product/1796/enhanced-brown-driver-briggs-hebrew-and-english-lexicon) | Arranged by root, so it teaches you the root system as you use it. Inexpensive in print; the Logos edition is keyed to every word in the text. |
+| Koehler & Baumgartner, *The Hebrew and Aramaic Lexicon of the Old Testament* (HALOT) — [Amazon, 2-vol. study edition](https://www.amazon.com/dp/9004124454), [Logos](https://www.logos.com/product/5226/hebrew-and-aramaic-lexicon-of-the-old-testament-halot) | The current standard scholarly lexicon, arranged alphabetically, with the comparative Semitic evidence. The study edition is the affordable printing. |
+
+The word-study sessions (Sessions 22–23) use both: BDB for the root and its derivatives,
+HALOT for the current state of the evidence.
 
 ## Reading pages
 
