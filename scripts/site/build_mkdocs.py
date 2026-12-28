@@ -480,7 +480,7 @@ def copy_static_assets() -> None:
     in mkdocs_src/ for MkDocs to include them in the built site.  Covered:
       - assets/logo.png  (theme logo and favicon)
       - stylesheets/extra.css  (custom colour scheme)
-      - javascripts/*.js  (sortable tables, nav toggle, home-link)
+      - javascripts/*.js  (sortable tables, nav toggle, home-link, external-links)
       - about-the-logo.md  (hand-authored page)
     """
     static_dirs = ["assets", "stylesheets", "javascripts"]

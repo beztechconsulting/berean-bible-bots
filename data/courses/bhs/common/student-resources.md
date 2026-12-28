@@ -95,6 +95,34 @@ works the textbook draws on, and the ones to reach for when a question goes beyo
 The word-study sessions (Sessions 22–23) use both: BDB for the root and its derivatives,
 HALOT for the current state of the evidence.
 
+## Free online resources
+
+### Bible study tools
+
+The same free tools recommended in Year 1. STEP Bible is the one to use if you do not
+have Logos: its Hebrew morphology (the Tyndale House tagging) is the dataset behind the
+parsing layer on our reading pages, so what you see there matches what we show in class.
+
+| Tool | Morphology search | Lemma search | Interlinear | Notes |
+|------|:-----------------:|:------------:|:-----------:|-------|
+| [STEP Bible](https://www.stepbible.org) | Yes | Yes | Yes | Full morphology; boolean morphology search; free; web-based; maintained by Tyndale House. **Class recommendation.** |
+| [Logos Web App](https://app.logos.com) | Limited | Yes | Yes | Free account gives access to base texts and some morphology. |
+| [Biblia.com](https://biblia.com) | Limited | Yes | Yes | Logos-lite web interface; no advanced morphology filter. |
+| [Bible Hub](https://biblehub.com) | No | Via Strong's | Yes | Strong's-based, not true morphological tagging; adequate for vocabulary lookup. |
+| [Sefaria](https://www.sefaria.org) | No | Partial | Partial | Hebrew text with the Jewish commentators; hosts the full BDB (below). |
+
+### Free editions of the course books
+
+Two of the recommended books are out of copyright and online in full; the Hebrew text of
+BHS is free, though its apparatus is not.
+
+| Resource | Free online | Notes |
+|---|---|---|
+| BHS text | [Westminster Leningrad Codex at tanach.us](https://tanach.us/) · [STEP Bible](https://www.stepbible.org) | The pointed text of the Leningrad Codex, which is what BHS prints. The Masoretic notes and critical apparatus are only in the printed or Logos BHS. The [Leningrad Codex itself](https://archive.org/details/Leningrad_Codex) is scanned at the Internet Archive. |
+| Gesenius, *Hebrew Grammar* (GKC) | [Wikisource transcription](https://en.wikisource.org/wiki/Gesenius%27_Hebrew_Grammar) · [Internet Archive scan](https://archive.org/details/geseniushebrewgr00geseuoft) | Public domain (1910). The Wikisource text is searchable and keeps the section numbers other grammars cite. |
+| BDB | [Sefaria](https://www.sefaria.org/BDB) (searchable) · [Internet Archive scan](https://archive.org/details/hebrewenglishlex00browuoft) | Public domain (1906). Sefaria links each entry to the verses it cites. |
+| *Going Deeper*, HALOT, Joüon & Muraoka, Waltke & O'Connor, van der Merwe | Not free | In copyright. Buy, borrow, or use a seminary library's Logos or print copy. |
+
 ## Reading pages
 
 Each session's guided reading is published on the session page as a reading page. It shows

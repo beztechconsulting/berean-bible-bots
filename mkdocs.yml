@@ -40,6 +40,7 @@ extra_css:
   - stylesheets/extra.css
 
 extra_javascript:
+  - javascripts/external-links.js
   - javascripts/home-link.js
   - javascripts/nav-toggle.js
   - javascripts/sortable-tables.js
