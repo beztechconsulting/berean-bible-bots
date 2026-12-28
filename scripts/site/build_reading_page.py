@@ -202,6 +202,9 @@ _CONJUGATIONS: dict[str, str] = {
     "p": "qatal (perfect)", "q": "weqatal", "i": "yiqtol (imperfect)", "w": "wayyiqtol",
     "h": "cohortative", "j": "jussive", "v": "imperative", "r": "participle active",
     "s": "participle passive", "a": "infinitive absolute", "c": "infinitive construct",
+    # TAHOT extension (not in OSHB): ו + yiqtol continuing a volitive or purpose
+    # sequence, e.g. וְיִקְחוּ "so that they may bring" (Num 19:2).
+    "u": "weyiqtol",
 }
 _GENDER = {"m": "m", "f": "f", "c": "c", "b": "c"}
 _NUMBER = {"s": "s", "p": "p", "d": "du"}
@@ -212,6 +215,26 @@ _PRON_TYPE = {
     "f": "indefinite pronoun", "r": "relative pronoun",
 }
 _ADJ_TYPE = {"a": "adjective", "c": "cardinal number", "o": "ordinal number", "g": "gentilic adjective"}
+# TAHOT tags a handful of closed-class words with the cardinal-number code "Ac"
+# (אַחַר, בֵּין, מְאֹד …). They are not numerals; label them by lexeme instead.
+# Keys are consonantal skeletons (vowels, accents and maqaf removed).
+_AC_LEXEMES: dict[str, str] = {
+    "אחר": "preposition/adverb (after, behind)", "אחרי": "preposition (after, behind)",
+    "בינ": "preposition (between)", "מאד": "adverb (very)", "עוד": "adverb (still, again)",
+    "נכח": "preposition (in front of)", "מעל": "adverb (above)",
+    "טרמ": "adverb (before, not yet)", "בלתי": "negative particle (except, not)",
+    "בלעדי": "preposition (apart from)", "זולתי": "preposition (except)",
+    "יחד": "adverb (together)", "יחדו": "adverb (together)",
+}
+_POINTING_RE = re.compile(r"[\u0591-\u05C7\u05BE]")
+_FINAL_LETTERS = str.maketrans("ךםןףץ", "כמנפצ")
+
+
+def _skeleton(segment: str) -> str:
+    """Consonants only, final letters normalized: 'בֵּינְ' → 'בינ', 'בֵּין' → 'בינ'."""
+    return _POINTING_RE.sub("", segment).translate(_FINAL_LETTERS)
+
+
 _PARTICLE_TYPE = {
     "a": "affirmation particle", "d": "definite article", "e": "exhortation particle",
     "i": "interrogative particle", "j": "interjection", "m": "demonstrative", "c": "conjunction",
@@ -235,10 +258,14 @@ def _pgn(code: str) -> str:
     return f"{gender}{number} {state}".strip()
 
 
-def _describe_segment(seg: str, next_seg: str = "") -> str:
+def _describe_segment(seg: str, next_seg: str = "", word_seg: str = "") -> str:
     if not seg:
         return ""
     kind, rest = seg[0], seg[1:]
+    if kind == "A" and rest[:1] == "c" and word_seg:
+        lexeme = _AC_LEXEMES.get(_skeleton(word_seg))
+        if lexeme:
+            return lexeme
     if kind == "V":
         stem = _STEMS.get(rest[:1], rest[:1]) if rest else ""
         conj = _CONJUGATIONS.get(rest[1:2], rest[1:2]) if len(rest) > 1 else ""
@@ -272,12 +299,16 @@ def _describe_segment(seg: str, next_seg: str = "") -> str:
     return seg
 
 
-def describe_morph(code: Any) -> str:
+def describe_morph(code: Any, word: str = "") -> str:
     """Decode a TAHOT/OSHB morphology code into a short parse.
 
     'HC/Vqw3ms' → 'conjunction + Qal wayyiqtol 3ms'; 'HR/Ncmpc' →
     'preposition + noun mp cstr'.  Non-Hebrew (Aramaic 'A…') or unknown
     codes are returned unchanged so nothing is silently mislabelled.
+
+    ``word`` is the TAHOT surface form with its "/" morpheme separators; its
+    segments align with the code's and let the lexeme overrides in
+    ``_AC_LEXEMES`` apply (בֵּין is tagged "Ac" but is a preposition).
     """
     if code is None or (isinstance(code, float) and pd.isna(code)):
         return ""
@@ -287,8 +318,11 @@ def describe_morph(code: Any) -> str:
     if text[0] != "H":
         return text
     segments = [s for s in text[1:].split("/") if s]
+    word_segments = [w for w in str(word or "").replace("\\", "").split("/") if w]
+    if len(word_segments) != len(segments):
+        word_segments = [""] * len(segments)
     return " + ".join(
-        _describe_segment(seg, segments[i + 1] if i + 1 < len(segments) else "")
+        _describe_segment(seg, segments[i + 1] if i + 1 < len(segments) else "", word_segments[i])
         for i, seg in enumerate(segments)
     )
 
@@ -343,7 +377,7 @@ def passage_verses(df: pd.DataFrame, passage: Passage) -> list[Verse]:
             verse.words.append(Word(
                 surface=surface,
                 gloss=clean_gloss(row.translation),
-                parse=describe_morph(row.morph_code),
+                parse=describe_morph(row.morph_code, str(row.word)),
                 joins_next=surface.endswith(_MAQAF),
             ))
         verses.append(verse)

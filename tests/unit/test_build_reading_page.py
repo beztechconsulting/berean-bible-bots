@@ -124,6 +124,34 @@ class TestDescribeMorph:
     def test_known_codes(self, code: str, expected: str) -> None:
         assert rp.describe_morph(code) == expected
 
+    def test_tahot_weyiqtol_code_u(self) -> None:
+        assert rp.describe_morph("HC/Vqu3mp") == "conjunction + Qal weyiqtol 3mp"
+        assert rp.describe_morph("HC/VNu1cp") == "conjunction + Niphal weyiqtol 1cp"
+
+    @pytest.mark.parametrize(
+        "code, word, expected",
+        [
+            ("HAcmsc", "בֵּ֥ין", "preposition (between)"),
+            ("HC/Acmsc", "וּ/בֵ֥ין", "conjunction + preposition (between)"),
+            ("HAcmsc/Sp2ms", "בֵּינְ/ךָ֙", "preposition (between) + pronominal suffix 2ms"),
+            ("HAcmsa", "מְאֹֽד", "adverb (very)"),
+            ("HR/Acbsa", "מִ/מַּ֙עַל֙", "preposition + adverb (above)"),
+            ("HAcmpc", "אַחֲרֵ֣י", "preposition (after, behind)"),
+            ("HAcmsa", "ע֖וֹד", "adverb (still, again)"),
+            ("HR/Acbsa", "בְּ/טֶ֣רֶם", "preposition + adverb (before, not yet)"),
+            # real numerals keep the numeral label
+            ("HAcbsa", "שֶׁ֣בַע", "cardinal number cs abs"),
+            ("HAcbdc/Sp3mp", "שְׁנֵי/הֶ֖ם", "cardinal number cdu cstr + pronominal suffix 3mp"),
+        ],
+    )
+    def test_ac_code_closed_class_words_are_not_numerals(self, code: str, word: str, expected: str) -> None:
+        assert rp.describe_morph(code, word) == expected
+
+    def test_word_segments_that_do_not_align_are_ignored(self) -> None:
+        # one code segment, two word segments: fall back to the plain decode
+        assert rp.describe_morph("HAcmsc", "בֵּ/ין") == "cardinal number ms cstr"
+        assert rp.describe_morph("HAcmsc") == "cardinal number ms cstr"
+
     def test_aramaic_and_blank_codes_pass_through(self) -> None:
         assert rp.describe_morph("AVqp3ms") == "AVqp3ms"
         assert rp.describe_morph("") == ""
