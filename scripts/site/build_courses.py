@@ -79,7 +79,29 @@ _BBH_CHAPTERS: dict[int, str] = {
     35: "Hithpael Weak",
 }
 
+# Going Deeper with Biblical Hebrew (Hardy & McAffee, B&H Academic 2024), the
+# Year 2 syntax textbook. Titles follow docs/curriculum/gdbh.md. It has no lesson
+# pages on this site, so url_prefix is empty and chapter labels render as text.
+_GDBH_CHAPTERS: dict[int, str] = {
+    1: "The Hebrew Language and the Text of the Hebrew Bible",
+    2: "Retrieving the Text of the Hebrew Bible",
+    3: "The Verbal System",
+    4: "Verbal Stems",
+    5: "Verb Conjugations",
+    6: "Volitives",
+    7: "Nouns and Noun Phrases",
+    8: "Pronouns, Adjectives and Participles",
+    9: "Infinitives",
+    10: "Conjunctions, Adverbs and Other Particles",
+    11: "Prepositions",
+}
+
 _TEXTBOOK_META: dict[str, dict[str, Any]] = {
+    "Going Deeper with Biblical Hebrew": {
+        "short": "GDBH",
+        "url_prefix": "",
+        "chapters": _GDBH_CHAPTERS,
+    },
     "Basics of Biblical Hebrew": {
         "short": "BBH",
         "url_prefix": "lessons/hebrew/",
@@ -248,10 +270,35 @@ def chapter_label(textbook: str, chapter_num: int) -> str:
 
 
 def chapter_link_md(textbook: str, chapter_num: int) -> str:
-    """Return a Markdown link for a chapter, or '' if chapter_num is falsy."""
+    """Return a Markdown link for a chapter, or '' if chapter_num is falsy.
+
+    A textbook with no lesson pages on the site (empty ``url_prefix``) gets the
+    plain label instead of a link.
+    """
     if not chapter_num:
         return ""
-    return f"[{chapter_label(textbook, chapter_num)}]({chapter_url(textbook, chapter_num)})"
+    label = chapter_label(textbook, chapter_num)
+    if not _TEXTBOOK_META.get(textbook, {}).get("url_prefix"):
+        return label
+    return f"[{label}]({chapter_url(textbook, chapter_num)})"
+
+
+def textbook_line_md(textbook: str, chapter: Any, material: str) -> str:
+    """Return the **Textbook:** line for a session, or '' when there is nothing to say.
+
+    Rendered only when ``material:`` is set (the syntax course records what
+    part of the textbook each session covers, e.g. "§3.1–6" or "Guided Lesson א, §1").
+    With a chapter the line reads "GDBH Ch3 — The Verbal System, §3.1–6"; without
+    one it falls back to the textbook's short name: "GDBH, Guided Lesson א, §1".
+    """
+    material = (material or "").strip()
+    if not material or not textbook:
+        return ""
+    if isinstance(chapter, int) and chapter > 0:
+        head = chapter_link_md(textbook, chapter)
+    else:
+        head = str(_TEXTBOOK_META.get(textbook, {}).get("short", textbook))
+    return f"**Textbook:** {head}, {material}  "
 
 
 def session_slug(session: dict[str, Any]) -> str:
@@ -676,6 +723,14 @@ def render_session_page(
         lines.append(f"**Date:** {date_str}  ")
     if instructor:
         lines.append(f"**Instructor:** {instructor}  ")
+    textbook_line = textbook_line_md(
+        course.get("textbook", ""), session.get("chapter"), session.get("material") or "",
+    )
+    if textbook_line:
+        lines.append(textbook_line)
+    vocabulary = str(session.get("vocabulary") or "").strip()
+    if vocabulary:
+        lines.append(f"**Vocabulary:** {vocabulary}  ")
     if recording:
         lines.append(f"**Recording:** [Watch]({recording})  ")
 

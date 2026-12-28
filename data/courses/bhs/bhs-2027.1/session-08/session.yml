@@ -1,0 +1,43 @@
+# Session schema: see scripts/site/new_session.py (run with --kind syntax) and
+# mkdocs_src/standards/lessons.md, "Syntax course sessions". This session follows the
+# Going Deeper with Biblical Hebrew two-semester plan (docs/curriculum/gdbh.md):
+# Semester 1, Week 6.
+
+date: "2027-03-01"
+focus: "Text Criticism — Practice"
+instructor: "David Novick"
+material: "Guided Lesson א, §2"
+vocabulary: "Word Lists 17–19"
+
+agenda:
+  - title: "Follow-up Q&A"
+    duration: "10 min"
+  - title: "Going Deeper: Text Criticism — Practice"
+    duration: "40 min"
+  - title: "Reading and translation"
+    duration: "25 min"
+  - title: "Assignment: Text Criticism"
+    duration: "5 min"
+  - title: "Q&A"
+    duration: "5 min"
+
+topics:
+  - name: "Worked text-critical problems"
+    description: "Applying the method of Guided Lesson א to cases in the textbook."
+
+sections:
+  - heading: "Assignment: Text Criticism"
+    content: >
+      Analyze one text-critical problem in the Hebrew Bible, chosen with the instructor's
+      approval, following the method of Guided Lesson א (*Going Deeper with Biblical Hebrew*,
+      pp. 577–79). Due date to be announced.
+
+homework:
+  - "Choose a topic for the text criticism assignment and send it to the instructor for approval."
+  - "Read *Going Deeper* Chapter 3, §3.1–6 before Session 9."
+  - "Learn Word Lists 20–22."
+  - "Do exercises §3.9 #1–15 (odds); we go over them in Session 9."
+
+# TODO: no guided reading in the plan this week; the passage for the standing
+# reading-and-translation item is still to be chosen (see docs/curriculum/gdbh.md).
+notes: ""

@@ -19,3 +19,4 @@
 - Complete the Qal parsing drills above (BBH 13, 15, 17, 18, 20, 22).
 - Skim the BBH chapter summaries for the derived stems (BBH 24–35) before Session 2.
 - Confirm you have a pointed Hebrew Bible, print or software, for every session (see [Student Resources](/courses/bhs/common/student-resources/)).
+- Order *Going Deeper with Biblical Hebrew* (Hardy & McAffee) if you have not; we start it in Session 3 (links on the Student Resources page).

@@ -1,0 +1,51 @@
+# Session schema: see scripts/site/new_session.py (run with --kind syntax) and
+# mkdocs_src/standards/lessons.md, "Syntax course sessions". This session follows the
+# Going Deeper with Biblical Hebrew two-semester plan (docs/curriculum/gdbh.md):
+# Semester 2, Week 6.
+
+date: "2027-06-14"
+focus: "Word Study — Practice"
+instructor: "David Novick"
+material: "Guided Lesson ב, §4"
+vocabulary: "Word Lists 62–64"
+
+agenda:
+  - title: "Follow-up Q&A"
+    duration: "10 min"
+  - title: "Going Deeper: Word Study — Practice"
+    duration: "40 min"
+  - title: "Reading and translation"
+    duration: "25 min"
+  - title: "Assignment: Semantic Analysis"
+    duration: "5 min"
+  - title: "Q&A"
+    duration: "5 min"
+
+topics:
+  - name: "A worked word study"
+    description: "Applying the method of Guided Lesson ב to a lexeme from our readings."
+
+tools:
+  - name: "Concordance"
+    url: "/reference/features/#concordance"
+    description: "Every occurrence of a lemma, in context."
+  - name: "Collocation statistics"
+    url: "/reference/features/#collocation-statistics"
+    description: "Which words a lexeme keeps company with, and how significantly."
+
+sections:
+  - heading: "Assignment: Semantic Analysis"
+    content: >
+      Carry out a semantic analysis of one Hebrew word, chosen with the instructor's approval,
+      following the method of Guided Lesson ב (*Going Deeper with Biblical Hebrew*, pp.
+      591–92). Due date to be announced.
+
+homework:
+  - "Choose a topic for the semantic analysis assignment and send it to the instructor for approval."
+  - "Read *Going Deeper* Chapter 8, §8.1–5 before Session 24."
+  - "Learn Word Lists 65–67."
+  - "Do exercises §8.8 #1–15 (odds); we go over them in Session 24."
+
+# TODO: no guided reading in the plan this week; the passage for the standing
+# reading-and-translation item is still to be chosen (see docs/curriculum/gdbh.md).
+notes: ""

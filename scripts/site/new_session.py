@@ -53,9 +53,12 @@ _SESSION_YML_TEMPLATE = """\
 #
 # date:     YYYY-MM-DD
 # focus:    short description shown in the course session table
-# chapter:  BBH chapter number (integer) — renders as a "Textbook Chapter" link
-#           on the session page and is used in the course session table.
-#           Omit for review/intro sessions with no primary chapter.
+# chapter:  textbook chapter number (integer), validated against the textbook's
+#           chapter count. Omit for review/intro sessions with no primary chapter.
+# material: (syntax course) the part of the textbook this session covers, e.g.
+#           "§3.1–6" or "Guided Lesson א, §1". Rendered with the chapter as
+#           **Textbook:** GDBH Ch3 — The Verbal System, §3.1–6
+# vocabulary: (syntax course) e.g. "Word Lists 20–22"; rendered as **Vocabulary:**
 #
 # agenda:   ordered list of session agenda items
 #   - title:    item label (required)
@@ -139,6 +142,10 @@ sections:
 """
 
 _SYNTAX_BODY = """
+# Textbook coverage for the session (see docs/curriculum/gdbh.md for the plan)
+material: ""
+vocabulary: ""
+
 agenda:
   - title: "Follow-up Q&A"
     duration: "10 min"

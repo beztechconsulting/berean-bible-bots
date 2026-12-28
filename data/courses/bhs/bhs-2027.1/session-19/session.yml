@@ -1,0 +1,46 @@
+# Session schema: see scripts/site/new_session.py (run with --kind syntax) and
+# mkdocs_src/standards/lessons.md, "Syntax course sessions". This session follows the
+# Going Deeper with Biblical Hebrew two-semester plan (docs/curriculum/gdbh.md):
+# Semester 2, Week 2.
+
+date: "2027-05-17"
+focus: "Nouns and Noun Phrases II"
+chapter: 7
+instructor: "David Novick"
+material: "§7.6–8"
+vocabulary: "Word Lists 50–52"
+
+agenda:
+  - title: "Follow-up Q&A"
+    duration: "10 min"
+  - title: "Going Deeper: Nouns and Noun Phrases II"
+    duration: "30 min"
+  - title: "Textbook Exercises: §7.10 #5–7"
+    duration: "15 min"
+  - title: "Reading and translation"
+    duration: "25 min"
+  - title: "Q&A"
+    duration: "5 min"
+
+topics:
+  - name: "Apposition and modification"
+    description: "How nouns are expanded: adjectives, apposition, relative clauses."
+  - name: "Case functions"
+    description: "Subject, object, adverbial and vocative uses of the noun phrase."
+
+tools:
+  - name: "Syntactic role search"
+    url: "/reference/features/#syntactic-role-search"
+    description: "Find noun phrases by their role in the clause."
+  - name: "Object and argument search"
+    url: "/reference/features/#object-argument-search"
+    description: "Which nouns a given verb takes as object."
+
+homework:
+  - "Read *Going Deeper* Chapter 7, §7.9.1–7.9.4.1.9 before Session 20."
+  - "Learn Word Lists 53–55."
+  - "Do exercises §7.10 #8–15; we go over them in Session 20."
+
+# TODO: no guided reading in the plan this week; the passage for the standing
+# reading-and-translation item is still to be chosen (see docs/curriculum/gdbh.md).
+notes: ""

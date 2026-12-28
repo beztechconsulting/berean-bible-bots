@@ -1,0 +1,52 @@
+# Session schema: see scripts/site/new_session.py (run with --kind syntax) and
+# mkdocs_src/standards/lessons.md, "Syntax course sessions". This session follows the
+# Going Deeper with Biblical Hebrew two-semester plan (docs/curriculum/gdbh.md):
+# Semester 2, Week 15.
+
+date: "2027-08-16"
+focus: "Syntactic Analysis"
+instructor: "David Novick"
+material: "Guided Lesson ג"
+vocabulary: "Word Lists 89–90"
+
+agenda:
+  - title: "Follow-up Q&A"
+    duration: "10 min"
+  - title: "Going Deeper: Syntactic Analysis"
+    duration: "40 min"
+  - title: "Reading and translation"
+    duration: "25 min"
+  - title: "Assignment: Syntactic Analysis"
+    duration: "5 min"
+  - title: "Q&A"
+    duration: "5 min"
+
+topics:
+  - name: "A method for syntactic analysis"
+    description: "Dividing a passage into clauses, labeling constituents and describing how the clauses relate."
+
+tools:
+  - name: "Clause type profile"
+    url: "/reference/features/#clause-type-profile"
+    description: "Verbal, verbless, negated and conditional clauses in a passage or book."
+  - name: "OT predicate-argument structure"
+    url: "/reference/features/#ot-predicate-argument-structure"
+    description: "Each verb with its subject, objects and adjuncts."
+  - name: "Discourse Structure notebook"
+    url: "/notebooks/ot/syntax/discourse_structure/"
+    description: "Mainline and offline clauses marked across a narrative."
+
+sections:
+  - heading: "Assignment: Syntactic Analysis"
+    content: >
+      Carry out a syntactic analysis of one Hebrew passage, chosen with the instructor's
+      approval, following the method of Guided Lesson ג (*Going Deeper with Biblical Hebrew*,
+      p. 604). Due date to be announced.
+
+homework:
+  - "Choose a topic for the syntactic analysis assignment and send it to the instructor for approval."
+  - "Complete the syntactic analysis assignment by the agreed date."
+
+# TODO: no guided reading in the plan this week; the passage for the standing
+# reading-and-translation item is still to be chosen (see docs/curriculum/gdbh.md).
+notes: ""

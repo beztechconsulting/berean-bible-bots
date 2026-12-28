@@ -162,3 +162,46 @@ class TestSyntaxCourseRendering:
         session = {"number": 1, "focus": "Review", "date": "2027-01-11", "agenda": [{"title": "Q&A"}]}
         page, _ = bc.render_session_page(self._COURSE, session, tmp_path)
         assert "## Syntax Topics" not in page and "## Analysis Tools" not in page
+
+
+class TestTextbookLine:
+    """material:/vocabulary: rendering for a textbook with no lesson pages (GDBH)."""
+
+    def test_gdbh_chapter_renders_as_plain_text_with_material(self) -> None:
+        line = bc.textbook_line_md("Going Deeper with Biblical Hebrew", 3, "§3.1–6")
+        assert line == "**Textbook:** GDBH Ch3 — The Verbal System, §3.1–6  "
+        assert "](" not in line  # no lesson pages → no link
+
+    def test_bbh_chapter_still_links_to_lesson(self) -> None:
+        line = bc.textbook_line_md("Basics of Biblical Hebrew", 15, "pp. 1–3")
+        assert line.startswith("**Textbook:** [BBH Ch15 — Qal Imperfect Strong Verbs](/lessons/hebrew/ch15/), pp. 1–3")
+
+    def test_material_without_chapter_uses_short_name(self) -> None:
+        line = bc.textbook_line_md("Going Deeper with Biblical Hebrew", None, "Guided Lesson א, §1")
+        assert line == "**Textbook:** GDBH, Guided Lesson א, §1  "
+
+    def test_nothing_without_material_or_textbook(self) -> None:
+        assert bc.textbook_line_md("Going Deeper with Biblical Hebrew", 3, "") == ""
+        assert bc.textbook_line_md("", 3, "§3.1–6") == ""
+
+    def test_chapter_link_md_plain_for_textbook_without_lessons(self) -> None:
+        assert bc.chapter_link_md("Going Deeper with Biblical Hebrew", 11) == "GDBH Ch11 — Prepositions"
+        assert bc.chapter_link_md("Basics of Biblical Hebrew", 1).startswith("[BBH Ch1")
+
+    def test_session_page_shows_textbook_and_vocabulary_lines(self, tmp_path: Path) -> None:
+        course = {"id": "bhs-2027.1", "name": "Biblical Hebrew Syntax", "group": "bhs",
+                  "textbook": "Going Deeper with Biblical Hebrew", "sessions": []}
+        session = {"number": 9, "focus": "The Verbal System", "date": "2027-03-08",
+                   "chapter": 3, "material": "§3.1–6", "vocabulary": "Word Lists 20–22",
+                   "agenda": [{"title": "Q&A"}]}
+        page, _ = bc.render_session_page(course, session, tmp_path)
+        assert "**Textbook:** GDBH Ch3 — The Verbal System, §3.1–6  " in page
+        assert "**Vocabulary:** Word Lists 20–22  " in page
+        assert page.index("**Textbook:**") < page.index("**Vocabulary:**") < page.index("## Agenda")
+
+    def test_session_page_without_material_has_no_textbook_line(self, tmp_path: Path) -> None:
+        course = {"id": "bhs-2027.1", "name": "Biblical Hebrew Syntax",
+                  "textbook": "Going Deeper with Biblical Hebrew", "sessions": []}
+        session = {"number": 1, "focus": "Review", "date": "2027-01-11", "agenda": [{"title": "Q&A"}]}
+        page, _ = bc.render_session_page(course, session, tmp_path)
+        assert "**Textbook:**" not in page and "**Vocabulary:**" not in page

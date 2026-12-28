@@ -1,0 +1,50 @@
+# Session schema: see scripts/site/new_session.py (run with --kind syntax) and
+# mkdocs_src/standards/lessons.md, "Syntax course sessions". This session follows the
+# Going Deeper with Biblical Hebrew two-semester plan (docs/curriculum/gdbh.md):
+# Semester 2, Week 10.
+
+date: "2027-07-12"
+focus: "The Infinitive Absolute"
+chapter: 9
+instructor: "David Novick"
+material: "§9.6"
+vocabulary: "Word Lists 74–76"
+
+agenda:
+  - title: "Follow-up Q&A"
+    duration: "10 min"
+  - title: "Going Deeper: The Infinitive Absolute"
+    duration: "30 min"
+  - title: "Textbook Exercises: §9.7 #2–14 (evens)"
+    duration: "15 min"
+  - title: "Reading: Deuteronomy 5:6–21"
+    duration: "30 min"
+  - title: "Q&A"
+    duration: "5 min"
+
+reading:
+  - name: "Deuteronomy 5:6–21"
+    description: >
+      The Decalogue. Prohibitions with לֹא and the yiqtol, infinitive absolutes as commands,
+      and infinitive constructs with לְמַעַן. Compare the Exodus 20 wording where you remember
+      it.
+    passage: "Deuteronomy 5:6–21"
+    file: "reading-deuteronomy-5-6-21.html"
+    duration: "30 min"
+
+topics:
+  - name: "The infinitive absolute"
+    description: "Emphatic, adverbial and verbal uses; the infinitive absolute as a command."
+
+tools:
+  - name: "Infinitive usage"
+    url: "/reference/features/#infinitive-usage"
+    description: "Infinitive absolutes and the finite verbs they accompany."
+
+homework:
+  - "Finish translating Deuteronomy 5:6–21 on the reading page if we did not complete it in class."
+  - "Read *Going Deeper* Chapter 10, §10.1–5 before Session 28."
+  - "Learn Word Lists 77–79."
+  - "Do exercises §10.12 #1–15 (odds); we go over them in Session 28."
+
+notes: ""

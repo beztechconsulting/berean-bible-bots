@@ -1,0 +1,57 @@
+# Session schema: see scripts/site/new_session.py (run with --kind syntax) and
+# mkdocs_src/standards/lessons.md, "Syntax course sessions". This session follows the
+# Going Deeper with Biblical Hebrew two-semester plan (docs/curriculum/gdbh.md):
+# Semester 1, Week 10.
+
+date: "2027-03-29"
+focus: "Verbal Stems — The Derived Stems"
+chapter: 4
+instructor: "David Novick"
+material: "§4.8–10"
+vocabulary: "Word Lists 29–31"
+
+agenda:
+  - title: "Follow-up Q&A"
+    duration: "10 min"
+  - title: "Going Deeper: Verbal Stems — The Derived Stems"
+    duration: "30 min"
+  - title: "Textbook Exercises: §4.11 #2–14 (evens)"
+    duration: "15 min"
+  - title: "Reading: Psalm 29"
+    duration: "30 min"
+  - title: "Q&A"
+    duration: "5 min"
+
+reading:
+  - name: "Psalm 29"
+    description: >
+      A hymn built on repetition. Identify the stem of every verb and the participles used as
+      titles; notice how the poem's parallel lines reuse the same forms.
+    passage: "Psalm 29"
+    file: "reading-psalm-29.html"
+    duration: "30 min"
+
+topics:
+  - name: "Piel, Pual and Hithpael"
+    description: "The D stems: factitive, resultative, pluralic and denominative uses."
+  - name: "Hiphil and Hophal"
+    description: "Causative and its varieties; the Hophal as its passive."
+
+tools:
+  - name: "Stem overview notebook"
+    url: "/notebooks/ot/verbs/stem_overview/"
+    description: "All seven stems side by side."
+  - name: "Piel notebook"
+    url: "/notebooks/ot/verbs/piel/"
+    description: "Piel forms and functions."
+  - name: "Hiphil notebook"
+    url: "/notebooks/ot/verbs/hiphil/"
+    description: "Hiphil forms and functions."
+
+homework:
+  - "Finish translating Psalm 29 on the reading page if we did not complete it in class."
+  - "Read *Going Deeper* Chapter 5, §5.1–6 before Session 13."
+  - "Learn Word Lists 32–34."
+  - "Do exercises §5.9 #1–15 (odds); we go over them in Session 13."
+
+notes: ""

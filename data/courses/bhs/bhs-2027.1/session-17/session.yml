@@ -1,0 +1,41 @@
+# Session schema: see scripts/site/new_session.py (run with --kind syntax) and
+# mkdocs_src/standards/lessons.md, "Syntax course sessions". This session follows the
+# Going Deeper with Biblical Hebrew two-semester plan (docs/curriculum/gdbh.md):
+# Semester 1, Week 15.
+
+date: "2027-05-03"
+focus: "Semester 1 Review"
+instructor: "David Novick"
+material: "Chapters 1–6 review"
+vocabulary: "Word Lists 44–46"
+
+agenda:
+  - title: "Follow-up Q&A"
+    duration: "10 min"
+  - title: "Going Deeper: Semester 1 Review"
+    duration: "40 min"
+  - title: "Reading: Numbers 19:1–10"
+    duration: "30 min"
+  - title: "Q&A"
+    duration: "5 min"
+
+reading:
+  - name: "Numbers 19:1–10"
+    description: >
+      Ritual law. Weqatal carries the procedure; imperatives, jussives and infinitives appear
+      around it. Use the passage to review everything from the semester at once.
+    passage: "Numbers 19:1–10"
+    file: "reading-numbers-19-1-10.html"
+    duration: "30 min"
+
+topics:
+  - name: "Review"
+    description: "The verbal system as a whole: stems, conjugations and volitives."
+
+homework:
+  - "Finish translating Numbers 19:1–10 on the reading page if we did not complete it in class."
+  - "Read *Going Deeper* Chapter 7, §7.1–5 before Session 18."
+  - "Learn Word Lists 47–49."
+  - "Do exercises §7.10 #1–4; we go over them in Session 18."
+
+notes: ""

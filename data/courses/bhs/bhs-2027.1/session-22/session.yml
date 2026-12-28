@@ -1,0 +1,45 @@
+# Session schema: see scripts/site/new_session.py (run with --kind syntax) and
+# mkdocs_src/standards/lessons.md, "Syntax course sessions". This session follows the
+# Going Deeper with Biblical Hebrew two-semester plan (docs/curriculum/gdbh.md):
+# Semester 2, Week 5.
+
+date: "2027-06-07"
+focus: "Word Study — Method"
+instructor: "David Novick"
+material: "Guided Lesson ב, §1–3"
+vocabulary: "Word Lists 59–61"
+
+agenda:
+  - title: "Follow-up Q&A"
+    duration: "10 min"
+  - title: "Going Deeper: Word Study — Method"
+    duration: "40 min"
+  - title: "Reading and translation"
+    duration: "25 min"
+  - title: "Q&A"
+    duration: "5 min"
+
+topics:
+  - name: "Lexical semantics"
+    description: "Sense, reference and semantic domains; the fallacies a word study must avoid."
+  - name: "A method for word studies"
+    description: "From concordance to context: collecting, sorting and describing the uses of a lexeme."
+
+tools:
+  - name: "Word study"
+    url: "/reference/features/#word-study"
+    description: "Every occurrence of a lemma with its forms, collocations and distribution."
+  - name: "Semantic profile"
+    url: "/reference/features/#semantic-profile"
+    description: "A lexeme's semantic domains and its company."
+  - name: "Word Study notebook"
+    url: "/notebooks/both/lexicon/word_study/"
+    description: "The word-study report worked through."
+
+homework:
+  - "Read *Going Deeper* Guided Lesson ב, §4 before Session 23."
+  - "Learn Word Lists 62–64."
+
+# TODO: no guided reading in the plan this week; the passage for the standing
+# reading-and-translation item is still to be chosen (see docs/curriculum/gdbh.md).
+notes: ""

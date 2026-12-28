@@ -1,0 +1,50 @@
+# Session schema: see scripts/site/new_session.py (run with --kind syntax) and
+# mkdocs_src/standards/lessons.md, "Syntax course sessions". This session follows the
+# Going Deeper with Biblical Hebrew two-semester plan (docs/curriculum/gdbh.md):
+# Semester 1, Week 8.
+
+date: "2027-03-15"
+focus: "The Verbal System — The Qal Stem"
+chapter: 3
+instructor: "David Novick"
+material: "§3.7–8"
+vocabulary: "Word Lists 23–25"
+
+agenda:
+  - title: "Follow-up Q&A"
+    duration: "10 min"
+  - title: "Going Deeper: The Verbal System — The Qal Stem"
+    duration: "30 min"
+  - title: "Textbook Exercises: §3.9 #2–14 (evens)"
+    duration: "15 min"
+  - title: "Reading: 1 Kings 1:1–10"
+    duration: "30 min"
+  - title: "Q&A"
+    duration: "5 min"
+
+reading:
+  - name: "1 Kings 1:1–10"
+    description: >
+      The opening of the succession narrative. Prose with a long wayyiqtol chain, the Qal in
+      most of its conjugations, and a participle or two. Parse every verb; mark where the
+      chain breaks.
+    passage: "1 Kings 1:1–10"
+    file: "reading-1kings-1-1-10.html"
+    duration: "30 min"
+
+topics:
+  - name: "The Qal stem"
+    description: "Fientive and stative Qal; what the stem does and does not tell you about meaning."
+
+tools:
+  - name: "Qal notebook"
+    url: "/notebooks/ot/verbs/qal/"
+    description: "Qal morphology across the corpus: conjugations, weak classes and frequency."
+
+homework:
+  - "Finish translating 1 Kings 1:1–10 on the reading page if we did not complete it in class."
+  - "Read *Going Deeper* Chapter 4, §4.1–7 before Session 11."
+  - "Learn Word Lists 26–28."
+  - "Do exercises §4.11 #1–15 (odds); we go over them in Session 11."
+
+notes: ""
