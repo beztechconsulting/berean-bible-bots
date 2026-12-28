@@ -1,0 +1,47 @@
+# Session schema: see scripts/site/new_session.py (run with --kind syntax) and
+# mkdocs_src/standards/lessons.md, "Syntax course sessions". This session follows the
+# Going Deeper with Biblical Hebrew two-semester plan (docs/curriculum/gdbh.md):
+# Semester 1, Week 7.
+
+date: "2027-03-08"
+focus: "The Verbal System — Morphology and Semantics"
+chapter: 3
+instructor: "David Novick"
+material: "§3.1–6"
+vocabulary: "Word Lists 20–22"
+
+agenda:
+  - title: "Follow-up Q&A"
+    duration: "10 min"
+  - title: "Going Deeper: The Verbal System — Morphology and Semantics"
+    duration: "30 min"
+  - title: "Textbook Exercises: §3.9 #1–15 (odds)"
+    duration: "15 min"
+  - title: "Reading and translation"
+    duration: "25 min"
+  - title: "Q&A"
+    duration: "5 min"
+
+topics:
+  - name: "The shape of the verbal system"
+    description: "Stems, conjugations and the categories (tense, aspect, mood) used to describe what they mean."
+  - name: "Morphology review"
+    description: "Root, stem and conjugation markers, with the weak roots that disguise them."
+
+tools:
+  - name: "Verb form profile"
+    url: "/reference/features/#verb-form-profile"
+    description: "How often each conjugation occurs in a book, and how that differs between prose and poetry."
+  - name: "Verbal Syntax notebook"
+    url: "/notebooks/ot/syntax/verbal_syntax/"
+    description: "The verb-form profile run for Genesis, Psalms and Proverbs."
+
+homework:
+  - "Read *Going Deeper* Chapter 3, §3.7–8 before Session 10."
+  - "Learn Word Lists 23–25."
+  - "Do exercises §3.9 #2–14 (evens); we go over them in Session 10."
+  - "Read 1 Kings 1:1–10 aloud twice before Session 10; the reading page is on that session's page."
+
+# TODO: no guided reading in the plan this week; the passage for the standing
+# reading-and-translation item is still to be chosen (see docs/curriculum/gdbh.md).
+notes: ""

@@ -1,0 +1,47 @@
+# Session schema: see scripts/site/new_session.py (run with --kind syntax) and
+# mkdocs_src/standards/lessons.md, "Syntax course sessions". This session follows the
+# Going Deeper with Biblical Hebrew two-semester plan (docs/curriculum/gdbh.md):
+# Semester 2, Week 13.
+
+date: "2027-08-02"
+focus: "Prepositions I"
+chapter: 11
+instructor: "David Novick"
+material: "§11.1–11.4.3"
+vocabulary: "Word Lists 83–85"
+
+agenda:
+  - title: "Follow-up Q&A"
+    duration: "10 min"
+  - title: "Going Deeper: Prepositions I"
+    duration: "30 min"
+  - title: "Textbook Exercises: §11.5 #1–15 (odds)"
+    duration: "15 min"
+  - title: "Reading and translation"
+    duration: "25 min"
+  - title: "Q&A"
+    duration: "5 min"
+
+topics:
+  - name: "The preposition"
+    description: "Simple, compound and prefixed prepositions; prepositions with suffixes."
+  - name: "Spatial and temporal senses"
+    description: "The core meanings of בְּ, לְ, מִן, עַל, אֶל, עִם, אֵת and their extensions."
+
+tools:
+  - name: "Hebrew preposition analysis"
+    url: "/reference/features/#hebrew-preposition-analysis"
+    description: "Preposition frequency and the nouns each governs."
+  - name: "Prepositions notebook"
+    url: "/notebooks/ot/syntax/prepositions/"
+    description: "The preposition report with charts."
+
+homework:
+  - "Read *Going Deeper* Chapter 11, §11.4.3.1–11.4.3.5 before Session 31."
+  - "Learn Word Lists 86–88."
+  - "Do exercises §11.5 #2–14 (evens); we go over them in Session 31."
+  - "Read Genesis 3:8–21 aloud twice before Session 31; the reading page is on that session's page."
+
+# TODO: no guided reading in the plan this week; the passage for the standing
+# reading-and-translation item is still to be chosen (see docs/curriculum/gdbh.md).
+notes: ""

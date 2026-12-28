@@ -122,14 +122,16 @@ python scripts/site/build_reading_page.py bhs-2027.1 3 "Ruth 1:1-5"
 
 | Key | Level | Purpose |
 |---|---|---|
-| `group: bhs` | instance.yml | Names the course group when there is no `textbook:` (one of the two is required). |
+| `group: bhs` | instance.yml | Names the course group directory. Required when there is no `textbook:`; the syntax course sets both, because its textbook has no lesson pages from which a group could be derived. |
 | `schedule:` | instance.yml | Free text shown as **Meets:** on the course page, e.g. "Mondays at 7:00 pm". |
+| `material:` | session.yml | The part of the textbook the session covers, e.g. `"§3.1–6"` or `"Guided Lesson א, §1"`. Rendered with `chapter:` as **Textbook:** GDBH Ch3 — The Verbal System, §3.1–6 (plain text, since GDBH has no lesson pages). Follow `docs/curriculum/gdbh.md`. |
+| `vocabulary:` | session.yml | The week's word lists, e.g. `"Word Lists 20–22"`; rendered as **Vocabulary:**. |
 | `reading:` | session.yml | The standing reading-and-translation item. The HTML file comes from `build_reading_page.py`, which renders the pointed text verse by verse from `data/processed/words.parquet` with a parsing layer and translation boxes. Never hand-write a reading page for a passage the corpus has. |
 | `topics:` | session.yml | Syntax topics covered: `name` (required), `description`, `url` (a `/reference/features/#…` anchor, lesson or notebook). Rendered as **## Syntax Topics**. |
 | `tools:` | session.yml | Analysis tools used in class: `name` and `url` (required), `description`. Rendered as **## Analysis Tools**. Link notebooks as `/notebooks/ot/syntax/<name>/` and feature docs as `/reference/features/#<anchor>`. |
 
-`chapter:` is a BBH/BBG/BBA key; `validate_courses.py` rejects it on an instance that has no
-textbook. Everything else (`agenda`, `sections`, `homework`, `files`, `exercises`) works as
+`chapter:` is validated against the textbook's chapter count (GDBH has 11); `validate_courses.py`
+rejects `chapter:` and `material:` on an instance that has no textbook. Everything else (`agenda`, `sections`, `homework`, `files`, `exercises`) works as
 for the BBH courses, and BBH exercises are linked from review sessions by their lesson URL,
 e.g. `/lessons/hebrew/ch17/exercises/ch17-parsing-drill/`.
 

@@ -1,0 +1,44 @@
+# Session schema: see scripts/site/new_session.py (run with --kind syntax) and
+# mkdocs_src/standards/lessons.md, "Syntax course sessions". This session follows the
+# Going Deeper with Biblical Hebrew two-semester plan (docs/curriculum/gdbh.md):
+# Semester 1, Week 11.
+
+date: "2027-04-05"
+focus: "Verb Conjugations — Semantics and the Suffix Conjugation"
+chapter: 5
+instructor: "David Novick"
+material: "§5.1–6"
+vocabulary: "Word Lists 32–34"
+
+agenda:
+  - title: "Follow-up Q&A"
+    duration: "10 min"
+  - title: "Going Deeper: Verb Conjugations — Semantics and the Suffix Conjugation"
+    duration: "30 min"
+  - title: "Textbook Exercises: §5.9 #1–15 (odds)"
+    duration: "15 min"
+  - title: "Reading and translation"
+    duration: "25 min"
+  - title: "Q&A"
+    duration: "5 min"
+
+topics:
+  - name: "Tense, aspect and modality"
+    description: "The frameworks used to describe the Hebrew conjugations and the debate between them."
+  - name: "Qatal and weqatal"
+    description: "The suffix conjugation in narrative, speech and poetry; weqatal as its sequential counterpart."
+
+tools:
+  - name: "Aspect comparison across genres"
+    url: "/reference/features/#aspect-comparison-across-genres"
+    description: "Qatal, yiqtol and wayyiqtol proportions in narrative, law, prophecy and poetry."
+
+homework:
+  - "Read *Going Deeper* Chapter 5, §5.7–8 before Session 14."
+  - "Learn Word Lists 35–37."
+  - "Do exercises §5.9 #2–14 (evens); we go over them in Session 14."
+  - "Read Job 1:1–8 aloud twice before Session 14; the reading page is on that session's page."
+
+# TODO: no guided reading in the plan this week; the passage for the standing
+# reading-and-translation item is still to be chosen (see docs/curriculum/gdbh.md).
+notes: ""

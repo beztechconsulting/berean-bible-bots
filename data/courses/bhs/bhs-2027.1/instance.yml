@@ -1,25 +1,41 @@
 id: bhs-2027.1
 name: "Biblical Hebrew Syntax"
-# No single textbook has been chosen yet (under review, Dec 2026). group: tells the
-# site builder which course group this instance belongs to in place of a textbook.
+textbook: "Going Deeper with Biblical Hebrew"
+# group: names the course group directory explicitly (the textbook has no lesson
+# pages on the site, so it cannot be derived from a lessons URL prefix).
 group: bhs
 instructors:
   - "David Novick"
 schedule: "Mondays at 7:00 pm, from January 11, 2027"
 description: >
   Second-year Biblical Hebrew. The first two sessions review Year 1 through
-  reading, translation and exercises; from session 3 the course turns to
-  syntax, reading Ruth continuously while taking up one syntactic topic per
-  session.
+  reading, translation and exercises; from session 3 the course follows
+  *Going Deeper with Biblical Hebrew* (Hardy & McAffee, B&H Academic 2024) on
+  the publisher's two-semester plan, one half-chapter a week with its word
+  lists, exercises and guided readings, plus reading and translation every
+  session. The plan is transcribed in docs/curriculum/gdbh.md.
 
 # session_groups divides the sessions table into labeled sub-sections.
 session_groups:
   - heading: "Review"
     from: 1
     to: 2
-  - heading: "Clause Syntax"
+  - heading: "Semester 1 — Language, Text and Text Criticism (GDBH 1–2, Guided Lesson א)"
     from: 3
-    to: 5
+    to: 8
+  - heading: "Semester 1 — The Verbal System (GDBH 3–6)"
+    from: 9
+    to: 17
+  - heading: "Semester 2 — Nouns, Noun Phrases and Word Study (GDBH 7, Guided Lesson ב)"
+    from: 18
+    to: 23
+  - heading: "Semester 2 — Pronouns, Participles, Infinitives, Particles and Prepositions (GDBH 8–11)"
+    from: 24
+    to: 31
+  - heading: "Syntactic Analysis (Guided Lesson ג)"
+    from: 32
+    to: 32
 
 # Sessions live in session-NN/ subdirectories, each with a session.yml
-# (scaffolded with scripts/site/new_session.py --kind syntax).
+# (scaffolded with scripts/site/new_session.py --kind syntax). Session N from 3 on
+# is plan week N-2 (semester 1) or N-17 (semester 2).

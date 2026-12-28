@@ -42,6 +42,7 @@ _GLOBAL_COMMON_DIR = _COURSES_DIR / "common"
 
 # Maximum valid chapter number per textbook (short name → max chapter)
 _CHAPTER_MAX: dict[str, int] = {
+    "Going Deeper with Biblical Hebrew": 11,
     "Basics of Biblical Hebrew": 35,
     "Basics of Biblical Greek": 36,
     "Basics of Biblical Aramaic": 22,
@@ -194,6 +195,15 @@ def _check_session_yml(
             _warn(warnings, session_yml, f"unknown textbook {textbook!r}; cannot validate chapter range")
         elif not isinstance(chapter, int) or not (1 <= chapter <= max_ch):
             _err(errors, session_yml, f"chapter {chapter!r} out of range 1–{max_ch} for {textbook!r}")
+
+    # Textbook material and vocabulary (syntax course): free text, rendered on
+    # the session page as **Textbook:** and **Vocabulary:**
+    for key in ("material", "vocabulary"):
+        val = data.get(key)
+        if val is not None and not isinstance(val, str):
+            _err(errors, session_yml, f"{key}: must be a string, got {type(val).__name__}")
+    if data.get("material") and not textbook:
+        _err(errors, session_yml, "material: given but the course instance has no textbook")
 
     session_dir = session_yml.parent
 

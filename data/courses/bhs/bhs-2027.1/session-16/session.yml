@@ -1,0 +1,38 @@
+# Session schema: see scripts/site/new_session.py (run with --kind syntax) and
+# mkdocs_src/standards/lessons.md, "Syntax course sessions". This session follows the
+# Going Deeper with Biblical Hebrew two-semester plan (docs/curriculum/gdbh.md):
+# Semester 1, Week 14.
+
+date: "2027-04-26"
+focus: "Volitives — Jussive and Cohortative"
+chapter: 6
+instructor: "David Novick"
+material: "§6.6–8"
+vocabulary: "Word Lists 41–43"
+
+agenda:
+  - title: "Follow-up Q&A"
+    duration: "10 min"
+  - title: "Going Deeper: Volitives — Jussive and Cohortative"
+    duration: "30 min"
+  - title: "Textbook Exercises: §6.9 #2–14 (evens)"
+    duration: "15 min"
+  - title: "Reading and translation"
+    duration: "25 min"
+  - title: "Q&A"
+    duration: "5 min"
+
+topics:
+  - name: "Jussive and cohortative"
+    description: "Forms that are and are not distinct from the yiqtol, and the uses of each."
+  - name: "Volitive sequences"
+    description: "Purpose and result readings of a volitive followed by weyiqtol or weqatal."
+
+homework:
+  - "Read *Going Deeper* Chapters 1–6 review before Session 17."
+  - "Learn Word Lists 44–46."
+  - "Read Numbers 19:1–10 aloud twice before Session 17; the reading page is on that session's page."
+
+# TODO: no guided reading in the plan this week; the passage for the standing
+# reading-and-translation item is still to be chosen (see docs/curriculum/gdbh.md).
+notes: ""

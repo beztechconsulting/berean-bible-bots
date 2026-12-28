@@ -48,7 +48,8 @@ Index: `mkdocs_src/standards/index.md`
 
 ## Curriculum
 
-Chapter maps for BBH, BBG and BBA are in `docs/curriculum/`. Verify every chapter number
+Chapter maps for BBH, BBG, BBA and GDBH (the Year 2 syntax textbook, with its two-semester
+plan) are in `docs/curriculum/`. Verify every chapter number
 against the relevant map before generating a lesson, exercise or deck.
 
 ## Where things are

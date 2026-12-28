@@ -10,4 +10,4 @@ The second-year course for students who have completed *Basics of Biblical Hebre
 
 | Course | Instructor(s) | Sessions |
 |---|---|---|
-| [bhs-2027.1](bhs-2027.1/index.md) | David Novick | 5 |
+| [bhs-2027.1](bhs-2027.1/index.md) | David Novick | 32 |

@@ -1,0 +1,53 @@
+# Session schema: see scripts/site/new_session.py (run with --kind syntax) and
+# mkdocs_src/standards/lessons.md, "Syntax course sessions". This session follows the
+# Going Deeper with Biblical Hebrew two-semester plan (docs/curriculum/gdbh.md):
+# Semester 2, Week 14.
+
+date: "2027-08-09"
+focus: "Prepositions II"
+chapter: 11
+instructor: "David Novick"
+material: "§11.4.3.1–11.4.3.5"
+vocabulary: "Word Lists 86–88"
+
+agenda:
+  - title: "Follow-up Q&A"
+    duration: "10 min"
+  - title: "Going Deeper: Prepositions II"
+    duration: "30 min"
+  - title: "Textbook Exercises: §11.5 #2–14 (evens)"
+    duration: "15 min"
+  - title: "Reading: Genesis 3:8–21"
+    duration: "30 min"
+  - title: "Q&A"
+    duration: "5 min"
+
+reading:
+  - name: "Genesis 3:8–21"
+    description: >
+      The confrontation in the garden. Prepositions in every clause: locative, directional,
+      causal and the prepositions verbs require. Say for each one which sense it has.
+    passage: "Genesis 3:8–21"
+    file: "reading-genesis-3-8-21.html"
+    duration: "30 min"
+
+topics:
+  - name: "Prepositions and verbs"
+    description: "Verbs that govern a preposition and how the preposition changes the meaning."
+  - name: "Non-spatial senses"
+    description: "Causal, instrumental, comparative and partitive uses."
+
+tools:
+  - name: "Verb governance"
+    url: "/reference/features/#verb-governance-prepositions-and-direct-object"
+    description: "Which prepositions and objects a given verb takes, counted across the corpus."
+  - name: "Hebrew preposition analysis"
+    url: "/reference/features/#hebrew-preposition-analysis"
+    description: "Preposition frequency by book."
+
+homework:
+  - "Finish translating Genesis 3:8–21 on the reading page if we did not complete it in class."
+  - "Read *Going Deeper* Guided Lesson ג before Session 32."
+  - "Learn Word Lists 89–90."
+
+notes: ""

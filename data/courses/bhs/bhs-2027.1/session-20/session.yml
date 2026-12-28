@@ -1,0 +1,38 @@
+# Session schema: see scripts/site/new_session.py (run with --kind syntax) and
+# mkdocs_src/standards/lessons.md, "Syntax course sessions". This session follows the
+# Going Deeper with Biblical Hebrew two-semester plan (docs/curriculum/gdbh.md):
+# Semester 2, Week 3.
+
+date: "2027-05-24"
+focus: "Determiners and Numerals I"
+chapter: 7
+instructor: "David Novick"
+material: "§7.9.1–7.9.4.1.9"
+vocabulary: "Word Lists 53–55"
+
+agenda:
+  - title: "Follow-up Q&A"
+    duration: "10 min"
+  - title: "Going Deeper: Determiners and Numerals I"
+    duration: "30 min"
+  - title: "Textbook Exercises: §7.10 #8–15"
+    duration: "15 min"
+  - title: "Reading and translation"
+    duration: "25 min"
+  - title: "Q&A"
+    duration: "5 min"
+
+topics:
+  - name: "Definiteness"
+    description: "The article, proper nouns, suffixes and construct as ways of being definite; the semantics of definiteness."
+  - name: "Demonstratives and quantifiers"
+    description: "כֹּל, demonstratives and other determiners."
+
+homework:
+  - "Read *Going Deeper* Chapter 7, §7.9.4.2–7.9.5 before Session 21."
+  - "Learn Word Lists 56–58."
+  - "Read Proverbs 8:22–31 aloud twice before Session 21; the reading page is on that session's page."
+
+# TODO: no guided reading in the plan this week; the passage for the standing
+# reading-and-translation item is still to be chosen (see docs/curriculum/gdbh.md).
+notes: ""

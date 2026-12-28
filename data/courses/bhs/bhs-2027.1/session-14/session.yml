@@ -1,0 +1,54 @@
+# Session schema: see scripts/site/new_session.py (run with --kind syntax) and
+# mkdocs_src/standards/lessons.md, "Syntax course sessions". This session follows the
+# Going Deeper with Biblical Hebrew two-semester plan (docs/curriculum/gdbh.md):
+# Semester 1, Week 12.
+
+date: "2027-04-12"
+focus: "Verb Conjugations — The Prefix Conjugation"
+chapter: 5
+instructor: "David Novick"
+material: "§5.7–8"
+vocabulary: "Word Lists 35–37"
+
+agenda:
+  - title: "Follow-up Q&A"
+    duration: "10 min"
+  - title: "Going Deeper: Verb Conjugations — The Prefix Conjugation"
+    duration: "30 min"
+  - title: "Textbook Exercises: §5.9 #2–14 (evens)"
+    duration: "15 min"
+  - title: "Reading: Job 1:1–8"
+    duration: "30 min"
+  - title: "Q&A"
+    duration: "5 min"
+
+reading:
+  - name: "Job 1:1–8"
+    description: >
+      The prose prologue. Qatal and wayyiqtol set the scene; yiqtol and weqatal describe what
+      Job used to do. Say for each verb why that conjugation and not another.
+    passage: "Job 1:1–8"
+    file: "reading-job-1-1-8.html"
+    duration: "30 min"
+
+topics:
+  - name: "Yiqtol and wayyiqtol"
+    description: "The prefix conjugation: future, modal and habitual uses, and the narrative wayyiqtol."
+  - name: "The narrative backbone"
+    description: "Wayyiqtol chains and what interrupts them."
+
+tools:
+  - name: "Wayyiqtol chain analysis"
+    url: "/reference/features/#wayyiqtol-chain-analysis"
+    description: "Chain lengths and breaks in a narrative book."
+  - name: "Discourse Structure notebook"
+    url: "/notebooks/ot/syntax/discourse_structure/"
+    description: "Mainline and offline clauses marked across a narrative."
+
+homework:
+  - "Finish translating Job 1:1–8 on the reading page if we did not complete it in class."
+  - "Read *Going Deeper* Chapter 6, §6.1–5 before Session 15."
+  - "Learn Word Lists 38–40."
+  - "Do exercises §6.9 #1–15 (odds); we go over them in Session 15."
+
+notes: ""

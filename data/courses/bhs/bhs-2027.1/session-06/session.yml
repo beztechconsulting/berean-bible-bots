@@ -1,0 +1,46 @@
+# Session schema: see scripts/site/new_session.py (run with --kind syntax) and
+# mkdocs_src/standards/lessons.md, "Syntax course sessions". This session follows the
+# Going Deeper with Biblical Hebrew two-semester plan (docs/curriculum/gdbh.md):
+# Semester 1, Week 4.
+
+date: "2027-02-15"
+focus: "Retrieving the Text — Versions"
+chapter: 2
+instructor: "David Novick"
+material: "§2.4–5"
+vocabulary: "Word Lists 10–12"
+
+agenda:
+  - title: "Follow-up Q&A"
+    duration: "10 min"
+  - title: "Going Deeper: Retrieving the Text — Versions"
+    duration: "40 min"
+  - title: "Reading and translation"
+    duration: "25 min"
+  - title: "Q&A"
+    duration: "5 min"
+
+topics:
+  - name: "The ancient versions"
+    description: "Septuagint, Targumim, Peshitta and Vulgate as witnesses to a Hebrew text."
+  - name: "Using a version"
+    description: "Retroverting a reading and weighing translation technique before claiming a variant."
+
+tools:
+  - name: "LXX–MT divergence"
+    url: "/reference/features/#lxxmt-divergence-pluses-and-minuses"
+    description: "Where the Greek has more or less than the Hebrew, verse by verse."
+  - name: "Targumim"
+    url: "/reference/features/#targumim-aramaic-ot-translations"
+    description: "The Aramaic translations alongside the Hebrew."
+  - name: "LXX analysis notebook"
+    url: "/notebooks/both/intertextuality/lxx_analysis/"
+    description: "Translation consistency and divergence worked through for whole books."
+
+homework:
+  - "Read *Going Deeper* Guided Lesson א, §1 before Session 7."
+  - "Learn Word Lists 13–16."
+
+# TODO: no guided reading in the plan this week; the passage for the standing
+# reading-and-translation item is still to be chosen (see docs/curriculum/gdbh.md).
+notes: ""

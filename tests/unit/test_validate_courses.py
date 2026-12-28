@@ -102,3 +102,26 @@ class TestCheckSessionYmlSyntaxKeys:
     def test_chapter_without_textbook_is_an_error(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         errors = self._check(tmp_path, monkeypatch, "chapter: 3\n")
         assert len(errors) == 1 and "no textbook" in errors[0]
+
+    def test_gdbh_chapter_in_range_is_fine(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        body = 'chapter: 11\nmaterial: "§11.1–11.4.3"\nvocabulary: "Word Lists 83–85"\n'
+        assert self._check(tmp_path, monkeypatch, body, textbook="Going Deeper with Biblical Hebrew") == []
+
+    def test_gdbh_chapter_out_of_range_is_an_error(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        errors = self._check(
+            tmp_path, monkeypatch, "chapter: 12\n", textbook="Going Deeper with Biblical Hebrew",
+        )
+        assert len(errors) == 1 and "out of range 1–11" in errors[0]
+
+    def test_material_without_textbook_is_an_error(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        errors = self._check(tmp_path, monkeypatch, 'material: "§3.1–6"\n')
+        assert len(errors) == 1 and "material: given but the course instance has no textbook" in errors[0]
+
+    def test_non_string_material_or_vocabulary_is_an_error(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        body = "material:\n  - a\nvocabulary: 20\n"
+        errors = self._check(tmp_path, monkeypatch, body, textbook="Going Deeper with Biblical Hebrew")
+        assert len(errors) == 2
+        assert any("material: must be a string" in e for e in errors)
+        assert any("vocabulary: must be a string" in e for e in errors)

@@ -1,0 +1,47 @@
+# Session schema: see scripts/site/new_session.py (run with --kind syntax) and
+# mkdocs_src/standards/lessons.md, "Syntax course sessions". This session follows the
+# Going Deeper with Biblical Hebrew two-semester plan (docs/curriculum/gdbh.md):
+# Semester 1, Week 9.
+
+date: "2027-03-22"
+focus: "Verbal Stems — Stem Semantics and the Niphal"
+chapter: 4
+instructor: "David Novick"
+material: "§4.1–7"
+vocabulary: "Word Lists 26–28"
+
+agenda:
+  - title: "Follow-up Q&A"
+    duration: "10 min"
+  - title: "Going Deeper: Verbal Stems — Stem Semantics and the Niphal"
+    duration: "30 min"
+  - title: "Textbook Exercises: §4.11 #1–15 (odds)"
+    duration: "15 min"
+  - title: "Reading and translation"
+    duration: "25 min"
+  - title: "Q&A"
+    duration: "5 min"
+
+topics:
+  - name: "What the stems mean"
+    description: "Voice, causation and plurality as the dimensions the stem system encodes."
+  - name: "The Niphal"
+    description: "Passive, middle and reflexive uses, and how to tell them apart in context."
+
+tools:
+  - name: "Stem (binyan) distribution"
+    url: "/reference/features/#stem-binyan-distribution"
+    description: "The share of each stem in a book or the whole corpus."
+  - name: "Niphal notebook"
+    url: "/notebooks/ot/verbs/niphal/"
+    description: "Niphal forms and their Qal counterparts."
+
+homework:
+  - "Read *Going Deeper* Chapter 4, §4.8–10 before Session 12."
+  - "Learn Word Lists 29–31."
+  - "Do exercises §4.11 #2–14 (evens); we go over them in Session 12."
+  - "Read Psalm 29 aloud twice before Session 12; the reading page is on that session's page."
+
+# TODO: no guided reading in the plan this week; the passage for the standing
+# reading-and-translation item is still to be chosen (see docs/curriculum/gdbh.md).
+notes: ""

@@ -1,0 +1,54 @@
+# Session schema: see scripts/site/new_session.py (run with --kind syntax) and
+# mkdocs_src/standards/lessons.md, "Syntax course sessions". This session follows the
+# Going Deeper with Biblical Hebrew two-semester plan (docs/curriculum/gdbh.md):
+# Semester 2, Week 12.
+
+date: "2027-07-26"
+focus: "Other Particles"
+chapter: 10
+instructor: "David Novick"
+material: "§10.6–11"
+vocabulary: "Word Lists 80–82"
+
+agenda:
+  - title: "Follow-up Q&A"
+    duration: "10 min"
+  - title: "Going Deeper: Other Particles"
+    duration: "30 min"
+  - title: "Textbook Exercises: §10.12 #2–14 (evens)"
+    duration: "15 min"
+  - title: "Reading: Malachi 1:1–10"
+    duration: "30 min"
+  - title: "Q&A"
+    duration: "5 min"
+
+reading:
+  - name: "Malachi 1:1–10"
+    description: >
+      The disputation. Prophetic dialogue thick with particles: הִנֵּה, כִּי, הֲ, גַּם, אִם
+      and the negatives. Identify each particle and what it does to its clause.
+    passage: "Malachi 1:1–10"
+    file: "reading-malachi-1-1-10.html"
+    duration: "30 min"
+
+topics:
+  - name: "Discourse and presentative particles"
+    description: "הִנֵּה, נָא, גַּם, אַף, רַק and their kin."
+  - name: "Negation, interrogatives and the object marker"
+    description: "לֹא, אַל, אֵין, the interrogative הֲ and אֵת."
+
+tools:
+  - name: "Discourse particle tagging"
+    url: "/reference/features/#discourse-particle-tagging"
+    description: "Where each particle occurs and in which genres."
+  - name: "OT speaker attribution"
+    url: "/reference/features/#ot-speaker-attribution"
+    description: "Who speaks each clause in a dialogue."
+
+homework:
+  - "Finish translating Malachi 1:1–10 on the reading page if we did not complete it in class."
+  - "Read *Going Deeper* Chapter 11, §11.1–11.4.3 before Session 30."
+  - "Learn Word Lists 83–85."
+  - "Do exercises §11.5 #1–15 (odds); we go over them in Session 30."
+
+notes: ""

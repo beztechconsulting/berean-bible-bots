@@ -5,8 +5,8 @@
 | Day and time | Mondays, 7:00 pm, beginning January 11, 2027 |
 | Format | Online (link shared with the class) |
 | Length | About 90 minutes |
-| Textbook | To be announced; nothing to buy before the first session |
-| Materials | A pointed Hebrew Bible, in print or in software, at every session |
+| Textbook | Hardy & McAffee, *Going Deeper with Biblical Hebrew* (B&H Academic, 2024), needed from Session 3; see [Student Resources](/courses/bhs/common/student-resources/) |
+| Materials | A pointed Hebrew Bible, in print or in software, at every session; BHS with its apparatus for the text-criticism sessions |
 
 ## Session guidelines
 
@@ -18,7 +18,8 @@
 ## Session structure
 
 1. Follow-up questions from the previous session.
-2. The session's topic, with examples from texts we have read.
-3. Reading and translation of the session's passage.
-4. The analysis tools applied to the passage or the topic.
-5. Questions and homework.
+2. The week's sections of *Going Deeper*, with examples from texts we have read.
+3. The assigned textbook exercises.
+4. Reading and translation of the session's passage.
+5. The analysis tools applied to the passage or the topic.
+6. Questions and homework for next week.
